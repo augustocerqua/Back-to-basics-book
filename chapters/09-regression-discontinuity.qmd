@@ -21,7 +21,7 @@ RD design estimates causal effects by comparing the post-treatment outcomes of u
 ## Historical Intuition
 
 ::: {.content-visible when-format="html"}
-![**A gif representation of the sharp RD historical example**.](../images/rdd-intuition-animation.gif)
+![A gif representation of the sharp RD historical example.](../images/rdd-intuition-animation.gif)
 :::
 
 The RD design was introduced by Thistlethwaite and Campbell in their study of merit awards and subsequent academic outcomes [@thistlethwaite1960]. The key institutional feature was that students received an award if their test score crossed a known cutoff. Students just above the cutoff received the award, while students just below the cutoff did not.
@@ -44,6 +44,7 @@ $$
 
 In this case, crossing the threshold changes treatment status from 0 to 1 with probability one.
 
+
 The parameter of interest is the treatment effect at the cutoff:
 
 $$
@@ -54,20 +55,13 @@ $$
 \lim_{s \uparrow c} E[Y_i \mid S_i=s].
 $$
 
-$\tau_{sharpRD}$ identifies the average causal effect for units at, or very close to, the cutoff.
-
-::: {.callout-important}
-### Credible, but local
-
-RD estimates are often highly credible near the cutoff.
-The price of this credibility is that the estimated effect may not generalize to units far from the threshold.
-:::
+$\tau_{sharpRD}$ identifies the average causal effect for units at the cutoff, under the RD identifying assumptions.^[The symbol $\lim$ denotes a *limit*, describing what happens as the test score $s$ approaches the cutoff $c$. The notation $s \downarrow c$ means approaching the cutoff *from above* (the treated side), while $s \uparrow c$ means approaching it *from below* (the untreated side). The two terms therefore represent the average outcomes immediately above and below the cutoff, respectively.]
 
 ## Identification
 
-The central identifying assumption is that potential outcomes evolve smoothly through the cutoff. In other words, absent treatment, there should be no sudden change in the expected outcome exactly at the threshold.
+The key identifying assumption is that **potential outcomes are continuous at the cutoff**. This means that, in the absence of treatment, the average outcome would not jump abruptly at the threshold. The same continuity requirement applies to the potential outcome under treatment.
 
-Formally, the functions
+Formally, the conditional expectation functions
 
 $$
 E[Y_i(0)\mid S_i=s]
@@ -75,27 +69,22 @@ E[Y_i(0)\mid S_i=s]
 E[Y_i(1)\mid S_i=s]
 $$
 
-should be continuous at $s=c$.
+must both be continuous at the cutoff, $s=c$.
 
-If this condition holds, any discontinuity in the observed post-treatment outcome at the cutoff can be attributed to the discontinuous change in treatment status.
+Under this assumption, the discontinuity in the observed average outcome at the cutoff identifies the average causal effect of treatment for units at the threshold.
 
-A second key assumption is that units cannot precisely manipulate the running variable around the cutoff. If units can sort just above or below the threshold, then units on the two sides may no longer be comparable.
+An important threat to this assumption is **precise manipulation of the running variable**. If units or decision-makers can deliberately determine which side of the cutoff a unit falls on, those just above and below the threshold may differ systematically, making the continuity assumption less plausible. Researchers should therefore carefully investigate whether such manipulation is possible and whether there is evidence of sorting around the cutoff.
 
-<!--::: {.callout-warning appearance="simple"}
-### The key threat
-
-RD design is credible only if units just below and just above the cutoff are comparable.  
-If units can precisely manipulate the running variable, this local comparison may fail.
-:::
--->
 ::: {.callout-warning}
 ## The manipulation threat
 
-The concern in RD is not that units respond to incentives in general. The problem arises when units or decision-makers can **precisely manipulate the running variable** in order to place units on the preferred side of the cutoff.
+The main concern in RD is not that units respond to incentives, but that units or decision-makers may **precisely manipulate the running variable** to determine which side of the cutoff a unit falls on.
 
-For example, in the Italian university system, students usually pass an exam with a grade of at least 18 out of 30. Suppose that passing the exam is the cutoff that determines access to a subsequent opportunity. Manipulation would be a concern if professors systematically adjusted borderline grades, giving many students an 18 and almost no students a 17. In this case, students just below and just above the cutoff may no longer be comparable. The cutoff would not separate students who are almost identical except for treatment status; it would separate students whose position around the threshold may have been affected by precise manipulation of the running variable.
+For example, in the Italian university system, students generally pass an exam with a grade of at least 18 out of 30. Suppose that passing the exam also determines eligibility for a subsequent opportunity. If professors systematically raise borderline grades from 17 to 18, students just above the cutoff may differ from those just below it for reasons other than their actual academic performance.
 
-RD design is therefore credible only if units cannot precisely control, or have their position precisely controlled, around the cutoff.
+In this case, the cutoff may no longer separate otherwise comparable students. Instead, it may reflect deliberate decisions about who receives treatment, potentially introducing selection bias into the RD estimate.
+
+**The key lesson is that precise manipulation around the cutoff can undermine the continuity assumption.** Researchers should therefore carefully examine whether individuals or decision-makers can influence which side of the threshold units fall on.
 :::
 
 ## Why RD Is Local
@@ -112,27 +101,38 @@ $$
 
 The term **local** is essential. The estimate tells us the effect for marginal units whose treatment status changes because they are just above rather than just below the threshold.^[The direction can be reversed: in some RD designs, units below the cutoff are treated and those above it serve as controls. What matters is that treatment status changes discontinuously at the threshold.]
 
+::: {.callout-important}
+### Credible, but local
+
+RD estimates are often highly credible near the cutoff.
+The price of this credibility is that the estimated effect may not generalize to units far from the threshold.
+:::
+
 ## Estimation
 
 RD can be estimated using parametric or non-parametric methods.
 
-A simple **parametric** specification is
+A simple **parametric** approach is to assume a linear relationship between the outcome and the running variable on each side of the cutoff:
 
 $$
 Y_i
 =
 \alpha
 +
-\tau_{sharpRD} D_i
+\tau_{\text{sharpRD}} D_i
 +
-f(S_i-c)
+\beta (S_i-c)
 +
-D_i g(S_i-c)
+\gamma D_i(S_i-c)
 +
 u_i,
 $$
 
-where $f(\cdot)$ and $g(\cdot)$ are parametric functions of the centered running variable, specified without intercept terms. The function $f(\cdot)$ describes how the outcome varies with the running variable below the cutoff, while $g(\cdot)$ allows this relationship to differ above the cutoff. Because the running variable is centered at $c$, $\tau_{\text{sharp RD}}$ captures the discontinuity in the conditional mean of the outcome at the threshold.
+where $D_i=1$ if $S_i\geq c$ and 0 otherwise. The running variable is **centered at the cutoff** by subtracting $c$ from each observation's score.
+
+This specification allows the relationship between the outcome and the running variable to differ on the two sides of the threshold. Below the cutoff, the predicted outcome follows a straight line with intercept $\alpha$ and slope $\beta$. Above the cutoff, the intercept becomes $\alpha+\tau_{\text{sharpRD}}$ and the slope becomes $\beta+\gamma$.
+
+Because $S_i-c=0$ exactly at the cutoff, $\tau_{\text{sharpRD}}$ measures the vertical difference between the two lines at that point. Under the RD identifying assumptions and correct model specification, this discontinuity identifies the causal treatment effect at the cutoff.^[A more flexible **quadratic specification** adds $(S_i-c)^2$ and $D_i(S_i-c)^2$ to the regression, allowing the outcome to follow a different quadratic relationship on each side of the cutoff. Because these additional terms equal zero at the threshold, the interpretation of $\tau_{\text{sharpRD}}$ remains unchanged.]
 
 In modern applications, however, **non-parametric** local polynomial methods are usually preferred. These methods focus on observations close to the cutoff and give greater weight to those nearest to it, so that identification comes from local comparisons around the threshold.
 
@@ -146,11 +146,15 @@ The bandwidth $h$ determines how close units must be to the cutoff to be include
 
 The choice of bandwidth is therefore central. Nowadays, RD practice often relies on robust bias-corrected methods and data-driven bandwidth selection, such as the approach proposed by Calonico, Cattaneo, and Titiunik [-@calonico2014].
 
-Local RD estimators also require a **kernel**, which determines how observations are weighted within the bandwidth.
+Local RD estimators also require a **kernel**, which determines how observations are weighted within the bandwidth. Observations closer to the cutoff typically receive more weight, while observations farther away receive less weight. Common choices include triangular and Epanechnikov kernels. The triangular kernel is often used in applied work because it gives the largest weight to observations closest to the cutoff.
 
-Observations closer to the cutoff typically receive more weight, while observations farther away receive less weight. Common choices include triangular and Epanechnikov kernels.
+::: {.content-visible when-format="html"}
+![Local linear RD estimation with a triangular kernel. The bandwidth selects the estimation window, while the kernel assigns more weight to observations closer to the cutoff. Circle areas represent the regression weights. Narrowing the bandwidth changes both the observations used and their weights; the lines are re-estimated on each side of the cutoff.](../images/rdd-bandwidth-triangular-kernel.gif)
+:::
 
-The triangular kernel is often used in applied work because it gives the largest weight to observations closest to the cutoff.
+::: {.content-visible when-format="pdf"}
+![Local linear RD estimation with a triangular kernel. The upper panel shows the weighted local fits; the lower panel shows the kernel weights. Observations outside the bandwidth receive zero weight. Circle areas represent the regression weights.](../images/rdd-bandwidth-triangular-kernel.png)
+:::
 
 ::: {.callout-note appearance="simple"}
 ### The bias–variance trade-off: bandwidth and kernel
@@ -160,19 +164,21 @@ An RD estimator must balance two objectives: approximating the outcome relations
 **Bias** is a systematic tendency to overestimate or underestimate the true effect. **Variance** describes how much the estimate would change across repeated samples. Ideally, we would like an estimator with both zero bias and zero variance, but in practice this is unattainable. Instead, estimation often involves a **bias–variance trade-off**: reducing bias may come at the cost of greater variance, while reducing variance may require accepting some bias.
 
 The **bandwidth** determines the estimation window around the cutoff:
+
 - A **smaller bandwidth** uses observations closer to the threshold. Over this narrower range, a local linear approximation is generally more credible, reducing approximation bias. However, fewer observations are available, so estimates tend to be less precise.
+
 - A **larger bandwidth** includes more observations and generally reduces variance. However, if the outcome relationship is curved, fitting a straight line over a wider range may poorly approximate its value at the cutoff, increasing bias.
 
 For example, with a test-score cutoff of 70, using scores between 69 and 71 provides a very local comparison but may leave few students. Using scores between 60 and 80 provides more data, but requires the fitted lines to approximate the outcome relationship over a much wider range.
 
 The **kernel** determines how observations within the bandwidth are weighted. A uniform kernel assigns equal weight to all included observations, whereas a triangular kernel gives more weight to observations closer to the cutoff and progressively less weight to those farther away. Different kernels therefore handle the bias–variance trade-off differently, although the choice of bandwidth is typically more consequential.
 
-Modern RD methods combine data-driven bandwidth selection with **robust bias-corrected confidence intervals**, which account for the uncertainty introduced by estimating and correcting approximation bias [@calonico2014]. These tools improve estimation and inference, but cannot repair a design whose identifying assumptions fail.
+Modern RD methods combine data-driven bandwidth selection with **robust bias-corrected confidence intervals**, which account for the uncertainty introduced by estimating and correcting approximation bias [@calonico2014].
 :::
 
 ## Validity Checks
 
-RD is visually intuitive, but it requires careful diagnostic checks.
+Although RD is intuitively appealing and easy to visualize, its credibility depends on careful diagnostic checks.
 
 ::: {.callout-tip}
 ### Good RD practice
@@ -180,35 +186,19 @@ RD is visually intuitive, but it requires careful diagnostic checks.
 A credible RD design should report the main estimate, graphical evidence, bandwidth sensitivity, density checks, and covariate balance around the cutoff.
 :::
 
-### No Manipulation of the Running Variable
+1) **No manipulation of the running variable**. Researchers should check whether units appear to manipulate the running variable around the cutoff. If many units bunch just above or just below the threshold, this may indicate sorting. A standard diagnostic is a density test around the cutoff. If the density of the running variable jumps at the cutoff, the design may be invalid.
 
-Researchers should check whether units appear to manipulate the running variable around the cutoff. If many units bunch just above or just below the threshold, this may indicate sorting.
+2) **Covariate balance**. Pre-treatment covariates should be smooth at the cutoff. If predetermined characteristics jump at the threshold, treated and untreated units near the cutoff may not be comparable. The same RD logic can therefore be applied to covariates: $X_i\,\text{should not jump at } c.$
 
-A standard diagnostic is a density test around the cutoff. If the density of the running variable jumps at the cutoff, the design may be invalid.
+3) **Placebo cutoffs**. Researchers can also test for discontinuities at placebo thresholds, where no treatment change occurs. If outcome jumps appear at arbitrary cutoffs, the estimated discontinuity at the true cutoff may not be causal.
 
-### Covariate Balance
+4) **Sensitivity to bandwidth selection**. Results should be checked using alternative bandwidths. If the estimate changes dramatically when the bandwidth changes, the conclusions may be fragile.
 
-Pre-treatment covariates should be smooth at the cutoff. If predetermined characteristics jump at the threshold, treated and untreated units near the cutoff may not be comparable.
+![These four complementary RD diagnostics help researchers assess the credibility of their identification strategy by detecting potential violations of key assumptions and evaluating the robustness of their estimates. Panels A and B illustrate how discontinuities in otherwise smooth patterns can raise concerns. Panel C examines whether similar effects emerge at placebo cutoffs, using estimation windows that exclude the actual cutoff. Panel D assesses the sensitivity of treatment effect estimates to the choice of bandwidth. Error bars represent illustrative 95% confidence intervals. Although these checks cannot prove identification, reassuring results strengthen confidence in the credibility of the RD design [@cattaneo2020].](../images/rdd-validity-checks.png){#fig-rd-validity-checks}
 
-The same RD logic can therefore be applied to covariates:
+##  Graphical Evidence
 
-$$
-X_i
-\quad \text{should not jump at } c.
-$$
-
-### Placebo Cutoffs
-
-Researchers can also test for discontinuities at placebo thresholds, where no treatment change occurs. If outcome jumps appear at arbitrary cutoffs, the estimated discontinuity at the true cutoff may not be causal.
-
-### Sensitivity to Bandwidth
-
-Results should be checked using alternative bandwidths. If the estimate changes dramatically when the bandwidth changes, the conclusions may be fragile.
-
-::: {.callout-note}
-###  Graphical Evidence
-
-RD is often presented using a figure that plots the outcome against the running variable. The graph usually shows:
+As illustrated in the opening figure of this chapter, RD is often presented using a plot of the outcome against the running variable. The graph usually shows:
 
 * binned averages of the outcome, used to improve visual clarity. Binning means grouping observations into small intervals of the running variable and plotting the average outcome within each interval. For example, in a close-election RD design, the running variable may be the margin of victory in a mayoral election. The graph may show the average outcome for municipalities where the winning margin was between -1 and -0.5 percentage points, -0.5 and 0, 0 and 0.5, 0.5 and 1, and so on;
 * the cutoff that determines treatment assignment;
@@ -216,17 +206,18 @@ RD is often presented using a figure that plots the outcome against the running 
 * the estimated jump in the outcome at the threshold.
 
 The visual evidence is not a substitute for formal estimation, but it is informative. A clear discontinuity in the outcome at the cutoff, combined with the absence of similar discontinuities in predetermined covariates, provides convincing supporting evidence for a causal interpretation of the RD estimate.
-:::
 
-## Empirical Example: Incumbency Advantage
+## Sharp RD Empirical Illustration: Incumbency Advantage
 
-A classic application is Lee’s study of incumbency advantage in U.S. House elections [@lee2008]. The running variable is the Democratic vote margin in an election. The cutoff is zero: candidates who barely win become incumbents, while candidates who barely lose do not.
+A classic RD application is Lee’s study of incumbency advantage in U.S. House elections [@lee2008]. The running variable is the Democratic vote margin in an election. The cutoff is zero: candidates who barely win become incumbents, while candidates who barely lose do not.
 
 ![Stylized representation of the RD application reported in Lee (2008).](../images/sharp_RD_example_Lee.png){width=80%}
 
-Close elections provide a compelling RD setting. A party that barely wins and a party that barely loses are likely to be similar, but only the winner receives incumbency status.
+Close elections provide a compelling setting for RD. The running variable is the margin of victory, with a cutoff of zero separating winners from losers. Parties that barely win and barely lose an election are likely to be similar in both observed and unobserved characteristics. However, only the winning party gains incumbency status, creating a discontinuous change in treatment at the cutoff.
 
-Lee estimates the effect of party incumbency on electoral performance in the next election. The results reveal a substantial incumbency advantage: barely winning the current election increases the probability that the same party wins the district in the next election by about 40 percentage points and raises its subsequent vote share by roughly 8 percentage points.
+Lee uses this setting to estimate the causal effect of party incumbency on performance in the next election. By comparing parties that narrowly won with those that narrowly lost, he isolates the electoral advantage associated with holding office. The results reveal a substantial **incumbency advantage**: barely winning the current election increases the probability that the same party wins the district in the next election by approximately 40 percentage points and raises its subsequent vote share by roughly 8 percentage points.
+
+Importantly, these estimates identify a LATE at the electoral cutoff: the causal effect of incumbency for parties involved in close elections, rather than the average effect for all incumbent parties.
 
 ## Fuzzy RD design
 
@@ -261,7 +252,7 @@ $$
 
 The numerator measures the jump in the outcome at the cutoff, while the denominator measures the jump in the probability of treatment. The fuzzy RD estimand is therefore a ratio: it scales the discontinuity in the outcome by the discontinuity in treatment receipt. For example, suppose crossing the cutoff increases the average outcome by 4 units and raises the probability of receiving treatment from 30% to 70%. The treatment probability therefore increases by 0.40, so the fuzzy RD estimate is $$\frac{4}{0.40}=10.$$ This means that treatment increases the outcome by 10 units, on average, for the units near the cutoff whose treatment status is changed by crossing the threshold.
 
-For this reason, **fuzzy RD is closely related to instrumental variables**. In a fuzzy RD design, the indicator for being above the cutoff can be used as an instrument for actual treatment receipt. The logic is the same as in an IV design. The cutoff generates a source of exogenous variation in treatment: units just below and just above the threshold are assumed to be comparable, but those just above the cutoff are more likely to receive the treatment. Under the usual RD continuity assumptions, and under the IV assumptions of relevance, exclusion, and monotonicity, the fuzzy RD estimand identifies a **LATE** for units close to the cutoff whose treatment status is changed by crossing the threshold.
+For this reason, **fuzzy RD is closely related to instrumental variables** (see [Chapter 8](08-instrumental-variables.qmd)). In a fuzzy RD design, the indicator for being above the cutoff can be used as an instrument for actual treatment receipt. The logic is the same as in an IV design. The cutoff generates a source of exogenous variation in treatment: units just below and just above the threshold are assumed to be comparable, but those just above the cutoff are more likely to receive the treatment. Under the usual RD continuity assumption, and under the IV assumptions of relevance, exclusion, and monotonicity, the fuzzy RD estimand identifies a **LATE** for units close to the cutoff whose treatment status is changed by crossing the threshold.
 
 In other words, fuzzy RD estimates the treatment effect for **compliers near the cutoff**: units who receive the treatment because they are on the eligible side of the threshold, and who would not have received it otherwise.
 
@@ -278,17 +269,18 @@ In spatial RD, the running variable may be:
 - distance to the nearest border point;
 - travel distance to the boundary.
 
-Spatial RD is attractive because nearby locations often share many observed and unobserved characteristics. However, it has additional challenges.
+Spatial RD is attractive because nearby locations often share many observed and unobserved characteristics. However, it has two additional challenges.
 
-First, several policies may change at the same boundary. If multiple institutional rules differ across the border, the observed discontinuity may capture the combined effect of these differences rather than isolate the policy of interest. This is sometimes called a **compound treatment** problem. To interpret the discontinuity as the effect of a specific policy, researchers must therefore impose an additional assumption, often referred to as **compound treatment irrelevance**: the other policies or institutional differences that also change at the boundary must not themselves generate a discontinuity in the outcome. An alternative, when the policy of interest is introduced at a known point in time along an already existing boundary, is to combine spatial RD with DiD. By comparing the discontinuity before and after the policy change, this approach can difference out pre-existing border differences, provided that these differences would have remained stable over time in the absence of the policy.
+i) First, several policies may change at the same boundary. If multiple institutional rules differ across the border, the observed discontinuity may capture the combined effect of these differences rather than isolate the effect of the policy of interest. This is sometimes called a **compound treatment** problem. To interpret the discontinuity as the effect of a specific policy, researchers must therefore impose an additional assumption, often referred to as **compound treatment irrelevance**: the other policies or institutional differences that also change at the boundary must not themselves generate a discontinuity in the outcome. An alternative, when the policy of interest is introduced at a known point in time along an already existing boundary, is to combine spatial RD with DiD. By comparing the discontinuity before and after the policy change, this approach can difference out pre-existing border differences, provided that these differences would have remained stable over time in the absence of the policy [@eggers2018; @grembi2016].
 
-Second, the no-interference assumption may be more fragile in spatial RD designs than in traditional RD designs. Units located on opposite sides of a geographic boundary are often close to one another and may interact through local labor markets, housing markets, commuting flows, or social networks. As a result, the treatment assigned on one side of the border may affect outcomes on the other side as well.
+ii) Second, the no-interference assumption may be more fragile in spatial RD designs than in the canonical RD design. Units located on opposite sides of a geographic boundary are often close to one another and may interact through local labor markets, housing markets, commuting flows, or social networks. As a result, the treatment assigned on one side of the border may affect outcomes on the other side as well.
 
-## Empirical Example: The West-German *Zonenrandgebiet*
+## Spatial RD Empirical Illustration: The West-German *Zonenrandgebiet*
+
 
 A useful example of a **spatial RD** design is the study by von Ehrlich and Seidel [-@vonehrlich2018] on the long-run effects of place-based policy in the West-German *Zonenrandgebiet*.
 
-The policy targeted municipalities located within a certain distance of the inner-German border. The policy was introduced to compensate municipalities close to the inner-German border for the economic disadvantages created by the division of Germany. The new border abruptly turned these areas into peripheral locations, cutting them off from former markets and economic connections and weakening their development prospects. The geographic eligibility rule, which defined the *Zonenrandgebiet* as an approximately 40-km-wide band along the inner-German border, generated a discontinuity in treatment assignment at the boundary of the assisted area: municipalities just inside the eligible border zone received support, while nearby municipalities just outside did not. The key idea of the design is therefore simple. Municipalities located very close to the same boundary are likely to be similar in many respects, except for their eligibility status. This makes it possible to compare units on opposite sides of the border and interpret discontinuous differences in outcomes as evidence of a treatment effect.
+The policy targeted areas in West Germany located near the border with East Germany and Czechoslovakia. Eligibility was determined by geographical criteria, creating a boundary within West Germany that separated areas receiving additional public support from those that did not. The policy was introduced in 1971 to compensate areas near the inner-German border for the economic disadvantages created by the division of Germany. The new border had turned these areas into peripheral locations, cutting them off from former markets and economic connections. The government therefore introduced additional public support for the *Zonenrandgebiet*, a geographical area extending approximately 40 km from West Germany's borders with East Germany and Czechoslovakia.^[Eligibility was determined at the district level: districts qualified if at least 50% of their area or population was located within 40 km of these borders.] This geographical rule created a discontinuity in policy eligibility at the western boundary of the assisted area, within West Germany. Municipalities just inside this boundary were eligible for support, while nearby municipalities just outside were not.
 
 The figure below illustrates the geographic discontinuity exploited in the study. The authors find that the subsidies produced persistent increases in local economic activity, even after the program ended, although part of these gains appears to reflect the relocation of economic activity from nearby untreated areas.
 
@@ -296,7 +288,7 @@ The figure below illustrates the geographic discontinuity exploited in the study
 
 ## Summary
 
-An RD design exploits a discontinuous treatment rule. If units cannot precisely manipulate the running variable and potential outcomes vary smoothly at the cutoff, units just below and just above the threshold are expected to be similar in all respects except treatment status.
+An RD design exploits a discontinuous treatment rule. If potential outcomes vary smoothly at the cutoff, units just below and just above the threshold are expected to be similar in all respects except treatment status.
 
 In a sharp RD, treatment changes deterministically at the cutoff. In a fuzzy RD, the cutoff changes the probability of treatment, and the design is interpreted similarly to an instrumental variables strategy.
 

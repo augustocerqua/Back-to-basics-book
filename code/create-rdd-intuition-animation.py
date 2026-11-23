@@ -1,4 +1,4 @@
-"""Create a six-second animated explanation of a sharp RD design."""
+"""Create a twelve-second animated explanation of a sharp RD design."""
 
 from io import BytesIO
 from pathlib import Path
@@ -10,7 +10,7 @@ from PIL import Image
 
 OUTPUT = Path("images/rdd-intuition-animation.gif")
 FRAME_COUNT = 60
-FRAME_DURATION_MS = 100
+FRAME_DURATION_MS = 200
 WIDTH_PX = 1200
 HEIGHT_PX = 675
 DPI = 120
