@@ -557,10 +557,13 @@ window.Quarto = {
   <li><a href="#the-basic-intuition" id="toc-the-basic-intuition" class="nav-link active" data-scroll-target="#the-basic-intuition"><span class="header-section-number">10.1</span> The basic intuition</a></li>
   <li><a href="#why-not-use-a-single-untreated-unit-or-a-simple-average-of-untreated-units" id="toc-why-not-use-a-single-untreated-unit-or-a-simple-average-of-untreated-units" class="nav-link" data-scroll-target="#why-not-use-a-single-untreated-unit-or-a-simple-average-of-untreated-units"><span class="header-section-number">10.2</span> Why not use a single untreated unit or a simple average of untreated units?</a></li>
   <li><a href="#the-donor-pool" id="toc-the-donor-pool" class="nav-link" data-scroll-target="#the-donor-pool"><span class="header-section-number">10.3</span> The donor pool</a></li>
-  <li><a href="#pre-treatment-fit" id="toc-pre-treatment-fit" class="nav-link" data-scroll-target="#pre-treatment-fit"><span class="header-section-number">10.4</span> Pre-treatment fit</a></li>
+  <li><a href="#pre-treatment-fit" id="toc-pre-treatment-fit" class="nav-link" data-scroll-target="#pre-treatment-fit"><span class="header-section-number">10.4</span> Pre-treatment fit</a>
+  <ul class="collapse">
+  <li><a href="#choosing-the-weights-out-of-sample" id="toc-choosing-the-weights-out-of-sample" class="nav-link" data-scroll-target="#choosing-the-weights-out-of-sample"><span class="header-section-number">10.4.1</span> Choosing the weights out of sample</a></li>
+  </ul></li>
   <li><a href="#estimating-the-effect" id="toc-estimating-the-effect" class="nav-link" data-scroll-target="#estimating-the-effect"><span class="header-section-number">10.5</span> Estimating the effect</a></li>
   <li><a href="#the-peculiarity-of-analyzing-a-single-treated-unit" id="toc-the-peculiarity-of-analyzing-a-single-treated-unit" class="nav-link" data-scroll-target="#the-peculiarity-of-analyzing-a-single-treated-unit"><span class="header-section-number">10.6</span> The peculiarity of analyzing a single treated unit</a></li>
-  <li><a href="#the-key-assumptions-behind-scm" id="toc-the-key-assumptions-behind-scm" class="nav-link" data-scroll-target="#the-key-assumptions-behind-scm"><span class="header-section-number">10.7</span> The key assumptions behind SCM</a></li>
+  <li><a href="#what-makes-an-scm-design-credible" id="toc-what-makes-an-scm-design-credible" class="nav-link" data-scroll-target="#what-makes-an-scm-design-credible"><span class="header-section-number">10.7</span> What makes an SCM design credible?</a></li>
   <li><a href="#when-scm-is-useful" id="toc-when-scm-is-useful" class="nav-link" data-scroll-target="#when-scm-is-useful"><span class="header-section-number">10.8</span> When SCM is useful</a></li>
   <li><a href="#example-the-economic-effects-of-german-reunification" id="toc-example-the-economic-effects-of-german-reunification" class="nav-link" data-scroll-target="#example-the-economic-effects-of-german-reunification"><span class="header-section-number">10.9</span> Example: The Economic Effects of German Reunification</a></li>
   <li><a href="#recent-developments" id="toc-recent-developments" class="nav-link" data-scroll-target="#recent-developments"><span class="header-section-number">10.10</span> Recent developments</a></li>
@@ -593,7 +596,8 @@ window.Quarto = {
 
 <!--When a policy affects only one unit, or a small number of aggregate units, constructing a credible counterfactual becomes especially challenging.
 -->
-<p>Most impact evaluation methods rely on comparisons between many treated and untreated units. This logic is harder to apply when treatment is assigned to a single country, region, city, or municipality. In such settings, no individual untreated unit is likely to provide a fully convincing representation of what would have happened to the treated unit in the absence of the intervention. The <strong>synthetic control method (SCM)</strong> addresses this problem by constructing the counterfactual as a weighted combination of untreated units.</p>
+<p>All the impact evaluation methods discussed so far have relied on data from many treated and untreated units to estimate causal effects. But what happens when only one unit, such as a country, region, city, or municipality, receives the treatment? In such settings, no individual untreated unit is likely to provide a fully convincing representation of what would have happened to the treated unit in the absence of the intervention. The <strong>synthetic control method (SCM)</strong> addresses this problem by constructing the counterfactual as a weighted combination of untreated units.</p>
+<p>The approach was introduced by <span class="citation" data-cites="abadie2003basque">Abadie and Gardeazabal (<a href="references.html#ref-abadie2003basque" role="doc-biblioref">2003</a>)</span> in their study of the economic costs of conflict in the Basque Country and developed further by <span class="citation" data-cites="abadie2010synthetic">Abadie et al. (<a href="references.html#ref-abadie2010synthetic" role="doc-biblioref">2010</a>)</span> in their evaluation of California’s tobacco control program.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -606,26 +610,8 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/SCM_in_a_figure.png" class="img-fluid figure-img"></p>
-<figcaption>SCM builds the counterfactual as a weighted average of untreated units and then compares the treated unit with this synthetic counterpart after the intervention.</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>SCM in a figure (alternative version)
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/SCM_in_a_figure_version3.png" class="img-fluid figure-img" style="width:80.0%"></p>
-<figcaption>SCM constructs a <strong>synthetic control</strong> by taking a weighted average of untreated donor units. The weights are chosen so that the synthetic control resembles the treated unit before the intervention, in terms of relevant pre-treatment characteristics such as age, wage, and years of education. The treated unit is then compared with this synthetic counterpart after the intervention to estimate the treatment effect.</figcaption>
+<p><img src="../images/scm-in-a-figure-combined.png" class="img-fluid figure-img"></p>
+<figcaption>SCM builds a synthetic control by weighting untreated donors to match the treated unit’s pre-treatment outcome path and relevant predictors as closely as possible. The same weights are then applied after the intervention. The gap between the treated and synthetic outcomes gives the estimated treatment effect for that period.</figcaption>
 </figure>
 </div>
 </div>
@@ -633,7 +619,7 @@ window.Quarto = {
 <section id="the-basic-intuition" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="the-basic-intuition"><span class="header-section-number">10.1</span> The basic intuition</h2>
 <p>The idea is simple. Instead of comparing the treated unit with one untreated unit, SCM compares it with a <strong>weighted combination of untreated units</strong>.</p>
-<p>The untreated units used to build this weighted combination are called the <strong>donor pool</strong>. Each unit in the donor pool receives a weight. In general, units that look more similar to the treated unit before the treatment receive larger weights, while units that are less useful for reproducing the treated unit receive smaller weights or no weight at all. The resulting weighted average is the <strong>synthetic control unit</strong>.</p>
+<p>The untreated units used to build this weighted combination are called the <strong>donor pool</strong> (see Section 10.3). Each unit in the donor pool receives a weight. In general, units that look more similar to the treated unit before the treatment receive larger weights, while units that are less useful for reproducing the treated unit receive smaller weights or no weight at all. The resulting weighted average is the <strong>synthetic control unit</strong>.</p>
 <p>The goal is to construct a synthetic unit that closely reproduces the treated unit before the intervention. If the treated unit and the synthetic control follow similar pre-treatment trajectories, especially for the outcome of interest, this provides support for using the synthetic control as an approximation of how the treated unit’s outcome would have evolved in the absence of the intervention.</p>
 <p>After the treatment occurs, the causal effect is estimated by comparing the observed outcome of the treated unit with the outcome of its synthetic counterpart.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
@@ -661,8 +647,8 @@ window.Quarto = {
 <section id="the-donor-pool" class="level2 page-columns page-full" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="the-donor-pool"><span class="header-section-number">10.3</span> The donor pool</h2>
 <p>The choice of the donor pool is crucial. The donor pool should include untreated units that are potentially comparable to the treated unit.</p>
-<p>Including units that are very different from the treated unit can be problematic, even if they help improve the pre-treatment fit. With a very broad or poorly selected donor pool, the algorithm may find a combination of unrelated units that reproduces the treated unit before the intervention only by chance.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> This is a form of <strong>overfitting</strong>: the synthetic control may look good in the pre-treatment period, but it may not represent a credible counterfactual after the treatment.</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;A donor unit can receive a positive weight even if it is individually quite different from the treated unit, because SCM chooses weights for the <strong>combination</strong> of donors rather than evaluating each donor in isolation. Differences in one donor may be offset by differences in others, so that their weighted average closely matches the treated unit.</p></div></div><p>For this reason, the donor pool should not be chosen mechanically or by uncritically including all available untreated units. It should be restricted to units that, based on substantive knowledge of the empirical setting, could plausibly have followed a similar trajectory to the treated unit in the absence of the intervention. The goal is not simply to obtain the best possible pre-treatment fit, but to construct a counterfactual that is both empirically accurate and substantively credible.</p>
+<p>Including units that are very different from the treated unit can be problematic, even if they help improve the pre-treatment fit. With a very broad or poorly selected donor pool, the algorithm may find a combination of unrelated untreated units that reproduces the treated unit before the intervention only by chance.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> This is a form of <strong>overfitting</strong>: the synthetic control may look good in the pre-treatment period, but it may not represent a credible counterfactual after treatment.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;A donor unit can receive a positive weight even if it is individually quite different from the treated unit, because SCM chooses weights for the <strong>combination</strong> of donors rather than evaluating each donor in isolation. Differences in one donor may be offset by differences in others, so that their weighted average closely matches the treated unit.</p></div><div id="fn2"><p><sup>2</sup>&nbsp;<strong>Overfitting</strong> occurs when a model captures not only meaningful patterns in the data but also random fluctuations or noise. As a result, it may fit the data used to construct the model very well while performing poorly on new observations. In SCM, this means that an excellent pre-treatment fit does not necessarily translate into accurate predictions of the untreated outcome after treatment.</p></div></div><p>For this reason, the donor pool should not be chosen mechanically or by uncritically including all available untreated units. It should be restricted to units that, based on substantive knowledge of the empirical setting, could plausibly have followed a similar trajectory to the treated unit in the absence of the intervention. The goal is not simply to obtain the best possible pre-treatment fit, but to construct a counterfactual that is both empirically accurate and substantively credible.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -673,12 +659,12 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>A large donor pool is not always better</strong>. Adding many untreated units may improve the pre-treatment fit, but if some units are not genuinely comparable, the synthetic control may simply overfit pre-treatment patterns.</p>
-<p>The donor pool should include credible comparison units, not every untreated unit available in the data.</p>
+<p><strong>A larger donor pool is not necessarily better.</strong> Adding more untreated units may improve the pre-treatment fit, but including units that are not genuinely comparable to the treated unit can increase the risk of overfitting and undermine the credibility of the estimated counterfactual.</p>
+<p>Researchers should therefore carefully select and justify the donor pool, prioritizing credible comparison units rather than simply including all available untreated units.</p>
 </div>
 </div>
 </section>
-<section id="pre-treatment-fit" class="level2" data-number="10.4">
+<section id="pre-treatment-fit" class="level2 page-columns page-full" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="pre-treatment-fit"><span class="header-section-number">10.4</span> Pre-treatment fit</h2>
 <p>The credibility of SCM depends heavily on the quality of the <strong>pre-treatment fit</strong>.</p>
 <p>Before the intervention, the treated unit and the synthetic control should display similar values of the outcome and relevant predictors. If the synthetic control cannot reproduce the treated unit before the treatment, it is difficult to trust it as a reliable counterfactual after the treatment.</p>
@@ -701,6 +687,24 @@ window.Quarto = {
 <p>These outputs make it possible to see <strong>which untreated units contributed to the counterfactual</strong>, how much they contributed, and whether the synthetic control provides a credible pre-treatment fit.</p>
 </div>
 </div>
+<section id="choosing-the-weights-out-of-sample" class="level3 page-columns page-full" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="choosing-the-weights-out-of-sample"><span class="header-section-number">10.4.1</span> Choosing the weights out of sample</h3>
+<p>In the opening example, the four donors receive weights of 40%, 35%, 25%, and 0%. But how do we determine these weights? One approach is to divide the pre-treatment period into two parts: an earlier <strong>training window</strong>, used to construct candidate synthetic controls, and a later <strong>validation window</strong>, used to assess how well they predict outcomes not used in their construction <span class="citation" data-cites="abadie2015comparative">(<a href="references.html#ref-abadie2015comparative" role="doc-biblioref">Abadie et al. 2015</a>)</span>.</p>
+<p>The procedure works as follows:</p>
+<ol type="1">
+<li><p><strong>Try different predictor weights.</strong> Suppose we want to match the treated region using three characteristics: mean wages, mean age, and mean years of education. We start by assigning different levels of importance to these predictors. For example, one combination might assign 60% to wages, 20% to age, and 20% to education, while another might assign 40%, 30%, and 30%, respectively. For each combination, the algorithm searches for the <strong>donor weights</strong> (the shares assigned to regions A, B, C, and D) that best reproduce the treated region’s characteristics in the training window. We therefore obtain a different candidate synthetic control for each set of predictor weights.</p></li>
+<li><p><strong>Compare predictions in the validation window.</strong> Keeping each candidate’s donor weights fixed, we examine how closely its synthetic control reproduces the treated region’s wages during validation. We measure prediction accuracy using the root mean squared prediction error (RMSE).<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> In the GIF below, three candidate combinations are compared. The best-performing one assigns 40% importance to mean wages, 30% to mean age, and 30% to education, achieving the lowest validation RMSE (0.12).</p></li>
+<li><p><strong>Construct the final synthetic control.</strong> We retain the selected predictor weights but recalculate the donor weights using predictors from the later pre-treatment window. In our example, the final synthetic control assigns 40% to donor A, 35% to B, 25% to C, and 0% to D. These weights remain fixed after treatment begins.</p></li>
+</ol>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;The <strong>RMSE</strong> summarizes the differences between predicted and observed outcomes by squaring these differences, averaging them, and taking the square root. Lower values indicate better predictive accuracy.</p></div></div><p>Finally, we compare the treated region’s observed post-treatment outcomes with those of the synthetic control to estimate the treatment effect.</p>
+<p><strong>The key idea is to choose predictor weights based on their ability to reproduce outcomes in periods not used to construct the candidate synthetic controls.</strong> Importantly, both training and validation take place before treatment, so no post-treatment information is used to select the weights.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/scm-out-of-sample-weights.gif" class="img-fluid figure-img"></p>
+<figcaption>Out-of-sample weight selection in the four-donor example. Three candidate predictor-weight combinations are evaluated using pre-treatment validation data. The best combination is then used to recalculate donor weights before estimating the post-treatment effect. All values are illustrative.</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="estimating-the-effect" class="level2" data-number="10.5">
 <h2 data-number="10.5" class="anchored" data-anchor-id="estimating-the-effect"><span class="header-section-number">10.5</span> Estimating the effect</h2>
@@ -708,21 +712,26 @@ window.Quarto = {
 <p>If the treated unit and the synthetic control were very similar before the treatment, but diverge after the treatment, this divergence can be interpreted as the estimated effect of the intervention.</p>
 <p>The estimated effect can vary over time. This is particularly useful when the impact of a policy is not immediate but gradually emerges during the post-treatment period, or when the effect is initially strong and then fades over time.</p>
 </section>
-<section id="the-peculiarity-of-analyzing-a-single-treated-unit" class="level2" data-number="10.6">
+<section id="the-peculiarity-of-analyzing-a-single-treated-unit" class="level2 page-columns page-full" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="the-peculiarity-of-analyzing-a-single-treated-unit"><span class="header-section-number">10.6</span> The peculiarity of analyzing a single treated unit</h2>
-<p>Estimating a causal effect is especially challenging when there is only <strong>one treated unit</strong>. In this setting, the estimate may be highly sensitive to the specific way in which the counterfactual is constructed, because there is no averaging across many treated units that can smooth out unit-specific shocks or idiosyncratic patterns.</p>
-<p>For this reason, SCM applications require particular care. Having many pre-treatment periods can help reduce this volatility, because it allows the researcher to assess whether the synthetic control consistently reproduces the treated unit before the intervention. A long and informative pre-treatment period does not solve all problems, but it strengthens the credibility of the comparison by showing whether the synthetic control can reproduce the treated unit over an extended period before the intervention.</p>
-<p>Statistical inference also differs from more conventional evaluation settings. Since SCM is often applied to one treated unit, traditional large-sample inference cannot be used to assess whether the estimated effect is statistically significant. A common solution is to rely on permutation or placebo tests. The same procedure is applied as if each untreated unit had been treated, generating a distribution of placebo effects. The effect estimated for the actual treated unit can then be compared with this distribution: if it is unusually large relative to the placebo effects, the evidence in favor of a genuine treatment effect is stronger.</p>
+<p>Estimating a causal effect is especially challenging when there is only <strong>one treated unit</strong>. In this setting, the estimate may be highly sensitive to how the counterfactual is constructed, because there is no averaging across many treated units to smooth out unit-specific shocks or idiosyncratic patterns.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;<em>Unit-specific shocks</em> are unexpected events that affect a particular unit, such as the closure of a major factory in a municipality. <em>Idiosyncratic patterns</em> are distinctive features of how a unit’s outcome evolves over time, which may not be shared by other units or reflect general trends.</p></div></div><p>For this reason, SCM applications require particular care. Having many pre-treatment periods can help reduce this volatility, because it allows the researcher to assess whether the synthetic control consistently reproduces the treated unit before the intervention. A long and informative pre-treatment period does not solve all problems, but it strengthens the credibility of the comparison by showing whether the synthetic control can reproduce the treated unit over an extended period before the intervention.</p>
+<p>Statistical inference in SCM requires particular care. Since the method is often applied to a single treated unit, conventional approaches to statistical inference based on having many treated units may not be appropriate. A common alternative is to use <strong>placebo or permutation tests</strong>, which assess whether the estimated treatment effect is unusually large compared with effects obtained when the same procedure is applied to untreated units.</p>
+<p>The intuition is straightforward. Suppose we estimate the effect of a policy introduced in one region in 2015. We then repeat the SCM analysis several times, each time pretending that a different untreated region received the same policy in 2015. For each of these placebo regions, we construct a synthetic control and calculate the difference between its observed outcome and its estimated counterfactual after 2015. Since these regions did not actually receive the policy, their estimated effects are called <strong>placebo effects</strong>. This procedure generates a distribution of placebo effects against which we can compare the estimate for the actual treated region. If the estimated effect is much larger than most placebo effects, this provides stronger evidence that the observed difference is associated with the intervention rather than with ordinary variation in outcomes.</p>
+<p>Importantly, placebo tests provide useful evidence about the credibility of the estimated effect, but they do not automatically establish statistical significance or causal identification.</p>
 </section>
-<section id="the-key-assumptions-behind-scm" class="level2 page-columns page-full" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="the-key-assumptions-behind-scm"><span class="header-section-number">10.7</span> The key assumptions behind SCM</h2>
-<p>SCM is credible only if the synthetic control provides a convincing approximation of what would have happened to the treated unit in the absence of the treatment. This requires several conditions.</p>
+<section id="what-makes-an-scm-design-credible" class="level2 page-columns page-full" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="what-makes-an-scm-design-credible"><span class="header-section-number">10.7</span> What makes an SCM design credible?</h2>
+<p>SCM is credible when the synthetic control provides a convincing approximation of what would have happened to the treated unit in the absence of treatment. Several factors contribute to the credibility of this comparison.</p>
 <ol type="1">
-<li><p><strong>The donor pool should be carefully chosen and contain units that are reasonably comparable to the treated unit.</strong> If the treated unit is very different from all available untreated units, no weighted average of them is likely to provide a credible counterfactual. At the same time, the goal is not merely to obtain a good statistical fit, but to construct a synthetic control from donors that are also substantively plausible comparisons.</p></li>
-<li><p>The synthetic control should reproduce the treated unit well before the intervention. A good <strong>pre-treatment fit</strong> is essential: if the synthetic unit does not behave like the treated unit before treatment, it is difficult to believe that it represents what would have happened afterward in the absence of treatment.</p></li>
-<li><p>The pre-treatment period should be sufficiently informative. SCM works best when the treated and untreated units are observed for several periods before the intervention, so that the algorithm has enough information to construct a credible synthetic counterpart.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p></li>
+<li><p><strong>The donor pool should contain credible comparison units.</strong> Donors should be selected based on their relevance to the treated unit, rather than simply including every available untreated unit. The goal is not merely to achieve a good statistical fit, but to construct a synthetic control from units that are also substantively plausible comparisons.</p></li>
+<li><p><strong>The synthetic control should reproduce the treated unit well before treatment.</strong> A good pre-treatment fit is important: if the synthetic control does not follow a similar outcome trajectory before the intervention, it is difficult to believe that it can reproduce what would have happened afterward in the absence of treatment. However, a good fit alone does not guarantee a credible counterfactual.</p></li>
+<li><p><strong>The pre-treatment period should be sufficiently informative.</strong> SCM generally benefits from observing treated and untreated units over many periods before the intervention. This gives the algorithm more information to construct a credible synthetic control and allows researchers to assess whether the similarity between treated and synthetic units is sustained over time.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p></li>
+<li><p><strong>The relationship between the treated unit and its synthetic control should remain stable in the absence of treatment.</strong> Even if their outcomes follow similar trajectories before the intervention, they may diverge afterward because of other events or shocks that affect them differently. Researchers should therefore consider whether the synthetic control would plausibly continue to reproduce the treated unit’s outcome trajectory in the absence of treatment.</p></li>
+<li><p><strong>Treatment should not affect outcomes before its implementation or influence the donor units.</strong> If the treated unit anticipates the intervention and changes its behavior beforehand, the pre-treatment period may already be contaminated by treatment effects. Similarly, if the intervention generates <strong>spillover effects</strong> on donor units, their outcomes may no longer represent what would have happened without treatment. Both situations can undermine the credibility of the synthetic control.</p></li>
 </ol>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;With only a few pre-treatment periods, it is relatively easy for the algorithm to find a combination of donor units that fits the treated unit well, potentially even by chance. A close fit becomes more informative when it is sustained over a long pre-treatment period, because reproducing the treated unit’s trajectory across many periods is more demanding and therefore provides stronger support for the credibility of the synthetic control.</p></div></div></section>
+<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;With only a few pre-treatment periods, the algorithm may find a combination of donors that fits the treated unit well simply by chance. A close fit sustained over a longer period is more informative because reproducing the treated unit’s trajectory across many periods is more demanding.</p></div></div><p>These conditions highlight an important lesson: <strong>a good pre-treatment fit is necessary for a convincing SCM application, but it is not sufficient to establish causality.</strong> Researchers must also justify their choice of donors, examine the institutional context, and assess whether the synthetic control provides a credible counterfactual after treatment.</p>
+</section>
 <section id="when-scm-is-useful" class="level2" data-number="10.8">
 <h2 data-number="10.8" class="anchored" data-anchor-id="when-scm-is-useful"><span class="header-section-number">10.8</span> When SCM is useful</h2>
 <p>SCM is especially useful for evaluating aggregate interventions affecting one or a small number of aggregate units, such as countries, regions, cities, or municipalities.</p>
@@ -805,8 +814,8 @@ Figure&nbsp;10.1: Before reunification, actual West Germany and synthetic West G
 <section id="summing-up" class="level2 page-columns page-full" data-number="10.11">
 <h2 data-number="10.11" class="anchored" data-anchor-id="summing-up"><span class="header-section-number">10.11</span> Summing up</h2>
 <p>SCM is a powerful way to make counterfactual construction explicit. It is particularly useful when the treatment affects one aggregate unit and no single untreated unit provides a convincing comparison.</p>
-<p>Its main strengths are that, among CBCMs, it is the only method in the evaluator’s toolkit that is suitable for estimating causal effects when there is a single treated unit, and that it constructs the synthetic counterfactual in a transparent manner.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> SCM shows which untreated units contribute to the counterfactual, how much weight they receive, and how well the resulting synthetic unit reproduces the treated unit before the intervention.</p>
-<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Other CBCMs can in principle be adapted to settings with a single treated unit, but unlike SCM they are not specifically designed to construct a counterfactual for one treated unit.</p></div></div><p>At the same time, SCM is not a magic formula. Its credibility depends on the quality of the donor pool, the length and informativeness of the pre-treatment period, the absence of spillovers (as for all control-based counterfactual methods), and the ability of the synthetic control to reproduce the treated unit before the treatment.</p>
+<p>One of SCM’s main strengths is that it is specifically designed to estimate causal effects even when there is only <strong>one treated unit</strong>. Another important advantage is its transparency: SCM shows which untreated units contribute to the counterfactual, how much weight each receives, and how closely their weighted combination reproduces the treated unit’s outcomes before treatment.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;Other evaluation methods can also be adapted to settings with a single treated unit, but SCM was specifically developed to construct a credible counterfactual in such cases.</p></div></div><p>At the same time, SCM is not a magic formula. Its credibility depends on the quality of the donor pool, the length and informativeness of the pre-treatment period, the absence of spillovers (as for all control-based counterfactual methods), and the ability of the synthetic control to reproduce the treated unit before the treatment.</p>
 <div class="callout callout-style-simple callout-note callout-titled" title="Key SCM formulae">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -894,8 +903,14 @@ Y_{1t}
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abadie2010synthetic" class="csl-entry" role="listitem">
+Abadie, Alberto, Alexis Diamond, and Jens Hainmueller. 2010. <span>“Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of <span>California</span>’s Tobacco Control Program.”</span> <em>Journal of the American Statistical Association</em> 105 (490): 493–505. <a href="https://doi.org/10.1198/jasa.2009.ap08746">https://doi.org/10.1198/jasa.2009.ap08746</a>.
+</div>
 <div id="ref-abadie2015comparative" class="csl-entry" role="listitem">
 Abadie, Alberto, Alexis Diamond, and Jens Hainmueller. 2015. <span>“Comparative Politics and the Synthetic Control Method.”</span> <em>American Journal of Political Science</em> 59 (2): 495–510.
+</div>
+<div id="ref-abadie2003basque" class="csl-entry" role="listitem">
+Abadie, Alberto, and Javier Gardeazabal. 2003. <span>“The Economic Costs of Conflict: A Case Study of the <span>Basque Country</span>.”</span> <em>American Economic Review</em> 93 (1): 113–32. <a href="https://doi.org/10.1257/000282803321455188">https://doi.org/10.1257/000282803321455188</a>.
 </div>
 <div id="ref-arkhangelsky2021synthetic" class="csl-entry" role="listitem">
 Arkhangelsky, Dmitry, Susan Athey, David A. Hirshberg, Guido W. Imbens, and Stefan Wager. 2021. <span>“Synthetic Difference-in-Differences.”</span> <em>American Economic Review</em> 111 (12): 4088–118. <a href="https://doi.org/10.1257/aer.20190159">https://doi.org/10.1257/aer.20190159</a>.

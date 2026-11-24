@@ -1,4 +1,4 @@
-"""Create a nine-second animated explanation of synthetic control."""
+"""Create an 18-second animated explanation of synthetic control."""
 
 from io import BytesIO
 from pathlib import Path
@@ -10,7 +10,7 @@ from PIL import Image
 
 OUTPUT = Path("images/scm-germany-reunification-animation.gif")
 FRAME_COUNT = 90
-FRAME_DURATION_MS = 100
+FRAME_DURATION_MS = 200
 WIDTH_PX = 1200
 HEIGHT_PX = 675
 DPI = 120
