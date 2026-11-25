@@ -12,7 +12,7 @@ Event studies organize estimates in event time: periods before and after the tre
 
 Event studies are especially useful when treatment adoption is **staggered**. Some units receive treatment early, others later, and some may never be treated. Instead of estimating a single average treatment effect, event-study methods estimate dynamic effects at different horizons relative to treatment.
 
-![Event-study designs organize estimates in event time: diagnostic estimates before treatment and dynamic effects after treatment starts.](../images/event-study-working-logic_v2.png){width="90%"}
+![Event-study designs align cohorts by the time elapsed since treatment began. The right panel shows illustrative estimates; the diamond at $\ell=-1$ marks the reference period, which is normalized to zero and has no confidence interval. Only the early cohort contributes at $\ell=+2$ and $+3$.](../images/event-study-working-logic_v2.png){#fig-event-study-logic width="100%"}
 
 This chapter focuses on the logic of modern DiD event-study estimators, drawing on recent guides to the literature [@baker2026didguide; @dechaisemartin2026book; @roth2023].
 
@@ -91,7 +91,7 @@ The post-treatment effects, $ATT^{ES}(\ell)$ for $\ell \geq 0$, show how the ATT
 ::: {.callout-note appearance="simple"}
 ### Event-time plot
 
-The right-hand graph of Figure 7.1 provides a typical example of an event-study plot, showing pre-treatment diagnostic estimates and post-treatment dynamic effects, usually with confidence intervals and a vertical line at the treatment date. This visual representation makes the results particularly immediate and easy to interpret, allowing researchers to assess both pre-treatment patterns and the evolution of treatment effects at a glance. This transparency has likely contributed to the widespread adoption of event-study designs in applied research.
+The right-hand panel of @fig-event-study-logic shows pre-treatment diagnostic estimates and post-treatment effects. The point at $\ell=-1$ marks the reference period rather than an estimate. This visual representation makes the results particularly immediate and easy to interpret, allowing researchers to assess both pre-treatment patterns and the evolution of treatment effects at a glance. This transparency has likely contributed to the widespread adoption of event-study designs in applied research.
 :::
 
 

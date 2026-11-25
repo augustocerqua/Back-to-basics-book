@@ -97,7 +97,7 @@ E[Y_{i,pre}(0)\mid D_i=1]
 E[Y_{i,post}(0)-Y_{i,pre}(0)\mid D_i=0].
 $$
 
-In words, the counterfactual post-treatment outcome for the treated group is obtained by taking its pre-treatment outcome and adding the change observed in the control group.^[In addition to parallel trends, identifying the ATT requires the **no-anticipation** assumption and **SUTVA**, both introduced in Chapter 2.]
+In words, the counterfactual post-treatment outcome for the treated group is obtained by taking its pre-treatment outcome and adding the change observed in the control group.^[In addition to parallel trends, this comparison assumes *no anticipation*: the policy does not affect outcomes before treatment begins. It also relies on *SUTVA*, introduced in [Chapter 2](02-potential-outcomes.qmd).]
 
 <!--Importantly, the parallel trends assumption cannot be fully tested. We cannot observe how treated units would have evolved after the intervention in the absence of treatment. What we can check is whether treated and untreated units followed similar trends before the intervention, using pre-treatment outcomes as indirect evidence in support of the assumption.
 -->
@@ -200,7 +200,7 @@ X_i'\theta
 \Delta\varepsilon_i,
 $$
 
-where $\Delta Y_i=Y_{i,\text{post}}-Y_{i,\text{pre}}$. The time-invariant terms, including $X_i'\delta$, disappear.The model therefore compares changes in outcomes between treated and untreated units while accounting for pre-treatment characteristics that may influence how outcomes evolve over time in the absence of treatment.
+where $\Delta Y_i=Y_{i,\text{post}}-Y_{i,\text{pre}}$. The time-invariant terms, including $X_i'\delta$, disappear. The model therefore compares changes in outcomes between treated and untreated units while accounting for pre-treatment characteristics that may influence how outcomes evolve over time in the absence of treatment.
 
 The underlying identifying assumption is **conditional parallel trends**: in the absence of treatment, treated and untreated units with the same observed pre-treatment characteristics would have experienced the same average change in outcomes. Formally,
 
@@ -325,7 +325,7 @@ The matching step makes treated and control units more comparable in terms of ob
 
 A key contribution to this literature is Heckman, Ichimura, and Todd [@heckman1997].
 
-For the two-period case, a matching DiD estimator for the ATT can be written as
+With two periods of panel data, a matching DiD estimator for the ATT can be written as follows:
 
 $$
 \widehat{ATT}_{MDID}

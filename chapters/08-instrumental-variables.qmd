@@ -6,7 +6,7 @@
 ![With a binary treatment, the instrument $Z$ changes participation for some units, the compliers, while other units do not switch. With a binary instrument, relevance, exogeneity, exclusion, and monotonicity identify the average treatment effect for compliers (LATE). The labels illustrate potential treatment statuses under $Z=0$ and $Z=1$.](../images/instrumental-variables-lever.png)
 :::
 
-In observational studies, treated and untreated units often differ in ways that are not fully observed by the researcher. If unobserved factors influence both treatment participation and potential outcomes, the methods introduced in Section 5, such as matching and regression adjustment, will generally produce biased estimates of causal effects. This is because controlling for observed pre-treatment characteristics alone cannot eliminate selection bias arising from unobserved differences between treated and untreated units.
+In observational studies, treated and untreated units often differ in ways that are not fully observed by the researcher. If unobserved factors influence both treatment participation and potential outcomes, the methods introduced in Chapter 5, such as matching and regression adjustment, will generally produce biased estimates of causal effects. This is because controlling for observed pre-treatment characteristics alone cannot eliminate selection bias arising from unobserved differences between treated and untreated units.
 
 Suppose we want to estimate the effect of a treatment $D_i$ on a post-treatment outcome $Y_i$ using the linear model already presented in Chapter 5:
 
@@ -190,8 +190,7 @@ In this setting:
 - $D_i$ is years of schooling;
 - $Y_i$ is wages.
 
-
-The relevance condition requires that quarter of birth be associated with years of schooling. This relationship can be assessed in the first-stage regression. For example, individuals born in the last quarter of the year may complete slightly more schooling than those born earlier, because school-entry and compulsory-schooling rules can make the age at which students are allowed to leave school depend on their quarter of birth.
+The first-stage regression tests whether quarter of birth predicts years of schooling. Students who start school at a younger age may complete more years of schooling by the time they reach the minimum legal age for leaving school.
 
 The exclusion restriction requires that quarter of birth affect wages only through schooling. Unlike relevance, which can be assessed empirically, this assumption is more difficult to justify because we cannot directly rule out other channels through which birth timing might influence wages. For example, quarter of birth could affect wages through differences in early-life health or age relative to classmates, independently of years of schooling. Separately, exogeneity requires that quarter of birth be unrelated to unobserved determinants of wages, such as family background or ability.
 

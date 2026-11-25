@@ -623,7 +623,7 @@ E[Y_i(0) \mid D_i=1] \neq E[Y_i(0) \mid D_i=0].
 <p><span class="math display">\[
 DIM = ATT + \text{Selection bias}.
 \]</span></p>
-<p>This shows why a simple comparison between treated and untreated units does not generally identify the ATT. The clearest exception is the RCT: as shown in <a href="../chapters/04-randomized-experiments.html">Chapter 4</a>, random assignment makes treated and untreated units comparable in expectation, eliminating selection bias. Therefore, the DIM identifies the ATT (which, under random assignment, also equals the ATE).</p>
+<p>This shows why a simple comparison between treated and untreated units does not generally identify the ATT. One exception is an RCT in which all units have the same probability of being assigned to treatment and everyone follows their assignment. In this setting, treated and untreated units are comparable in expectation, so there is no selection bias. The DIM therefore identifies the ATT, which in this setting equals the ATE for the study population (see <a href="../chapters/04-randomized-experiments.html">Chapter 4</a>).</p>
 </div>
 </div>
 </section>

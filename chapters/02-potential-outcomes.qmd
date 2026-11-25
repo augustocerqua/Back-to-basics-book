@@ -53,7 +53,7 @@ The reason is that, although we cannot observe both potential outcomes for the s
 
 ## Potential Outcomes and Randomized Controlled Trials
 
-In [randomized experiments](../chapters/04-randomized-experiments.qmd), units are assigned to treatment or control at random. This means that treatment assignment is independent of the outcomes units would experience with or without treatment (their *potential outcomes*). In simpler terms, units are not selected for treatment because they are expected to do better or worse. As a result, treated and untreated groups are comparable, on average, before the intervention. Formally, random assignment implies^[The symbol $\perp$ denotes statistical independence.] 
+Consider a [randomized experiment](../chapters/04-randomized-experiments.qmd) in which all units have the same probability of being assigned to treatment and everyone follows their assignment. This is called **full compliance**: units assigned to treatment receive it, and units assigned to control do not. In this setting, treatment receipt is independent of the outcomes units would experience with or without treatment (their *potential outcomes*). Formally,^[The symbol $\perp$ denotes statistical independence.]
 
 $$
 (Y_i(1),Y_i(0)) \perp D_i

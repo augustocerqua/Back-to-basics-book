@@ -16,7 +16,7 @@ The approach was introduced by @abadie2003basque in their study of the economic 
 
 The idea is simple. Instead of comparing the treated unit with one untreated unit, SCM compares it with a **weighted combination of untreated units**.
 
-The untreated units used to build this weighted combination are called the **donor pool** (see Section 10.3). Each unit in the donor pool receives a weight. In general, units that look more similar to the treated unit before the treatment receive larger weights, while units that are less useful for reproducing the treated unit receive smaller weights or no weight at all. The resulting weighted average is the **synthetic control unit**.
+The untreated units used to build this weighted combination are called the **donor pool** (see Section 10.3). Each unit in the donor pool receives a weight. The weights are chosen jointly so that the weighted combination resembles the treated unit before the intervention. A donor need not closely resemble the treated unit on its own to receive a positive weight. The resulting weighted average is the **synthetic control unit**.
 
 The goal is to construct a synthetic unit that closely reproduces the treated unit before the intervention. If the treated unit and the synthetic control follow similar pre-treatment trajectories, especially for the outcome of interest, this provides support for using the synthetic control as an approximation of how the treated unit’s outcome would have evolved in the absence of the intervention.
 
@@ -27,7 +27,7 @@ After the treatment occurs, the causal effect is estimated by comparing the obse
 
 SCM is based on a very transparent idea: **the counterfactual is constructed as a weighted average of untreated units.**
 
-The key question is whether this weighted average reproduces the treated unit well before the treatment. If it does, any post-treatment divergence between the treated unit and the synthetic control can be interpreted as evidence of a treatment effect.
+The key question is whether this weighted average reproduces the treated unit well before the treatment. A close pre-treatment fit makes the comparison more credible, but it does not rule out other explanations for a post-treatment gap, such as a separate shock affecting only the treated unit.
 :::
 
 ## Why not use a single untreated unit or a simple average of untreated units?
@@ -104,7 +104,7 @@ Finally, we compare the treated region's observed post-treatment outcomes with t
 
 Once the synthetic control has been constructed, the treatment effect is obtained by comparing the treated unit with its synthetic counterpart after the intervention.
 
-If the treated unit and the synthetic control were very similar before the treatment, but diverge after the treatment, this divergence can be interpreted as the estimated effect of the intervention.
+The gap estimates the treatment effect only if the synthetic control provides a credible estimate of what would have happened to the treated unit without the intervention.
 
 The estimated effect can vary over time. This is particularly useful when the impact of a policy is not immediate but gradually emerges during the post-treatment period, or when the effect is initially strong and then fades over time.
 
@@ -182,7 +182,7 @@ The key diagnostic is the pre-treatment fit.
 
 A simple average of OECD countries does not reproduce West Germany well before the treatment. By contrast, the synthetic control provides a much closer pre-treatment fit.
 
-This matters because the post-treatment comparison is credible only if the synthetic control behaves like West Germany before reunification. Once this condition is satisfied, the divergence between actual West Germany and synthetic West Germany after reunification can be interpreted as the estimated effect of reunification.
+The close pre-reunification fit supports the use of synthetic West Germany as a comparison. The post-reunification gap can be interpreted as the effect of reunification to the extent that the synthetic control credibly represents how West Germany would have evolved without it.
 
 The results suggest that German reunification did not have a large effect on West German GDP per capita in the first two years after reunification. However, from 1992 onward, the two trajectories diverge substantially. Over the period 1990--2003, West German GDP per capita was estimated to be lower than its synthetic counterfactual. By 2003, GDP per capita in synthetic West Germany was about 12% higher than observed GDP per capita in West Germany.
 

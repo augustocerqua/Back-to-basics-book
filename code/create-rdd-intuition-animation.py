@@ -153,10 +153,11 @@ def render_frame(frame, data):
         )
         ax.text(
             -0.76,
-            67.2,
-            "No scholarship",
+            1.025,
+            "Letter of commendation",
+            transform=ax.get_xaxis_transform(),
             ha="center",
-            va="center",
+            va="bottom",
             fontsize=12.5,
             fontweight="bold",
             color=CONTROL,
@@ -164,10 +165,11 @@ def render_frame(frame, data):
         )
         ax.text(
             0.76,
-            67.2,
-            "Scholarship",
+            1.025,
+            "Certificate of Merit",
+            transform=ax.get_xaxis_transform(),
             ha="center",
-            va="center",
+            va="bottom",
             fontsize=12.5,
             fontweight="bold",
             color=TREATED,
@@ -305,7 +307,7 @@ def main():
         duration=FRAME_DURATION_MS,
         loop=0,
         optimize=True,
-        disposal=2,
+        disposal=1,
     )
 
 

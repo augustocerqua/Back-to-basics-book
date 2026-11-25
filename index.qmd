@@ -2,7 +2,7 @@
 
 First version: July 8, 2026
 
-Latest update: November 16, 2026
+Latest update: November 25, 2026
 
 :::
 
@@ -40,7 +40,7 @@ In recent years, transparency has become central to the debate surrounding machi
 
 In a successful RCT, the logic of the comparison is usually easy to understand. Random assignment makes treated and untreated units comparable before the intervention: on average, the two groups are similar in all respects except for the treatment they receive. For example, in a trial testing a new drug, patients are randomly assigned to one of two groups: a treatment group that receives the drug and a control group that does not, so differences in health outcomes after treatment can be credibly attributed to the drug itself. As a result, the untreated group provides a natural benchmark for what would have happened to the treated group in the absence of the intervention. Similarly, in a sharp RD design (see [Chapter 9](chapters/09-regression-discontinuity.qmd)), the role of the comparison units is relatively intuitive. Units just below and just above the cutoff are compared because they are expected to be very similar in all respects, except for treatment assignment.
 
-This clarity is often less immediate in other widely used methods. For instance, in a matching application (see [Chapter 5](chapters/05-selection-on-observables.qmd)), it is not always disclosed which untreated units are actually used to construct the counterfactual, how much weight each of them receives, and whether all treated units are retained in the final matched sample. In a staggered DiD design (see [Chapter 7](https://chapters/07-event-studies.qmd)), describing the comparison group simply as “untreated” can obscure which units actually serve as controls, whether not-yet-treated units are included, and how much the estimate depends on particular groups or time periods. The same issue becomes even more complex in IV designs (see [Chapter 8](chapters/08-instrumental-variables.qmd)), especially when the instrument is non-binary, when multiple instruments are used, or when the empirical specification includes several fixed effects, covariates, and trends.
+This clarity is often less immediate in other widely used methods. For instance, in a matching application (see [Chapter 5](chapters/05-selection-on-observables.qmd)), it is not always disclosed which untreated units are actually used to construct the counterfactual, how much weight each of them receives, and whether all treated units are retained in the final matched sample. In a staggered DiD design (see [Chapter 7](chapters/07-event-studies.qmd)), describing the comparison group simply as “untreated” can obscure which units actually serve as controls, whether not-yet-treated units are included, and how much the estimate depends on particular groups or time periods. The same issue becomes even more complex in IV designs (see [Chapter 8](chapters/08-instrumental-variables.qmd)), especially when the instrument is non-binary, when multiple instruments are used, or when the empirical specification includes several fixed effects, covariates, and trends.
 
 ::: {.callout-note appearance="simple"}
 ## Transparency

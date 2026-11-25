@@ -697,7 +697,7 @@ E[Y_{i,post}(0)-Y_{i,pre}(0)\mid D_i=0].
 <p>In words, the counterfactual post-treatment outcome for the treated group is obtained by taking its pre-treatment outcome and adding the change observed in the control group.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <!--Importantly, the parallel trends assumption cannot be fully tested. We cannot observe how treated units would have evolved after the intervention in the absence of treatment. What we can check is whether treated and untreated units followed similar trends before the intervention, using pre-treatment outcomes as indirect evidence in support of the assumption.
 -->
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;In addition to parallel trends, identifying the ATT requires the <strong>no-anticipation</strong> assumption and <strong>SUTVA</strong>, both introduced in Chapter 2.</p></div></div><div class="callout callout-style-default callout-warning callout-titled">
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;In addition to parallel trends, this comparison assumes <em>no anticipation</em>: the policy does not affect outcomes before treatment begins. It also relies on <em>SUTVA</em>, introduced in <a href="../chapters/02-potential-outcomes.html">Chapter 2</a>.</p></div></div><div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -783,7 +783,7 @@ X_i'\theta
 +
 \Delta\varepsilon_i,
 \]</span></p>
-<p>where <span class="math inline">\(\Delta Y_i=Y_{i,\text{post}}-Y_{i,\text{pre}}\)</span>. The time-invariant terms, including <span class="math inline">\(X_i'\delta\)</span>, disappear.The model therefore compares changes in outcomes between treated and untreated units while accounting for pre-treatment characteristics that may influence how outcomes evolve over time in the absence of treatment.</p>
+<p>where <span class="math inline">\(\Delta Y_i=Y_{i,\text{post}}-Y_{i,\text{pre}}\)</span>. The time-invariant terms, including <span class="math inline">\(X_i'\delta\)</span>, disappear. The model therefore compares changes in outcomes between treated and untreated units while accounting for pre-treatment characteristics that may influence how outcomes evolve over time in the absence of treatment.</p>
 <p>The underlying identifying assumption is <strong>conditional parallel trends</strong>: in the absence of treatment, treated and untreated units with the same observed pre-treatment characteristics would have experienced the same average change in outcomes. Formally,</p>
 <p><span class="math display">\[
 E[Y_{i,\text{post}}(0)-Y_{i,\text{pre}}(0)\mid D_i=1,X_i]
@@ -911,7 +911,7 @@ DDD = DiD_{\text{mothers}} - DiD_{\text{fathers}}.
 <p>Matching DiD combines the logic of matching with the logic of DiD. It is useful when treated and control units differ in observed characteristics, but panel or repeated cross-sectional data are available.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
 <div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;<strong>Repeated cross-sectional data</strong> consist of samples drawn from the same population at different points in time. For example, a survey may collect information on a different sample of households each year. Unlike panel data, repeated cross-sectional data do not follow the same units over time.</p></div></div><p>The matching step makes treated and control units more comparable in terms of observed pre-treatment covariates. The DiD step then accounts for the influence of unobserved characteristics whose effects on the outcome remain constant over time.</p>
 <p>A key contribution to this literature is Heckman, Ichimura, and Todd <span class="citation" data-cites="heckman1997">(<a href="references.html#ref-heckman1997" role="doc-biblioref">Heckman et al. 1997</a>)</span>.</p>
-<p>For the two-period case, a matching DiD estimator for the ATT can be written as</p>
+<p>With two periods of panel data, a matching DiD estimator for the ATT can be written as follows:</p>
 <p><span class="math display">\[
 \widehat{ATT}_{MDID}
 =

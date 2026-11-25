@@ -611,10 +611,14 @@ window.Quarto = {
 </div>
 </div>
 <p>Event studies are especially useful when treatment adoption is <strong>staggered</strong>. Some units receive treatment early, others later, and some may never be treated. Instead of estimating a single average treatment effect, event-study methods estimate dynamic effects at different horizons relative to treatment.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../images/event-study-working-logic_v2.png" class="img-fluid figure-img" style="width:90.0%"></p>
-<figcaption>Event-study designs organize estimates in event time: diagnostic estimates before treatment and dynamic effects after treatment starts.</figcaption>
+<div id="fig-event-study-logic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-event-study-logic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/event-study-working-logic_v2.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-event-study-logic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Event-study designs align cohorts by the time elapsed since treatment began. The right panel shows illustrative estimates; the diamond at <span class="math inline">\(\ell=-1\)</span> marks the reference period, which is normalized to zero and has no confidence interval. Only the early cohort contributes at <span class="math inline">\(\ell=+2\)</span> and <span class="math inline">\(+3\)</span>.
+</figcaption>
 </figure>
 </div>
 <p>This chapter focuses on the logic of modern DiD event-study estimators, drawing on recent guides to the literature <span class="citation" data-cites="baker2026didguide dechaisemartin2026book roth2023">(<a href="references.html#ref-baker2026didguide" role="doc-biblioref">Baker et al. 2026</a>; <a href="references.html#ref-dechaisemartin2026book" role="doc-biblioref">Chaisemartin and D’Haultfœuille 2026</a>; <a href="references.html#ref-roth2023" role="doc-biblioref">Roth et al. 2023</a>)</span>.</p>
@@ -680,7 +684,7 @@ E\left[Y_{it}(g)-Y_{it}(\infty)\mid G_i=g\right],
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The right-hand graph of Figure 7.1 provides a typical example of an event-study plot, showing pre-treatment diagnostic estimates and post-treatment dynamic effects, usually with confidence intervals and a vertical line at the treatment date. This visual representation makes the results particularly immediate and easy to interpret, allowing researchers to assess both pre-treatment patterns and the evolution of treatment effects at a glance. This transparency has likely contributed to the widespread adoption of event-study designs in applied research.</p>
+<p>The right-hand panel of <a href="#fig-event-study-logic" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> shows pre-treatment diagnostic estimates and post-treatment effects. The point at <span class="math inline">\(\ell=-1\)</span> marks the reference period rather than an estimate. This visual representation makes the results particularly immediate and easy to interpret, allowing researchers to assess both pre-treatment patterns and the evolution of treatment effects at a glance. This transparency has likely contributed to the widespread adoption of event-study designs in applied research.</p>
 </div>
 </div>
 </section>
