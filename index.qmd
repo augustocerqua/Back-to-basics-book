@@ -80,9 +80,9 @@ Trying to estimate several causal effects at once often leads to ambiguity. It b
 
 ### The rest of the book
 
-After covering the basic concepts of impact evaluation and the most widely used evaluation approaches, the second part of the book turns to selected topics in impact evaluation, including:
+The later chapters explore selected topics in impact evaluation and show how to apply the main methods in practice:
 
-- **Forecasting-based counterfactual methods (FBCMs)**. These methods do not build the counterfactual by comparing treated units with untreated units. Instead, they use the treated unit’s pre-treatment trajectory and other predictors to forecast what its outcome would have been in the post-treatment period without the intervention. The estimated treatment effect is the difference between the observed post-treatment outcome and this forecasted counterfactual.
+- **Forecast-based counterfactual methods (FBCMs)**. These methods do not build the counterfactual by comparing treated units with untreated units. Instead, they use the treated unit’s pre-treatment trajectory and other predictors to forecast what its outcome would have been in the post-treatment period without the intervention. The estimated treatment effect is the difference between the observed post-treatment outcome and this forecasted counterfactual.
 
 - **Spillovers and interference.** We will discuss what happens when the treatment affects not only treated units, but also the outcomes of some or all untreated units. In these settings, untreated units may no longer provide a 'clean' counterfactual.
 

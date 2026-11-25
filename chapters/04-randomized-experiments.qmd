@@ -43,7 +43,7 @@ $$
 (Y_i(1),Y_i(0)) \perp D_i.
 $$
 
-This condition is crucial. It means that treated and control units do not differ systematically in terms of the outcomes they would have had under treatment or under control. Any difference between the two groups is due only to random sampling variation.
+This condition is crucial. It means that treated and control units do not systematically differ in their potential outcomes. In other words, randomization makes the two groups comparable **on average, across possible treatment assignments**.^[In any given experiment, treated and control groups may still differ in their average potential outcomes simply because of random variation in treatment assignment. Randomization guarantees comparability in expectation, not necessarily exact balance in a particular sample.]
 
 As a result,
 

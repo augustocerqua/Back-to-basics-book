@@ -262,12 +262,7 @@ When treatment assignment is based on a geographic discontinuity, the same logic
 
 For example, a place-based policy may apply only to municipalities on one side of an administrative boundary. If locations near the boundary are similar in geography, climate, transport access, and local economic conditions, then differences in outcomes across the boundary can be attributed to the policy.
 
-In spatial RD, the running variable may be:
-
-- distance to the boundary;
-- latitude and longitude;
-- distance to the nearest border point;
-- travel distance to the boundary.
+A spatial RD can use geographic coordinates to locate units relative to the boundary. Alternatively, researchers can use **distance from the boundary** as a single running variable, assigning positive values to units on the treated side and negative values to those on the untreated side. For example, a municipality located 2 km inside the treated area would have a running-variable value of +2, while one located 2 km outside would have a value of −2. The cutoff is therefore zero, and the sign indicates which side of the boundary each unit belongs to.
 
 Spatial RD is attractive because nearby locations often share many observed and unobserved characteristics. However, it has two additional challenges.
 

@@ -14,9 +14,7 @@ $$
 Y_i = \alpha + \tau D_i + X_i'\beta + u_i.
 $$
 
-The problem is that, in many applications, $$\operatorname{Cov}(D_i,u_i) \neq 0.$$
-
-This means that treatment status is correlated with unobserved determinants of the outcome. In this case, estimating $\tau$ by ordinary least squares does not generally yield an unbiased estimate of the causal effect of $D_i$ on $Y_i$.
+The problem arises when treatment status is still related to unobserved determinants of the outcome after adjusting for $X_i$. Let $\widetilde{D}_i$ be the part of $D_i$ left after regressing it on the covariates. If $\operatorname{Cov}(\widetilde{D}_i,u_i)\neq 0$, the OLS coefficient on treatment does not recover the causal effect $\tau$.
 
 For example, suppose we want to estimate the effect of obtaining a university degree on wages. University graduates tend to earn more than non-graduates, but they may also differ in unobserved characteristics such as ability, motivation, family background, or local employment opportunities. If these factors influence both the likelihood of obtaining a university degree and potential wages, the observed wage difference between graduates and non-graduates reflects not only the causal effect of education but also selection bias.
 
@@ -186,22 +184,21 @@ The argument is based on school-entry rules and compulsory attendance laws in th
 
 In this setting:
 
-- $Z_i$ is quarter of birth;
-- $D_i$ is years of schooling;
-- $Y_i$ is wages.
+- $Z_i$ denotes quarter of birth;
+- $T_i$ denotes years of schooling;
+- $Y_i$ denotes log weekly earnings.
 
 The first-stage regression tests whether quarter of birth predicts years of schooling. Students who start school at a younger age may complete more years of schooling by the time they reach the minimum legal age for leaving school.
 
 The exclusion restriction requires that quarter of birth affect wages only through schooling. Unlike relevance, which can be assessed empirically, this assumption is more difficult to justify because we cannot directly rule out other channels through which birth timing might influence wages. For example, quarter of birth could affect wages through differences in early-life health or age relative to classmates, independently of years of schooling. Separately, exogeneity requires that quarter of birth be unrelated to unobserved determinants of wages, such as family background or ability.
 
-The IV estimate can be obtained by dividing the effect of quarter of birth on wages by its effect on schooling. For example, suppose that being born in the last quarter increases schooling by 0.10 years and wages by 0.86%. The implied IV estimate is approximately
+For illustration, suppose that individuals born in the last quarter of the year complete 0.10 more years of schooling and have log weekly earnings 0.0086 higher than individuals born in the first quarter. The Wald estimate is
 
 $$
-\frac{0.86\%}{0.10}=8.6\%.
+\frac{0.0086}{0.10}=0.086.
 $$
 
-This suggests that an additional year of schooling increases wages by approximately 8.6% for individuals whose educational attainment is influenced by quarter of birth, provided the IV assumptions hold.
-
+This is approximately an 8.6% increase in weekly earnings per additional year of schooling. Under the IV assumptions, including monotonicity in years of schooling, this estimate is a weighted average of the effects of the extra years of schooling induced by the instrument. It need not equal the return to schooling for the population as a whole.
 
 ## Weak Instruments
 
@@ -295,7 +292,7 @@ If the instrument is as good as randomly assigned only after conditioning on pre
 ![**A gif representation of the IV example**.](../images/iv-draft-lottery-animation.gif)
 :::
 
-A classic example with a binary instrument is Angrist's study of the effect of military service on later earnings [@angrist1990]. During the Vietnam War, the United States used a draft lottery to determine the order in which young men could be called for military service. Each calendar date was randomly assigned a lottery number, and men born on that date received the corresponding number. For example, imagine that June 10 was assigned number 25 and June 11 number 275. A man born on June 10 would face a much higher probability of being drafted than someone born just one day later. The key point is that lottery numbers were assigned randomly, creating differences in draft eligibility unrelated to individual characteristics. However, receiving a low lottery number did not automatically mean serving in the military, since exemptions and other eligibility criteria also mattered.
+A classic example with a binary instrument is Angrist's study of the effect of military service on later earnings [@angrist1990]. During the Vietnam War, the United States used a draft lottery to determine the order in which young men could be called for military service. Each birth date was assigned a lottery number, and men born on that date received the same number. For example, imagine that June 10 was assigned number 25 and June 11 number 275. A man born on June 10 would face a much higher probability of being drafted than someone born just one day later. The lottery was designed to generate variation in draft eligibility unrelated to individual characteristics.^[In the first drawing, held in December 1969, dates late in the year were more likely to receive low lottery numbers. Later drawings used an improved randomization procedure.] However, receiving a low lottery number did not automatically mean serving in the military, since exemptions and other eligibility criteria also mattered.
 
 The draft lottery can be interpreted as an instrument for military service:
 

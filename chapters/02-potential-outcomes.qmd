@@ -150,7 +150,7 @@ ii) **The treatment received by one unit may affect the outcomes of other units*
 
 To estimate causal effects, we also need information about how treatment is assigned.
 
-In a **randomized experiment**, treatment is assigned at random, making treatment assignment independent of the units' potential outcomes:
+Return to the **randomized experiment** described above, in which all units have the same probability of being assigned to treatment and everyone follows their assignment. In this setting, treatment receipt coincides with assignment. Randomization therefore makes treatment receipt, $D_i$, independent of the units' potential outcomes:
 
 $$
 (Y_i(1),Y_i(0)) \perp D_i.
