@@ -292,6 +292,10 @@ If the instrument is as good as randomly assigned only after conditioning on pre
 ![**A gif representation of the IV example**.](../images/iv-draft-lottery-animation.gif)
 :::
 
+::: {.content-visible when-format="pdf"}
+![A stylized illustration of the Wald estimator. Divide the difference in average earnings by the difference in military service rates, taking eligible minus ineligible in both cases. Under the IV assumptions, this estimates the effect of service on earnings for compliers. The numbers are illustrative, not estimates from Angrist's study.](../images/iv-draft-lottery-static.png){width="100%"}
+:::
+
 A classic example with a binary instrument is Angrist's study of the effect of military service on later earnings [@angrist1990]. During the Vietnam War, the United States used a draft lottery to determine the order in which young men could be called for military service. Each birth date was assigned a lottery number, and men born on that date received the same number. For example, imagine that June 10 was assigned number 25 and June 11 number 275. A man born on June 10 would face a much higher probability of being drafted than someone born just one day later. The lottery was designed to generate variation in draft eligibility unrelated to individual characteristics.^[In the first drawing, held in December 1969, dates late in the year were more likely to receive low lottery numbers. Later drawings used an improved randomization procedure.] However, receiving a low lottery number did not automatically mean serving in the military, since exemptions and other eligibility criteria also mattered.
 
 The draft lottery can be interpreted as an instrument for military service:

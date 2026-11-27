@@ -166,6 +166,10 @@ If the pre-treatment fit is poor, the post-treatment gap is difficult to interpr
 ![**A gif representation of the SCM example**.](../images/scm-germany-reunification-animation.gif)
 :::
 
+::: {.content-visible when-format="pdf"}
+![A stylized synthetic control for West Germany. Weight the donor countries (A) to match West Germany's trajectory before reunification. If the synthetic control still approximates what would have happened without reunification, the gap between the trajectories from 1990 onward estimates its effect (B). The weights and trajectories are illustrative.](../images/scm-germany-reunification-static.png){width="100%"}
+:::
+
 A well-known application of SCM studies the economic effects of **German reunification** on West Germany [@abadie2015comparative].
 
 The treatment is German reunification, which took place in 1990. The treated unit is West Germany. The outcome of interest is GDP per capita. The goal is to estimate what would have happened to West German GDP per capita if reunification had not occurred.

@@ -616,13 +616,13 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>FBCMs estimate what would have happened after the intervention by projecting the pre-treatment behavior of the treated units into the post-treatment period.</p>
+<p>FBCMs estimate what would have happened to treated units in the absence of the intervention by using pre-treatment information to forecast their outcomes in the post-treatment period.</p>
 </div>
 </div>
-<p>This approach estimates causal effects by comparing the observed post-treatment outcomes of the treated units with the outcomes forecasted for the same units in the absence of the treatment, using only their pre-treatment data. The counterfactual is therefore constructed through a forecasting model rather than through a comparison with untreated units.</p>
-<section id="the-evaluation-problem" class="level2" data-number="11.1">
+<p>This approach estimates causal effects by comparing the observed post-treatment outcomes of treated units with the outcomes forecasted for the same units in the absence of treatment, using a model estimated on pre-treatment data.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> The counterfactual is therefore constructed through a forecasting model rather than through a comparison with untreated units.</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Although the forecasting model is estimated using pre-treatment data, its post-treatment predictions may also use values of covariates observed after treatment, provided these covariates are not affected by the intervention. Using post-treatment covariates that are themselves influenced by treatment could bias the estimated counterfactual.</p></div></div><section id="the-evaluation-problem" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="the-evaluation-problem"><span class="header-section-number">11.1</span> The Evaluation Problem</h2>
-<p>For simplicity, we focus on the case of a single treated unit, but the same reasoning extends to settings with multiple treated units. Consider a unit observed over time. Let <span class="math inline">\(t=1,\ldots,T_0\)</span> denote the pre-treatment period and <span class="math inline">\(t=T_0+1,\ldots,T\)</span> denote the post-treatment period. The intervention starts after <span class="math inline">\(T_0\)</span>.</p>
+<p>For simplicity, we focus on the case of a single treated unit, but the same reasoning extends to settings with multiple treated units. Consider a unit observed over time. Let <span class="math inline">\(t=1,\ldots,T_0\)</span> denote the pre-treatment period and <span class="math inline">\(t=T_0+1,\ldots,T\)</span> denote the post-treatment period. The intervention starts between <span class="math inline">\(T_0\)</span> and <span class="math inline">\(T_0+1\)</span>.</p>
 <p>For each post-treatment period, the observed outcome is</p>
 <p><span class="math display">\[
 Y_t^{obs}=Y_t(1),
@@ -641,14 +641,14 @@ Y_t^{obs}=Y_t(1),
 <section id="counterfactual-forecasting" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="counterfactual-forecasting"><span class="header-section-number">11.2</span> Counterfactual Forecasting</h2>
 <p>The construction of the counterfactual can be seen as a prediction problem <span class="citation" data-cites="varian2014 varian2016">(<a href="references.html#ref-varian2014" role="doc-biblioref">Varian 2014</a>, <a href="references.html#ref-varian2016" role="doc-biblioref">2016</a>)</span>. FBCMs use pre-treatment information to predict what the post-treatment outcome would have been in the absence of treatment.</p>
-<p>In its most compact form, a forecast-based estimator can be written as</p>
+<p>When the forecast uses only pre-treatment information, let <span class="math inline">\(h=t-T_0\)</span> denote the number of periods ahead, so that <span class="math inline">\(h=1\)</span> is the first post-treatment period. The counterfactual forecast at horizon <span class="math inline">\(h\)</span> is</p>
 <p><span class="math display">\[
-\widehat{Y}_t(0)=\widehat{f}(\mathcal{H}_{T_0}),
+\widehat{Y}_{T_0+h}(0)=\widehat{f}_h(\mathcal{H}_{T_0}),
 \]</span></p>
-<p>where <span class="math inline">\(\mathcal{H}_{T_0}\)</span> is the information available before treatment. This information may include pre-treatment values of the outcome and other covariates, time-invariant characteristics, seasonal patterns, and underlying trends.</p>
-<p>The treatment effect is then the gap between the observed post-treatment outcome and the predicted untreated path.</p>
+<p>where <span class="math inline">\(\mathcal{H}_{T_0}\)</span> is the information available before treatment. This information may include pre-treatment values of the outcome and other covariates, time-invariant characteristics, seasonal patterns, and underlying trends. The subscript <span class="math inline">\(h\)</span> indicates that the forecasts can differ across horizons even though they use the same pre-treatment information.</p>
+<p>The estimated treatment effect at horizon <span class="math inline">\(h\)</span> is the difference between the observed outcome and the counterfactual forecast for period <span class="math inline">\(T_0+h\)</span>.</p>
 <p>The logic is intuitive: the pre-treatment evolution of the outcome is used to predict what would have happened after treatment in its absence. Any systematic departure from this predicted path can then be interpreted as evidence of a treatment effect, provided the forecasting assumptions are credible (see Section 11.7).</p>
-<p>For example, suppose employment in a country had been increasing steadily before a reform. If employment rises substantially more than predicted after the reform, the additional increase may be attributed to the treatment. A similar logic is used to measure excess mortality. During a pandemic, for instance, mortality observed in a region can be compared with the baseline level predicted from pre-pandemic data; the difference is interpreted as excess mortality.</p>
+<p>For example, suppose employment in a country had been increasing steadily before a reform. Using pre-treatment data, we can forecast how employment would have evolved without the reform. If observed employment after the reform is substantially higher than predicted, the difference may be interpreted as the reform’s causal effect. A similar logic is used to measure excess mortality. During a pandemic, for instance, mortality observed in a region can be compared with the baseline level predicted from pre-pandemic data; the difference is interpreted as excess mortality.</p>
 <p>However, this difference can be interpreted causally only if the forecasted counterfactual is credible.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -660,44 +660,31 @@ Y_t^{obs}=Y_t(1),
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>FBCMs replace cross-sectional comparison with time-series prediction. This avoids the need for untreated units, but it requires a set of different assumptions about the stability and predictability of the untreated outcome path.</p>
+<p>FBCMs replace cross-sectional comparison with time-series prediction. This avoids the need for untreated units, but it requires a set of different assumptions about the predictability of the untreated outcome path.</p>
 </div>
 </div>
 </section>
 <section id="simple-forecasting-methods" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="simple-forecasting-methods"><span class="header-section-number">11.3</span> Simple Forecasting Methods</h2>
 <p>A first family of methods uses very simple forecasting methods. These methods are useful because they make the core intuition of FBCMs transparent.</p>
-<div class="callout callout-style-simple callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Why start with simple forecasting methods?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Simple forecasting rules are rarely enough for a final evaluation, but they are useful benchmarks. A more sophisticated method should usually improve on them in pre-treatment placebo forecasting exercises.</p>
-</div>
-</div>
 <section id="mean-method" class="level3" data-number="11.3.1">
 <h3 data-number="11.3.1" class="anchored" data-anchor-id="mean-method"><span class="header-section-number">11.3.1</span> Mean Method</h3>
 <p>The mean method uses the average pre-treatment outcome as the counterfactual forecast:</p>
 <p><span class="math display">\[
 \widehat{Y}_{T_0+h}(0)=\frac{1}{T_0}\sum_{t=1}^{T_0}Y_t.
 \]</span></p>
-<p>This approach is reasonable only if the untreated outcome is approximately stable over time. It is often too crude when there are trends, cycles, or seasonality.</p>
+<p>This method is most appropriate when the outcome fluctuates around a relatively constant level, without a clear upward or downward trend. It is often too crude when there are trends, cycles, or seasonality.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Application: excess mortality during the first Covid-19 wave
+<span class="screen-reader-only">Note</span>Application: excess mortality during the first COVID-19 wave
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The report by the Italian National Social Security Institute <span class="citation" data-cites="inps2020mortalita">(<a href="references.html#ref-inps2020mortalita" role="doc-biblioref">INPS 2020</a>)</span> on mortality during the Covid-19 epidemic provides a useful example of a <strong>mean-method</strong> counterfactual. To assess excess mortality in early 2020, the report compares observed deaths with a baseline given by the average number of deaths in the same calendar period of previous years.</p>
+<p>The report by the Italian National Social Security Institute <span class="citation" data-cites="inps2020mortalita">(<a href="references.html#ref-inps2020mortalita" role="doc-biblioref">INPS 2020</a>)</span> on mortality during the COVID-19 epidemic provides a useful example of the <strong>mean method</strong>. To estimate excess mortality in early 2020, the report compares the number of deaths observed in each municipality with the average number recorded during the same calendar period in previous years. This historical average serves as a counterfactual estimate of how many deaths would have occurred in the absence of the pandemic.</p>
 <p>This approach is credible in this application because all-cause mortality is relatively stable over short periods once seasonality is taken into account. Excess mortality is then estimated as the difference between observed deaths in 2020 and this historical mean baseline.</p>
 </div>
 </div>
@@ -735,25 +722,38 @@ Y_t^{obs}=Y_t(1),
 </div>
 </div>
 </div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why start with simple forecasting methods?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Simple forecasting methods, such as assuming that the outcome remains constant or continues along its previous trend, provide useful benchmarks. Researchers can compare their predictions with those of more sophisticated models using pre-treatment placebo exercises, in which outcomes are forecast for periods where their actual values are known. If a complex model does not predict these outcomes more accurately than a simple benchmark, there is little evidence that its additional complexity improves the credibility of the estimated counterfactual.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="from-forecast-error-to-treatment-effect" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="from-forecast-error-to-treatment-effect"><span class="header-section-number">11.4</span> From Forecast Error to Treatment Effect</h2>
-<p>Once a counterfactual forecast is available, several causal parameters can be constructed.</p>
-<p>The point effect at post-treatment time <span class="math inline">\(t\)</span>, with <span class="math inline">\(t &gt; T_0\)</span> is</p>
+<p>Once a counterfactual forecast is available, several treatment effects can be estimated.</p>
+<p>The estimated point effect at post-treatment time <span class="math inline">\(t&gt;T_0\)</span> is</p>
 <p><span class="math display">\[
 \widehat{\tau}_t=Y_t^{obs}-\widehat{Y}_t(0).
 \]</span></p>
-<p>The cumulative effect up to period <span class="math inline">\(T\)</span> is</p>
+<p>The estimated cumulative effect up to period <span class="math inline">\(T\)</span> is</p>
 <p><span class="math display">\[
 \widehat{\Delta}_T=\sum_{s=T_0+1}^{T}\widehat{\tau}_s.
 \]</span></p>
-<p>The temporal average effect is</p>
+<p>The estimated temporal average effect is</p>
 <p><span class="math display">\[
 \widehat{\bar{\tau}}_T=
 \frac{1}{T-T_0}\sum_{s=T_0+1}^{T}\widehat{\tau}_s.
 \]</span></p>
-<p>With several treated units, the researcher can also average across units:</p>
+<p>With several treated units, let <span class="math inline">\(N\)</span> denote the number of treated units included in the average. Giving each unit equal weight, the estimated ATT at time <span class="math inline">\(t\)</span> is</p>
 <p><span class="math display">\[
 \widehat{ATT}_t=
 \frac{1}{N}\sum_{i=1}^{N}
@@ -761,7 +761,7 @@ Y_t^{obs}=Y_t(1),
 \]</span></p>
 <p>The same logic can also be used to study treatment-effect heterogeneity by comparing the estimated effects across different subgroups of treated units.</p>
 </section>
-<section id="interrupted-time-series-design" class="level2" data-number="11.5">
+<section id="interrupted-time-series-design" class="level2 page-columns page-full" data-number="11.5">
 <h2 data-number="11.5" class="anchored" data-anchor-id="interrupted-time-series-design"><span class="header-section-number">11.5</span> Interrupted Time-Series Design</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -773,7 +773,7 @@ Y_t^{obs}=Y_t(1),
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>An interrupted time-series design compares the observed post-intervention outcome with the continuation of the pre-intervention time-series pattern.</p>
+<p>An interrupted time-series design compares observed post-intervention outcomes with those predicted by extending the pre-intervention time-series pattern into the post-intervention period. The difference can be interpreted as a causal effect if the predicted outcomes provide a credible counterfactual for what would have happened without the intervention.</p>
 </div>
 </div>
 <p>The <strong>interrupted time-series (ITS) design</strong> is probably the most widely used FBCM. It is particularly useful when there is a single treated unit and a sufficiently long pre-treatment time series is available to model its underlying trajectory.</p>
@@ -783,8 +783,8 @@ Y_t^{obs}=Y_t(1),
 Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 \]</span></p>
 <p>where <span class="math inline">\(T_0\)</span> denotes the last pre-treatment period and <span class="math inline">\(Post_t=\mathbf{1}(t&gt;T_0)\)</span>. The intervention therefore starts at <span class="math inline">\(T_0+1\)</span>. In this specification, <span class="math inline">\(\beta\)</span> captures the pre-intervention trend, <span class="math inline">\(\gamma\)</span> captures the immediate level change relative to the counterfactual trend in the first treated period, and <span class="math inline">\(\delta\)</span> captures the change in trend after the intervention. The term <span class="math inline">\((t-T_0-1)Post_t\)</span> equals zero in the first treated period, so the intervention-related change at that point is <span class="math inline">\(\gamma\)</span>. Thereafter, the post-intervention trend is <span class="math inline">\(\beta+\delta\)</span>.</p>
-<p>This representation is useful pedagogically, but real applications often require more careful modeling. Outcomes may be autocorrelated, seasonal, volatile, or affected by calendar effects. For this reason, ITS analysis is often combined with time-series models such as ARIMA.</p>
-<p>The counterfactual is the predicted path that would have occurred after <span class="math inline">\(T_0\)</span> if the pre-treatment dynamics had continued without the intervention.</p>
+<p>This representation is useful pedagogically, but real applications often require more careful modeling. Outcomes may be autocorrelated, seasonal, volatile, or affected by calendar effects. For this reason, ITS analysis is often combined with time-series models such as ARIMA.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;<strong>ARIMA</strong> stands for <em>Autoregressive Integrated Moving Average</em>. It is a time-series model that uses past outcome values and past forecasting errors to predict future outcomes, while accounting for trends through differencing. ARIMA models can also be extended to capture recurring seasonal patterns (seasonal ARIMA, or SARIMA).</p></div></div><p>The estimated counterfactual is the forecasted outcome trajectory after <span class="math inline">\(T_0\)</span>, representing how the outcome would have evolved in the absence of the intervention, based on the dynamics observed before treatment.</p>
 <p>The ITS design works best when the number of pre-treatment periods is large. With few pre-treatment observations, it is difficult to learn the untreated dynamics, distinguish signal from noise, and assess whether the post-treatment deviation reflects a genuine treatment effect rather than random fluctuations.</p>
 <section id="application-the-italian-smoking-ban" class="level3" data-number="11.5.1">
 <h3 data-number="11.5.1" class="anchored" data-anchor-id="application-the-italian-smoking-ban"><span class="header-section-number">11.5.1</span> Application: the Italian smoking ban</h3>
@@ -797,12 +797,12 @@ Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 </div>
 <p>Since all units in Italy were treated simultaneously, there is no obvious untreated group within the country that can be used to construct the counterfactual. One possibility would be to use similar data from other countries that did not introduce the same policy at the same time. However, this strategy would be credible only if other countries provided a suitable comparison for Italy and hospital admission data were measured in a sufficiently comparable way across countries.</p>
 <p>For this reason, an ITS design offers a natural alternative. Instead of relying on untreated units, this approach uses a model that exploits the pre-policy trajectory of hospital admissions in Italy to forecast what would have happened after January 2005 in the absence of the smoking ban.</p>
-<p>If post-ban admissions fall below what would have been expected from the pre-ban trend (as in the figure above), this difference can be interpreted as evidence consistent with a positive policy effect, provided that the forecasted counterfactual is credible and that no other simultaneous event explains the change.</p>
+<p>If post-ban admissions fall below what would have been expected from the pre-ban trend (as in the figure above), this difference can be interpreted as evidence consistent with a beneficial effect, provided that the forecasted counterfactual is credible and that no other simultaneous event explains the change.</p>
 </section>
 <section id="causal-arima" class="level3" data-number="11.5.2">
 <h3 data-number="11.5.2" class="anchored" data-anchor-id="causal-arima"><span class="header-section-number">11.5.2</span> Causal-ARIMA</h3>
 <p>Causal-ARIMA extends the ITS logic by explicitly anchoring ARIMA models in the potential outcomes framework <span class="citation" data-cites="menchetti2023">(<a href="references.html#ref-menchetti2023" role="doc-biblioref">Menchetti et al. 2023</a>)</span>. It is designed for settings in which no control series is available and the researcher has a sufficiently long pre-treatment time series.</p>
-<p>The key contribution is not simply the use of ARIMA as a forecasting method. Rather, the method embeds forecasting within a causal framework: it defines causal estimands using potential outcomes, clarifies the assumptions under which deviations from the forecast can be interpreted as treatment effects, and provides a framework for statistical inference.</p>
+<p>The key contribution is to place forecasting within a causal framework. This involves defining causal estimands using potential outcomes, specifying the assumptions under which differences between observed and forecasted outcomes can be interpreted as treatment effects, and providing tools for statistical inference.</p>
 <p>The basic idea can be summarized in four steps:</p>
 <ol type="i">
 <li>estimate the untreated time-series process using pre-treatment data;</li>
@@ -810,21 +810,27 @@ Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 <li>compare the observed post-treatment outcomes with this forecast to estimate treatment effects;</li>
 <li>quantify the uncertainty surrounding these estimates.</li>
 </ol>
-<p>For example, Causal-ARIMA has been used by <span class="citation" data-cites="menchetti2023">(<a href="references.html#ref-menchetti2023" role="doc-biblioref">Menchetti et al. 2023</a>)</span> to estimate the effect of a permanent price reduction on sales in a retail setting where only the treated product series is available. The treatment effect is estimated as the difference between observed post-treatment sales and the sales that would have been predicted in the absence of the price reduction.</p>
+<p><span class="citation" data-cites="menchetti2023">Menchetti et al. (<a href="references.html#ref-menchetti2023" role="doc-biblioref">2023</a>)</span> apply Causal-ARIMA to estimate the effects of a permanent price reduction on supermarket sales. They fit a separate model with covariates for each of 11 store-brand products and 10 competing products. The competitors’ sales could also respond to the price reduction, so the authors do not use them as untreated controls. For each product, they compare observed sales after the change with forecast sales in the absence of the price reduction.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Confidence intervals and prediction intervals
+<span class="screen-reader-only">Note</span>Confidence intervals versus prediction intervals
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A <strong>confidence interval</strong> describes the uncertainty around an estimated parameter or expected outcome, such as an average treatment effect. It asks: how precisely have we estimated the quantity of interest?</p>
-<p>A <strong>prediction interval</strong> describes the uncertainty around an individual future or unobserved outcome. It accounts not only for uncertainty in the estimated model, but also for the variability of the outcome around its predicted mean. It asks: how uncertain is the outcome we are trying to predict?</p>
-<p>This distinction is particularly relevant for counterfactual methods. In CBCMs, such as DiD or matching, the main object is usually a causal parameter obtained by comparing treated units with observed control units. Inference therefore typically focuses on uncertainty around the estimated treatment effect, which is reported using confidence intervals.</p>
-<p>In FBCMs, the counterfactual is forecast from the treated unit’s own pre-treatment history rather than observed in a comparison group. If the object of interest is the specific counterfactual outcome that would have occurred, uncertainty concerns an unobserved outcome itself, making a prediction interval a natural inferential object. If instead the object of interest is the expected counterfactual outcome or an average treatment effect, confidence intervals may also be appropriate.</p>
+<p>We have seen how FBCMs use pre-treatment data to predict what would have happened to treated units in the absence of an intervention. But how should we quantify uncertainty around these predictions?</p>
+<p>Suppose we want to estimate the effect of a public investment program on employment in a region in 2015. Using data from earlier years, we estimate a forecasting model that predicts <strong>100,000 workers in 2015 in the absence of the program</strong>.</p>
+<p>Imagine many possible versions of 2015, all without the program. The <strong>expected counterfactual outcome</strong> is the average employment level across these versions. The <strong>specific counterfactual outcome</strong> is what employment would actually have been in the particular year we are studying. Even if we knew the expected value perfectly, the specific outcome could still differ because of unpredictable events.</p>
+<ul>
+<li><p><strong>Confidence interval: How precisely have we estimated the expected outcome?</strong> A 95% confidence interval of 98,000–102,000 workers quantifies uncertainty about the expected employment level without the program.</p></li>
+<li><p><strong>Prediction interval: What might actually have happened without the program?</strong> A 95% prediction interval of 95,000–105,000 workers quantifies uncertainty about the specific employment level that would have occurred in 2015 without the intervention. It is generally wider because it accounts for both estimation uncertainty and unpredictable fluctuations around the expected outcome.</p></li>
+</ul>
+<p><strong>What does this mean for causal inference?</strong> Suppose employment with the program was 104,000 workers. Comparing this observed outcome with the forecast of 100,000 gives an estimated treatment effect of <strong>+4,000 workers</strong>. However, using the prediction interval, the effect could range from <strong>−1,000 to +9,000 workers</strong>. We therefore cannot rule out a zero effect for this particular year, even though observed employment exceeds the confidence interval for the expected counterfactual outcome.</p>
+<p><strong>Which interval should researchers use?</strong> The choice depends on the causal quantity of interest. When evaluating an intervention’s effect on a specific outcome in a particular period, as in this example, a prediction interval can quantify uncertainty about the missing counterfactual and therefore the treatment effect. When estimating an expected counterfactual outcome or an average causal effect, confidence intervals may instead be appropriate.</p>
+<p>The key lesson is that <strong>forecasting the counterfactual is only one part of causal inference</strong>. Researchers must also define the causal quantity they want to estimate and use an inferential procedure that captures the relevant sources of uncertainty.</p>
 </div>
 </div>
 </section>
@@ -860,15 +866,11 @@ Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 <p>FBCMs require a set of assumptions that is almost completely different from those used in control-group designs.</p>
 <ol type="1">
 <li><p><strong>Stability of the untreated outcome process</strong>. In the absence of treatment, the relationship learned from pre-treatment data should continue to hold in the post-treatment period. If the data-generating process changes for reasons unrelated to the policy, the forecast error may capture those changes rather than the treatment effect.</p></li>
-<li><p><strong>Absence of other simultaneous shocks</strong>. If another event that could itself affect the treated units’ outcome occurs at the same time as the treatment, it may be impossible to disentangle the effect of the treatment from that of the concurrent event.</p></li>
+<li><p><strong>No unaccounted-for shocks after treatment begins</strong>. An event unrelated to the intervention may affect outcomes at the start of treatment or later. If the forecast does not account for this event, the gap from that point onward may reflect both the treatment effect and the effect of the other event.</p></li>
+<li><p><strong>Sufficient pre-treatment information</strong>. Forecasting requires <em>enough</em> historical data to learn the relevant pattern.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p></li>
+<li><p><strong>No anticipation</strong>. Units should not change behavior before the start of the intervention because they expect the treatment to occur. Anticipation contaminates the pre-treatment period and makes the estimated untreated trajectory unreliable. This assumption also underlies most CBCMs.</p></li>
 </ol>
-<ol start="3" type="1">
-<li><strong>Sufficient pre-treatment information</strong>. Forecasting requires <em>enough</em> historical data to learn the relevant pattern.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
-</ol>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;There is no universal minimum number of pre-treatment periods. What counts as <em>enough</em> depends on the complexity and stability of the outcome process: learning trends, seasonality, or other recurring patterns generally requires a longer pre-treatment series than learning a simple and stable trajectory.</p></div></div><ol start="4" type="1">
-<li><strong>No anticipation</strong>. Units should not change behavior before the start of the intervention because they expect the treatment to occur. Anticipation contaminates the pre-treatment period and makes the estimated untreated trajectory unreliable. This assumption also underlies most CBCMs.</li>
-</ol>
-<div class="callout callout-style-default callout-warning callout-titled">
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;There is no universal minimum number of pre-treatment periods. What counts as <em>enough</em> depends on the complexity and stability of the outcome process: learning trends, seasonality, or other recurring patterns generally requires a longer pre-treatment series than learning a simple and stable trajectory.</p></div></div><div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -905,7 +907,7 @@ Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 <li>inspecting forecast errors during the pre-treatment period;</li>
 <li>comparing the placebo performance of the chosen method with simple forecasting benchmarks, such as the mean, naive, and drift methods;</li>
 <li>checking whether the results are driven by a few influential periods;</li>
-<li>examining whether other shocks occurred around the intervention date.</li>
+<li>examining whether unrelated shocks occurred at the start of treatment or later in the post-treatment window.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -929,19 +931,19 @@ Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/forecast-based-workplace-safety-animation.gif" class="img-fluid figure-img"></p>
-<figcaption><strong>A gif representation of the MLCM worked example</strong>.</figcaption>
+<figcaption>Forecast-based evaluation of a national workplace-safety reform using simulated data. The animation compares observed and forecast accident rates for one firm, then averages monthly gaps within each firm and compares the results across firms and firm sizes.</figcaption>
 </figure>
 </div>
 <p>Suppose a national reform introduces a new workplace-safety regulation for all firms at the same time. The goal is to reduce workplace accidents. Because the reform is implemented nationwide, there is no contemporaneous untreated group of comparable firms within the country.</p>
-<p>For each firm, we observe monthly accident rates for several years before the reform and after the reform. A FBCM would proceed as follows:</p>
+<p>For each firm, we observe monthly accident rates for several years before the reform and after the reform. An FBCM would proceed as follows:</p>
 <ol type="1">
 <li>Use pre-reform accident rates to model the expected accident path in the absence of the new regulation.</li>
 <li>Forecast the post-reform counterfactual accident rate.</li>
 <li>Compare observed post-reform accident rates with the predicted no-reform path.</li>
-<li>Average the estimated firm-level gaps to obtain the average treatment effect, and then compute the associated uncertainty.</li>
+<li>Average the monthly gaps within each firm over the post-reform period. Then average the firm-level estimates, giving each firm equal weight, and quantify uncertainty around the overall estimate. This estimates the effect for the average firm, not the average worker.</li>
 <li>Examine whether the effect differs by firm size, sector, or baseline accident risk.</li>
 </ol>
-<p>If observed accidents fall below the predicted counterfactual path after the reform, this is consistent with a beneficial effect. But the interpretation depends on whether other factors changed at the same time, such as new enforcement rules, reporting requirements, or macroeconomic conditions.</p>
+<p>If observed accident rates fall below the forecast without the reform, this is consistent with a beneficial effect. But changes unrelated to the reform, such as separate reporting requirements or a downturn, could also help explain the gap, whether they occur when the reform begins or later.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

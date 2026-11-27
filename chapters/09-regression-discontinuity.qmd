@@ -24,6 +24,10 @@ RD design estimates causal effects by comparing the post-treatment outcomes of u
 ![A stylized illustration of sharp regression discontinuity, inspired by the Certificate of Merit example.](../images/rdd-intuition-animation.gif)
 :::
 
+::: {.content-visible when-format="pdf"}
+![A stylized sharp RD example inspired by the Certificate of Merit. The award changes at the score cutoff (A). Fit a line on each side using nearby observations and compare their predicted outcomes at the cutoff (B). The jump is the estimated effect at the cutoff under the RD assumptions.](../images/rdd-certificate-of-merit-static.png){width="100%"}
+:::
+
 Thistlethwaite and Campbell introduced the RD design to study the effects of public recognition for academic achievement [@thistlethwaite1960]. They compared students who received a Certificate of Merit with those who narrowly missed the qualifying score and received only a letter of commendation. Eligibility for the certificate depended primarily on a state-specific test-score cutoff.^[The qualifying score varied across U.S. states, and students who exceeded it also had to pass a second test confirming their academic ability.] Students who subsequently received a Merit Scholarship were excluded from the analysis to isolate the effect of public recognition from that of financial support.
 
 The intuition is that students very close to the cutoff are likely to be similar in both observed and unobserved characteristics. A student barely above the threshold and a student barely below it may differ only because one happened to fall on the treated side of the rule. Therefore, any discontinuous jump in later outcomes at the cutoff can be interpreted as evidence of the causal effect of receiving the award.
