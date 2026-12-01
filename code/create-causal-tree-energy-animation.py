@@ -1,429 +1,233 @@
-"""Create a twelve-second worked example explaining an honest causal tree."""
+"""Animate the discovery and estimation steps of a stylized honest causal tree."""
 
-from io import BytesIO
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
 import numpy as np
 from PIL import Image
 
 
-OUTPUT = Path("images/causal-tree-energy-worked-example.gif")
-FRAME_COUNT = 90
-FRAME_DURATIONS_MS = [130, 130, 140] * (FRAME_COUNT // 3)
-WIDTH_PX = 1200
-HEIGHT_PX = 675
-DPI = 120
+OUTPUT = Path(__file__).resolve().parents[1] / "images" / "causal-tree-energy-worked-example.gif"
+DURATIONS_MS = [5250, 6450, 6450, 6750, 9300, 9000]
+USE_CUTOFF = 4000
+AGE_CUTOFF = 20
+BACKGROUND = "#F8FAFB"
+INK = "#152C3A"
+MUTED = "#475D69"
+GRID = "#D9E1E5"
+ADVICE = "#AF4934"
+CONTROL = "#286089"
+DISCOVERY = "#805913"
+ESTIMATION = "#136C66"
+LEAF_FILLS = ["#E5EFEF", "#F3ECDA", "#E7ECEF"]
+LEAF_NAMES = ["Lower use", "Higher use, newer home", "Higher use, older home"]
 
-BACKGROUND = "#FBFAF7"
-INK = "#20252B"
-MUTED = "#AAB2B9"
-GRID = "#E1E4E6"
-TREATED = "#D4513F"
-CONTROL = "#275D8C"
-SPLIT = "#D9A420"
-EFFECT = "#25834D"
-NODE_FILL = "#F4F0E5"
-
-
-def smoothstep(value):
-    value = np.clip(value, 0.0, 1.0)
-    return value * value * (3.0 - 2.0 * value)
-
-
-def progress(frame, start, end):
-    return smoothstep((frame - start) / max(end - start, 1))
+STEPS = [
+    ("Start with a randomized trial", "Random assignment makes the advice and control groups comparable on average."),
+    ("Give each sample a different job", "Both samples contain households with advice and households without it."),
+    ("First split: earlier electricity use", "A causal tree looks for differences in the effect of advice, not just in savings."),
+    ("Second split: home age, for higher-use homes only", "Choose the splits in the discovery sample. Then keep the tree fixed."),
+    ("Keep the tree fixed and estimate its effects", "Use only the estimation sample to calculate the final effects."),
+    ("Apply the same estimator in every leaf", "Only the households being compared change. Different leaf effects show estimated heterogeneity."),
+]
 
 
 def build_data():
     rng = np.random.default_rng(123)
     n = 1600
-    baseline_use = rng.uniform(2000, 6500, n)
-    dwelling_age = rng.uniform(1, 50, n)
-    treatment = rng.binomial(1, 0.5, n)
-
-    true_effect = np.where(
-        baseline_use <= 4000,
-        80.0,
-        np.where(dwelling_age <= 20, 210.0, 420.0),
-    )
-    untreated_savings = (
-        25
-        + 0.006 * (baseline_use - 4000)
-        + 0.35 * dwelling_age
-        + rng.normal(0, 105, n)
-    )
-    observed_savings = untreated_savings + treatment * true_effect
-
+    use = rng.uniform(2000, 6500, n)
+    age = rng.uniform(1, 50, n)
+    assigned = rng.binomial(1, 0.5, n).astype(bool)
+    leaf = np.where(use <= USE_CUTOFF, 0, np.where(age <= AGE_CUTOFF, 1, 2))
+    true_effect = np.array([80.0, 210.0, 420.0])[leaf]
+    savings = 25 + 0.006 * (use - 4000) + 0.35 * age + rng.normal(0, 105, n)
+    savings += assigned * true_effect
     discovery = rng.random(n) < 0.5
-    estimation = ~discovery
-    leaf = np.select(
-        [
-            baseline_use <= 4000,
-            (baseline_use > 4000) & (dwelling_age <= 20),
-            (baseline_use > 4000) & (dwelling_age > 20),
-        ],
-        [0, 1, 2],
-    )
 
-    estimates = []
-    intervals = []
-    leaf_counts = []
-    for value in range(3):
-        mask = estimation & (leaf == value)
-        treated_outcomes = observed_savings[mask & (treatment == 1)]
-        control_outcomes = observed_savings[mask & (treatment == 0)]
-        estimate = treated_outcomes.mean() - control_outcomes.mean()
-        se = np.sqrt(
-            treated_outcomes.var(ddof=1) / treated_outcomes.size
-            + control_outcomes.var(ddof=1) / control_outcomes.size
-        )
-        estimates.append(estimate)
-        intervals.append((estimate - 1.96 * se, estimate + 1.96 * se))
-        leaf_counts.append(mask.sum())
+    def means(mask):
+        return np.array([savings[mask & assigned].mean(), savings[mask & ~assigned].mean()])
+
+    discovery_means = [means(discovery & (leaf == i)) for i in range(3)]
+    high_means = means(discovery & (leaf > 0))
+    estimation_means = np.array([means(~discovery & (leaf == i)) for i in range(3)])
 
     display_rng = np.random.default_rng(321)
-    display_indices = display_rng.choice(np.flatnonzero(discovery), size=150, replace=False)
-
+    # The plots show a fixed subset of households per sample; the means use all of them.
+    plotted = [
+        display_rng.choice(n, size=110, replace=False),
+        display_rng.choice(np.flatnonzero(discovery), size=110, replace=False),
+        display_rng.choice(np.flatnonzero(~discovery), size=110, replace=False),
+    ]
     return {
-        "baseline_use": baseline_use,
-        "dwelling_age": dwelling_age,
-        "treatment": treatment,
-        "display_indices": display_indices,
-        "estimates": np.array(estimates),
-        "intervals": np.array(intervals),
-        "leaf_counts": np.array(leaf_counts),
+        "use": use, "age": age, "assigned": assigned, "leaf": leaf,
+        "n": n, "n_discovery": discovery.sum(), "n_estimation": (~discovery).sum(),
+        "plotted": plotted,
+        "exploratory_effects": [advice - control for advice, control in discovery_means],
+        "exploratory_high": high_means[0] - high_means[1],
+        "estimation_means": estimation_means,
     }
 
 
-def rounded_box(ax, center, width, height, text, edge, fill, alpha=1.0, fontsize=9.5, linewidth=1.8):
-    x, y = center
-    patch = FancyBboxPatch(
-        (x - width / 2, y - height / 2),
-        width,
-        height,
-        boxstyle="round,pad=0.015,rounding_size=0.025",
-        linewidth=linewidth,
-        edgecolor=edge,
-        facecolor=fill,
-        alpha=alpha,
-        transform=ax.transAxes,
-        zorder=4,
-    )
-    ax.add_patch(patch)
-    ax.text(
-        x,
-        y,
-        text,
-        transform=ax.transAxes,
-        ha="center",
-        va="center",
-        fontsize=fontsize,
-        weight="bold",
-        color=INK,
-        alpha=alpha,
-        zorder=5,
-    )
+def label(ax, x, y, text, *, size=11, color=INK, bold=False, ha="left", **kwargs):
+    return ax.text(x, y, text, color=color, weight="bold" if bold else "normal",
+                   ha=ha, va="center", fontsize=size, **kwargs)
 
 
-def branch(ax, start, end, alpha=1.0, label=None, label_offset=(0, 0)):
-    ax.plot(
-        [start[0], end[0]],
-        [start[1], end[1]],
-        transform=ax.transAxes,
-        color="#697178",
-        linewidth=2.0,
-        alpha=alpha,
-        zorder=2,
-    )
-    if label:
-        midpoint = ((start[0] + end[0]) / 2 + label_offset[0], (start[1] + end[1]) / 2 + label_offset[1])
-        ax.text(
-            midpoint[0],
-            midpoint[1],
-            label,
-            transform=ax.transAxes,
-            fontsize=8.5,
-            weight="bold",
-            color="#697178",
-            ha="center",
-            va="center",
-            alpha=alpha,
-            bbox=dict(facecolor=BACKGROUND, edgecolor="none", pad=1.2),
-            zorder=3,
-        )
+def draw_households(ax, step, data):
+    sample = 0 if step == 0 else (1 if step < 4 else 2)
+    names = ["Trial sample", "Discovery sample", "Estimation sample"]
+    color = [MUTED, DISCOVERY, ESTIMATION][sample]
+    ax.set_title(f"{names[sample]} | each dot is a household", loc="left",
+                 fontsize=11, color=color, weight="bold", pad=12)
+    i = data["plotted"][sample]
+    cutoff = USE_CUTOFF / 1000
 
+    if step >= 2:
+        ax.axvspan(2, cutoff, color=LEAF_FILLS[0], lw=0, zorder=0)
+        ax.axvspan(cutoff, 6.5, color=LEAF_FILLS[1], lw=0, zorder=0)
+        ax.axvline(cutoff, color=DISCOVERY, lw=1.7, ls="--", zorder=4)
+    if step >= 3:
+        ax.fill_between([cutoff, 6.5], AGE_CUTOFF, 52, color=LEAF_FILLS[2], lw=0, zorder=1)
+        ax.hlines(AGE_CUTOFF, cutoff, 6.5, color=DISCOVERY, lw=1.7, ls="--", zorder=4)
+    if step == 4:
+        ax.fill_between([cutoff, 6.5], AGE_CUTOFF, 52, color="#CFE7E2", lw=0, zorder=1)
 
-def draw_sample_split(ax, alpha):
-    ax.axis("off")
-    rounded_box(
-        ax,
-        (0.50, 0.76),
-        0.72,
-        0.17,
-        "Randomized sample",
-        edge=INK,
-        fill=NODE_FILL,
-        alpha=alpha,
-        fontsize=11,
-    )
-    branch(ax, (0.50, 0.67), (0.28, 0.48), alpha=alpha)
-    branch(ax, (0.50, 0.67), (0.72, 0.48), alpha=alpha)
-    rounded_box(
-        ax,
-        (0.28, 0.37),
-        0.38,
-        0.20,
-        "DISCOVERY SAMPLE\nchoose the splits",
-        edge=SPLIT,
-        fill="#FBF3D9",
-        alpha=alpha,
-        fontsize=10,
-    )
-    rounded_box(
-        ax,
-        (0.72, 0.37),
-        0.38,
-        0.20,
-        "ESTIMATION SAMPLE\nestimate leaf effects",
-        edge=EFFECT,
-        fill="#E7F3EB",
-        alpha=alpha,
-        fontsize=10,
-    )
-    ax.text(
-        0.5,
-        0.12,
-        "Discovery and estimation use different households",
-        transform=ax.transAxes,
-        ha="center",
-        va="center",
-        fontsize=9.5,
-        color="#697178",
-        weight="bold",
-        alpha=alpha,
-    )
+    for advised, marker, color in [(False, "o", CONTROL), (True, "^", ADVICE)]:
+        selected = i[data["assigned"][i] == advised]
+        alpha = np.where(data["leaf"][selected] == 2, .92, .25) if step == 4 else .76
+        ax.scatter(data["use"][selected] / 1000, data["age"][selected],
+                   marker=marker, s=30, color=color, edgecolor=BACKGROUND,
+                   linewidth=.4, alpha=alpha, zorder=3)
 
+    if step >= 3:
+        for number, (x, y) in enumerate([(2.28, 47), (6.24, 4), (6.24, 47)], start=1):
+            label(ax, x, y, str(number), size=10, bold=True, ha="center", zorder=6,
+                  bbox={"boxstyle": "circle,pad=.25", "fc": "white", "ec": MUTED, "lw": .8})
 
-def leaf_text(label, estimate=None, interval=None):
-    if estimate is None:
-        return label
-    return f"{label}\nEstimated effect\n+{estimate:.0f} kWh"
-
-
-def draw_tree(ax, frame, data):
-    ax.axis("off")
-    first_split = progress(frame, 30, 43)
-    second_split = progress(frame, 45, 58)
-    estimates_in = progress(frame, 60, 75)
-    highlight = progress(frame, 76, 87)
-
-    rounded_box(
-        ax,
-        (0.50, 0.86),
-        0.50,
-        0.15,
-        "Baseline use\n> 4,000 kWh?",
-        edge=SPLIT,
-        fill="#FBF3D9",
-        alpha=first_split,
-        fontsize=10.5,
-    )
-    branch(ax, (0.50, 0.785), (0.23, 0.59), alpha=first_split, label="No", label_offset=(-0.025, 0.015))
-    branch(ax, (0.50, 0.785), (0.70, 0.59), alpha=first_split, label="Yes", label_offset=(0.025, 0.015))
-
-    low_text = leaf_text(
-        "LOW USE",
-        data["estimates"][0] if estimates_in > 0.4 else None,
-        data["intervals"][0] if estimates_in > 0.4 else None,
-    )
-    rounded_box(
-        ax,
-        (0.23, 0.48),
-        0.37,
-        0.19 if estimates_in > 0.4 else 0.14,
-        low_text,
-        edge=EFFECT if estimates_in > 0.4 else CONTROL,
-        fill="#E7F3EB" if estimates_in > 0.4 else "#EAF0F6",
-        alpha=first_split,
-        fontsize=9.0 if estimates_in > 0.4 else 10,
-    )
-
-    rounded_box(
-        ax,
-        (0.70, 0.53),
-        0.46,
-        0.15,
-        "Dwelling age\n> 20 years?",
-        edge=SPLIT,
-        fill="#FBF3D9",
-        alpha=first_split,
-        fontsize=10,
-    )
-
-    branch(ax, (0.70, 0.45), (0.53, 0.26), alpha=second_split, label="No", label_offset=(-0.025, 0.005))
-    branch(ax, (0.70, 0.45), (0.85, 0.26), alpha=second_split, label="Yes", label_offset=(0.025, 0.005))
-
-    newer_text = leaf_text(
-        "HIGH USE, NEWER",
-        data["estimates"][1] if estimates_in > 0.4 else None,
-        data["intervals"][1] if estimates_in > 0.4 else None,
-    )
-    older_text = leaf_text(
-        "HIGH USE, OLDER",
-        data["estimates"][2] if estimates_in > 0.4 else None,
-        data["intervals"][2] if estimates_in > 0.4 else None,
-    )
-    rounded_box(
-        ax,
-        (0.53, 0.14),
-        0.29,
-        0.21 if estimates_in > 0.4 else 0.17,
-        newer_text,
-        edge=EFFECT if estimates_in > 0.4 else CONTROL,
-        fill="#E7F3EB" if estimates_in > 0.4 else "#EAF0F6",
-        alpha=second_split,
-        fontsize=9.0 if estimates_in > 0.4 else 9,
-    )
-    rounded_box(
-        ax,
-        (0.85, 0.14),
-        0.29,
-        0.21 if estimates_in > 0.4 else 0.17,
-        older_text,
-        edge=EFFECT,
-        fill="#D6EDDE" if highlight > 0 else ("#E7F3EB" if estimates_in > 0.4 else "#EAF0F6"),
-        alpha=second_split,
-        fontsize=9.0 if estimates_in > 0.4 else 9,
-        linewidth=1.8 + 2.0 * highlight,
-    )
-
-
-def draw_covariate_panel(ax, frame, data):
-    indices = data["display_indices"]
-    use = data["baseline_use"][indices] / 1000
-    age = data["dwelling_age"][indices]
-    treatment = data["treatment"][indices]
-
-    points_in = 0.20 + 0.80 * progress(frame, 0, 12)
-    first_split = progress(frame, 30, 43)
-    second_split = progress(frame, 45, 58)
-    highlight = progress(frame, 76, 87)
-
-    if highlight > 0:
-        ax.axvspan(4.0, 6.5, ymin=20 / 55, ymax=1.0, color=EFFECT, alpha=0.10 * highlight, zorder=0)
-
-    for status, color, label in [(0, CONTROL, "Control"), (1, TREATED, "Energy advice")]:
-        mask = treatment == status
-        ax.scatter(
-            use[mask],
-            age[mask],
-            s=34,
-            color=color,
-            alpha=0.72 * points_in,
-            edgecolor="white",
-            linewidth=0.35,
-            label=label,
-            zorder=2,
-        )
-
-    if first_split > 0:
-        ax.plot([4, 4], [0, 55], color=SPLIT, linewidth=2.5, linestyle=(0, (6, 4)), alpha=first_split, zorder=3)
-        ax.text(3.92, 52, "First split", ha="right", va="top", color=SPLIT, fontsize=9.5, weight="bold", alpha=first_split)
-    if second_split > 0:
-        ax.plot([4, 6.5], [20, 20], color=SPLIT, linewidth=2.5, linestyle=(0, (6, 4)), alpha=second_split, zorder=3)
-        ax.text(6.42, 21.4, "Second split", ha="right", va="bottom", color=SPLIT, fontsize=9.5, weight="bold", alpha=second_split)
-    if highlight > 0:
-        ax.text(5.25, 46, "Largest estimated effect", ha="center", va="center", color=EFFECT, fontsize=10.5, weight="bold", alpha=highlight)
-
-    ax.set_xlim(2.0, 6.5)
-    ax.set_ylim(0, 55)
-    ax.set_xticks([2, 3, 4, 5, 6])
-    ax.set_yticks([0, 10, 20, 30, 40, 50])
-    ax.set_xlabel("Baseline electricity use (thousand kWh)", fontsize=10.5, weight="bold", color=INK)
-    ax.set_ylabel("Dwelling age (years)", fontsize=10.5, weight="bold", color=INK)
-    ax.grid(True, color=GRID, linewidth=0.8)
-    ax.tick_params(colors="#5C646B", labelsize=9)
-    ax.legend(loc="lower left", frameon=False, fontsize=9, ncol=2, handletextpad=0.3, columnspacing=0.8)
+    ax.set(xlim=(2, 6.5), ylim=(0, 52), xticks=[2, 3, 4, 5, 6],
+           yticks=[0, 10, 20, 30, 40, 50],
+           xlabel="Baseline electricity use (1,000 kWh)", ylabel="Home age (years)")
+    ax.tick_params(length=0, pad=5)
+    ax.grid(color=GRID, linewidth=.7)
+    ax.set_axisbelow(True)
     for spine in ax.spines.values():
-        spine.set_visible(False)
+        spine.set_color(GRID)
 
 
-def render_frame(frame, data):
-    fig = plt.figure(figsize=(WIDTH_PX / DPI, HEIGHT_PX / DPI), dpi=DPI, facecolor=BACKGROUND)
-    ax = fig.add_axes([0.065, 0.17, 0.44, 0.68], facecolor=BACKGROUND)
-    tax = fig.add_axes([0.54, 0.17, 0.42, 0.68], facecolor=BACKGROUND)
+def divider(ax, y):
+    ax.hlines(y, 0, 1, color=GRID, lw=1)
 
-    draw_covariate_panel(ax, frame, data)
 
-    if 15 <= frame < 30:
-        draw_sample_split(tax, progress(frame, 15, 26))
-    elif frame >= 30:
-        draw_tree(tax, frame, data)
+def draw_explanation(ax, step, data):
+    if step == 0:
+        label(ax, 0, .89, f"{data['n']:,} households", size=21, bold=True)
+        label(ax, 0, .73, "The trial randomly assigns each household\n"
+                          "to get energy advice or to the control group.", linespacing=1.5)
+        divider(ax, .55)
+        label(ax, 0, .42, "Before treatment", color=MUTED, bold=True)
+        label(ax, 0, .32, "Measure electricity use and home age.")
+        label(ax, 0, .18, "After treatment", color=MUTED, bold=True)
+        label(ax, 0, .08, "Measure each household's annual savings (kWh).")
+    elif step == 1:
+        label(ax, 0, .85, f"Discovery: {data['n_discovery']} households",
+              size=16, bold=True, color=DISCOVERY)
+        label(ax, 0, .70, "Use these households to choose subgroup rules.")
+        divider(ax, .52)
+        label(ax, 0, .36, f"Estimation: {data['n_estimation']} different households",
+              size=15, bold=True, color=ESTIMATION)
+        label(ax, 0, .21, "Set these aside until the rules are fixed.")
+        label(ax, 0, .06, "This separation is what makes the tree honest.", color=MUTED)
+    elif step == 2:
+        label(ax, 0, .88, "Try a cutoff at 4,000 kWh per year", size=15, bold=True)
+        label(ax, 0, .72, "Discovery contrast: advice minus control", color=DISCOVERY)
+        divider(ax, .61)
+        rows = [("At most 4,000 kWh", data["exploratory_effects"][0]),
+                ("Above 4,000 kWh", data["exploratory_high"])]
+        for y, (name, effect) in zip([.49, .32], rows):
+            label(ax, 0, y, name, size=12)
+            label(ax, 1, y, f"{effect:+.0f} kWh", color=DISCOVERY, size=13, bold=True, ha="right")
+        label(ax, 0, .10, "The advice-control gap is larger in the\n"
+                          "higher-use group in this sample.", linespacing=1.4, color=MUTED)
+    elif step == 3:
+        for parent, left, right, y in [(.46, .20, .71, .81), (.71, .51, .91, .39)]:
+            ax.vlines(parent, y, y + .07, color=MUTED, lw=1.1)
+            ax.hlines(y, left, right, color=MUTED, lw=1.1)
+            ax.vlines([left, right], y - .06, y, color=MUTED, lw=1.1)
+        label(ax, .46, .95, "Baseline electricity use", size=15, bold=True, ha="center")
+        label(ax, .20, .69, "\u2264 4,000 kWh", color=DISCOVERY, ha="center")
+        label(ax, .71, .69, "> 4,000 kWh", color=DISCOVERY, ha="center")
+        label(ax, .71, .53, "Home age", size=13, bold=True, ha="center")
+        label(ax, .51, .27, "\u2264 20 years", color=DISCOVERY, ha="center")
+        label(ax, .91, .27, "> 20 years", color=DISCOVERY, ha="center")
+        for x, y, name, fill in [(.20, .53, "1  Lower use", LEAF_FILLS[0]),
+                                  (.51, .10, "2  Newer home", LEAF_FILLS[1]),
+                                  (.91, .10, "3  Older home", LEAF_FILLS[2])]:
+            label(ax, x, y, name, ha="center", size=10.5, bold=True,
+                  bbox={"fc": fill, "ec": GRID, "pad": 5})
+    elif step == 4:
+        advice, control = data["estimation_means"][2]
+        label(ax, 0, .91, "Difference in means (DIM): Leaf 3", size=16, bold=True)
+        label(ax, 0, .77, "Higher use, older home", color=ESTIMATION, bold=True)
+        label(ax, 0, .59, "Mean savings with advice", color=ADVICE)
+        label(ax, 1, .59, f"{advice:.1f} kWh", color=ADVICE, bold=True, ha="right")
+        label(ax, 0, .43, "Mean savings in the control group", color=CONTROL)
+        label(ax, 1, .43, f"{control:.1f} kWh", color=CONTROL, bold=True, ha="right")
+        divider(ax, .32)
+        label(ax, 0, .21, f"{advice:.1f} \u2212 {control:.1f} = {advice - control:.1f} kWh",
+              color=ESTIMATION, size=18, bold=True)
+        label(ax, 0, .07, "Estimated extra savings per household per year", color=MUTED, size=10)
     else:
-        tax.axis("off")
-        tax.text(0.5, 0.58, "Random assignment", ha="center", va="center", transform=tax.transAxes, fontsize=13, weight="bold", color=INK)
-        tax.text(0.5, 0.45, "makes treatment and control\ncomparable on average", ha="center", va="center", transform=tax.transAxes, fontsize=11, color="#697178", linespacing=1.4)
+        label(ax, 0, .93, "Estimated extra annual savings", size=15, bold=True)
+        label(ax, 0, .79, "DIM = mean with advice \u2212 mean without advice",
+              color=MUTED, size=10.5)
+        effects = data["estimation_means"][:, 0] - data["estimation_means"][:, 1]
+        for i, (y, name, effect) in enumerate(zip([.62, .40, .18], LEAF_NAMES, effects), start=1):
+            label(ax, 0, y, f"{i}  {name}", size=12)
+            label(ax, 1, y, f"{effect:+.1f} kWh", color=ESTIMATION, size=12, bold=True, ha="right")
+            ax.hlines(y - .09, 0, effect / 450, lw=5, color=ESTIMATION, alpha=.7)
 
-    if frame < 15:
-        title = "Randomize households to energy advice or control"
-    elif frame < 30:
-        title = "Separate discovery from effect estimation"
-    elif frame < 45:
-        title = "First split: baseline electricity use"
-    elif frame < 60:
-        title = "Second split: dwelling age among high-use homes"
-    elif frame < 76:
-        title = "Estimate each leaf effect in the untouched sample"
-    else:
-        title = "Compare effects across the final leaves"
 
-    fig.suptitle(title, x=0.5, y=0.958, fontsize=18, weight="bold", color=INK)
+def render_frame(step, data):
+    plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK,
+                         "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED})
+    fig = plt.figure(figsize=(12, 6.75), dpi=120, facecolor=BACKGROUND)
+    fig.text(.055, .925, "HONEST CAUSAL TREE  /  ENERGY ADVICE", fontsize=11,
+             color=MUTED, weight="bold")
+    fig.text(.945, .925, f"STEP {step + 1} / {len(STEPS)}", fontsize=11,
+             color=MUTED, weight="bold", ha="right")
+    fig.text(.055, .855, STEPS[step][0], fontsize=22, weight="bold")
+    fig.add_artist(plt.Line2D([.055, .945], [.815, .815], color=GRID, transform=fig.transFigure))
 
-    if frame < 15:
-        footer = "Outcome: annual electricity savings. Blue = control; red = energy advice."
-        color = "#697178"
-    elif frame < 60:
-        footer = "The tree searches for subgroups with different treatment-control contrasts."
-        color = "#697178"
-    elif frame < 76:
-        footer = "Leaf effect = mean savings under advice - mean savings under control."
-        color = EFFECT
-    else:
-        footer = "The tree discovers heterogeneity; randomization identifies the causal effects."
-        color = EFFECT
-    fig.text(0.5, 0.055, footer, ha="center", va="center", fontsize=10.3, color=color, weight="bold")
+    plot = fig.add_axes([.09, .245, .407, .48], facecolor="white")
+    draw_households(plot, step, data)
+    notes = fig.add_axes([.55, .23, .395, .52])
+    notes.set(xlim=(0, 1), ylim=(0, 1))
+    notes.set_axis_off()
+    draw_explanation(notes, step, data)
 
-    buffer = BytesIO()
-    fig.savefig(buffer, format="png", dpi=DPI, facecolor=BACKGROUND)
+    legend = [plt.Line2D([], [], marker=marker, linestyle="none", markersize=6,
+                         color=color, label=name)
+              for marker, color, name in [("o", CONTROL, "Control"), ("^", ADVICE, "Energy advice")]]
+    fig.legend(handles=legend, ncol=2, frameon=False, fontsize=10.5,
+               loc="center", bbox_to_anchor=(.293, .131), handletextpad=.35)
+    fig.add_artist(plt.Line2D([.055, .945], [.092, .092], color=GRID, transform=fig.transFigure))
+    fig.text(.055, .045, STEPS[step][1], fontsize=11, color=MUTED)
+
+    fig.canvas.draw()
+    image = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB")
     plt.close(fig)
-    buffer.seek(0)
-    return Image.open(buffer).convert("RGB")
+    return image
 
 
 def main():
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     data = build_data()
-    frames = [render_frame(frame, data) for frame in range(FRAME_COUNT)]
-
-    palette_source = frames[-1].convert("P", palette=Image.Palette.ADAPTIVE, colors=128)
-    palette = palette_source.getpalette()
-    gif_frames = []
-    for frame in frames:
-        paletted = frame.quantize(palette=palette_source, dither=Image.Dither.FLOYDSTEINBERG)
-        paletted.putpalette(palette)
-        gif_frames.append(paletted)
-
-    gif_frames[0].save(
-        OUTPUT,
-        save_all=True,
-        append_images=gif_frames[1:],
-        duration=FRAME_DURATIONS_MS,
-        loop=0,
-        optimize=True,
-        disposal=2,
-    )
+    frames = [render_frame(i, data) for i in range(len(STEPS))]
+    frames[0].save(OUTPUT, save_all=True, append_images=frames[1:],
+                   duration=DURATIONS_MS, loop=0, disposal=1)
 
 
 if __name__ == "__main__":

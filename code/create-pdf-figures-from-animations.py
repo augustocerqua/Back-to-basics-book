@@ -1,4 +1,4 @@
-"""Build the PDF illustrations for Chapters 8-11 from the animation data."""
+"""Build the PDF illustrations for Chapters 8-12 from the animation data."""
 
 from pathlib import Path
 import runpy
@@ -259,8 +259,68 @@ def forecast_figure():
     save(fig, "forecast-based-workplace-safety-static")
 
 
+def causal_tree_figure():
+    a = animation("causal-tree-energy")
+    d = a["build_data"]()
+    fig, (tree, estimates) = plt.subplots(
+        1, 2, figsize=(8.3, 3.55),
+        gridspec_kw={"left": .04, "right": .97, "top": .85, "bottom": .07, "wspace": .19},
+    )
+    discovery = a["DISCOVERY"]
+    estimation = a["ESTIMATION"]
+    for ax, title in [
+        (tree, "A  Choose the splits"),
+        (estimates, "B  Use the same DIM in every leaf"),
+    ]:
+        panel(ax, title)
+        ax.set(xlim=(0, 1), ylim=(0, 1))
+        ax.set_axis_off()
+
+    tree.text(0, .97, f"Discovery sample: {d['n_discovery']} households",
+              color=discovery, va="top", fontsize=11, weight="bold")
+    tree.text(.44, .77, "Baseline electricity use", ha="center", weight="bold")
+    tree.text(.70, .44, "Home age", ha="center", weight="bold")
+    for parent, left, right, y in [(.44, .16, .70, .68), (.70, .48, .92, .35)]:
+        tree.vlines(parent, y, y + .06, color=MUTED, lw=1.1)
+        tree.hlines(y, left, right, color=MUTED, lw=1.1)
+        tree.vlines([left, right], y - .045, y, color=MUTED, lw=1.1)
+
+    use, age = a["USE_CUTOFF"], a["AGE_CUTOFF"]
+    for x, y, label in [
+        (.16, .56, f"\u2264 {use:,} kWh"), (.70, .56, f"> {use:,} kWh"),
+        (.48, .22, f"\u2264 {age} years"), (.92, .22, f"> {age} years"),
+    ]:
+        tree.text(x, y, label, ha="center", color=discovery, fontsize=11)
+
+    for i, (x, y, label) in enumerate([
+        (.16, .45, "Lower use"), (.48, .08, "Newer home"), (.92, .08, "Older home"),
+    ]):
+        tree.text(x, y, f"{i + 1}  {label}", ha="center", fontsize=10, weight="bold",
+                  bbox={"fc": a["LEAF_FILLS"][i], "ec": "none", "pad": 3})
+
+    estimates.text(0, .97, f"Estimation sample: {d['n_estimation']} households",
+                   color=estimation, va="top", fontsize=10.5, weight="bold")
+    estimates.text(0, .80, "Difference in means (DIM)", va="top", weight="bold")
+    estimates.text(0, .68, "Mean with advice \u2212 mean without advice",
+                   va="top", fontsize=10)
+
+    means = d["estimation_means"]
+    effects = means[:, 0] - means[:, 1]
+    for i, (y, name, effect) in enumerate(zip([.51, .38, .25], a["LEAF_NAMES"], effects)):
+        estimates.hlines(y + .06, 0, 1, color=GRID, lw=.7)
+        estimates.text(0, y, f"{i + 1}  {name}", va="center", fontsize=10)
+        estimates.text(1, y, f"{effect:+.1f} kWh", ha="right", va="center",
+                       color=estimation, weight="bold")
+
+    advised, control = means[2]
+    estimates.text(0, .06, f"Leaf 3: {advised:.1f} \u2212 {control:.1f} = {effects[2]:.1f} kWh",
+                   va="center", fontsize=10, color=estimation)
+    save(fig, "causal-tree-energy-worked-example-static")
+
+
 if __name__ == "__main__":
     iv_figure()
     rd_figure()
     scm_figure()
     forecast_figure()
+    causal_tree_figure()
