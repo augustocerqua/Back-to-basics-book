@@ -2,25 +2,27 @@
 
 All evaluation methods introduced so far rely on a simple idea: each unit has two potential outcomes, one under treatment and one under no treatment. This is convenient because it allows us to write the causal effect for unit $i$ as the comparison between $Y_i(1)$ and $Y_i(0)$.
 
-This representation depends on the **Stable Unit Treatment Value Assumption (SUTVA)** [@rubin1980]. As discussed in [Chapter 2](../chapters/02-potential-outcomes.qmd), SUTVA has two main components. First, there should be no hidden versions of the treatment: units assigned to the same treatment status should receive the same treatment in the relevant sense. Second, there should be no interference between units: the potential outcome of one unit should depend only on that unit's own treatment status, not on the treatment status of other units [@cox1958].
+This representation depends on the **Stable Unit Treatment Value Assumption (SUTVA)** [@rubin1980]. As discussed in [Chapter 2](../chapters/02-potential-outcomes.qmd), SUTVA has two main components.
 
-This second part is the **no-interference assumption**. Spillover effects arise precisely when it fails.
+i) No hidden versions of treatment: Units with the same treatment status should receive the same version of the treatment, or versions that are sufficiently similar to be considered equivalent. Throughout this chapter, we focus exclusively on binary treatments and assume that this condition holds. In the next chapter, we relax this restriction and consider treatments that can take multiple values.
+
+ii) No interference between units: A unit's potential outcome should depend only on its own treatment status, not on whether other units receive the treatment [@cox1958]. This is known as the **no-interference assumption**. Spillover effects occur when the treatment received by one unit affects the outcomes of other units, violating this assumption.
 
 ::: {.callout-note appearance="simple"}
 ### Key idea
 
-Spillover effects occur when the treatment of one unit affects the outcomes of other units.
+**Spillover effects occur when the treatment received by one or more units affects the outcomes of other units.**
 :::
 
-**Spillovers are not a technical nuisance only. In many policy settings, they are part of the mechanism through which the policy is expected to work.** A regional development program may aim to support treated firms, but also to stimulate local suppliers, competitors, workers, and neighboring areas. A vaccination campaign may directly protect vaccinated individuals, but also indirectly protect unvaccinated individuals by reducing disease transmission.
+**Spillovers are not a technical nuisance only. In many policy settings, they are part of the mechanism through which the policy is expected to work.** For instance, a regional development program may aim to support treated firms, but also to stimulate local suppliers, competitors, workers, and neighboring areas. A vaccination campaign may directly protect vaccinated individuals, but also indirectly protect unvaccinated individuals by reducing disease transmission.
 
 ::: {.callout-note}
 ## Spillovers in a figure
 
-![Stylized example of public subsidies to shops that spill over some of the untreated shops.](../images/spillover-effects-in-a-figure.png){width=80%}
+![Only the shops on the left receive the subsidy (solid arrow). The dashed arrows show spillovers: an unsubsidized supplier gains sales when subsidized shops buy more, while an unsubsidized rival loses customers to them. The shops on the right receive no subsidy and are assumed to be unaffected.](../images/spillover-effects-in-a-figure.png){width="100%"}
 :::
 
-When these indirect effects exist, treatment effect estimates obtained by comparing treated and untreated units may be biased. They may also fail to capture the indirect effects of the treatment on untreated units.
+When spillover effects are present, comparisons between treated and untreated units may produce biased estimates of treatment effects, because untreated units may also be affected by the intervention. Moreover, the evaluation methods discussed so far typically focus on direct treatment effects and may fail to capture these indirect effects.
 
 ::: {.callout-note}
 ### Spillovers can produce a double underestimation
@@ -37,7 +39,7 @@ A naive comparison within the school estimates an effect of $10\%-60\%=-50$ perc
 \smallskip
 ```
 
-Ignoring spillovers therefore creates a **double underestimation**: it understates the benefit for treated pupils and completely overlooks the benefit received by untreated pupils. Treatment randomization within the same school does not solve this problem because the control group is exposed to the treatment indirectly.
+Ignoring spillovers therefore creates a *double underestimation*: it understates the benefit for treated pupils and completely overlooks the benefit received by untreated pupils. Even random assignment within the same school does not solve this problem, as randomization addresses selection bias but does not prevent interference between treated and untreated pupils.
 :::
 
 ## Why Spillovers Matter
@@ -48,12 +50,12 @@ In this case, the untreated group no longer represents what would have happened 
 
 Spillovers can also be positive. For example, providing medicine to some children may reduce disease transmission and benefit untreated children as well. If better health improves learning, both treated and untreated children may experience educational gains.
 
-The same logic applies to local economic policies. A subsidy to some firms may increase demand for local suppliers and create positive spillovers. But it may also crowd out competitors, increase input prices, or reallocate workers across firms.
+The same logic applies to local economic policies. A subsidy to some firms may increase demand for local suppliers and create positive spillovers. But it may also crowd out competitors, increase input prices, or attract workers away from other firms.
 
 ::: {.callout-warning}
 ### A contaminated control group
 
-If untreated units are affected by the treatment received by other units, they are no longer valid controls because their outcomes no longer represent the untreated counterfactual. This **contaminates the control group and biases the estimated treatment effect**. Depending on the direction and magnitude of the spillovers, the resulting estimate may understate or overstate the treatment effect of interest.
+If untreated units are affected by spillovers, they may no longer serve as valid controls because their post-treatment outcomes do not reflect what would have happened to treated units in the absence of the intervention. This *contaminates the control group* and biases the estimated treatment effect. Depending on the direction of the spillover effects, the resulting estimate may understate or overstate the treatment effect of interest.
 :::
 
 ## Relaxing the no-interference assumption
@@ -70,11 +72,9 @@ $$
 Y_i = Y_i(D_1,D_2,\ldots,D_N).
 $$
 
-This creates a severe dimensionality problem. With $N$ units and a binary treatment, there are $2^N$ possible treatment allocations, and unit $i$ may in principle have a different potential outcome under each of them. The potential-outcomes framework therefore expands from two potential outcomes per unit to an exponentially growing set of possibilities. **Without additional restrictions on how other units’ treatments affect unit $i$, causal inference quickly becomes intractable**, because only one treatment allocation is observed while an enormous number of counterfactual exposure configurations remain unobserved.
+This creates a severe dimensionality problem. With $N$ units and a binary treatment, there are $2^N$ possible treatment allocations, each potentially associated with a different outcome for unit $i$. Even with just 20 units, this means $2^{20} = 1,048,576$ potential outcomes per unit, compared with only two under the no-interference assumption. **Without restrictions on how treatments assigned to other units affect unit $i$, causal inference becomes extremely difficult**, as only one allocation is observed while all the others remain counterfactual.
 
-This is why causal inference with interference requires structure. We need assumptions that reduce the number of relevant potential outcomes and define which forms of exposure matter.
-
-A common way to simplify the problem is to distinguish between a unit's own treatment and its exposure to the treatment of others.
+This is why causal inference with interference requires additional structure.^[In causal inference, **structure** refers to assumptions that restrict how outcomes depend on treatments and other variables, making complex problems more manageable and allowing causal effects to be identified. In this context, it means specifying how a unit's outcome depends on the treatment received by other units. For example, we might assume that only the number of treated neighbors matters, rather than which particular neighbors are treated.] We need assumptions that reduce the number of relevant potential outcomes and define which forms of exposure matter. A common way to simplify the problem is to distinguish between a unit's own treatment and its exposure to the treatment of others.
 
 Let $D_i$ denote whether unit $i$ is directly treated. Let $G_i$ summarize unit $i$'s exposure to the treatment status of other units. The rule that maps the full treatment allocation into this lower-dimensional exposure measure is known as the **exposure mapping** [@manski2013; @aronow2017]. For example, $G_i$ may indicate whether some neighboring units are treated, or it may measure the share of treated units in the same local area.
 
@@ -89,24 +89,24 @@ where $d$ is the unit's own treatment status and $g$ is its exposure to others' 
 ::: {.callout-warning appearance="simple"}
 ### Exposure mapping is an identifying assumption
 
-Writing potential outcomes as $Y_i(d,g)$ makes the interference problem more tractable. This simplification is useful, but it is also an assumption. It means that, once we know unit $i$'s own treatment status $D_i$ and its exposure measure $G_i$, the exact identity and configuration of treated units no longer matter for unit $i$'s potential outcome.
+Writing potential outcomes as $Y_i(d,g)$ makes the interference problem more manageable, but it also introduces an important assumption: a unit's potential outcome depends only on its own treatment status $d$ and its exposure to other units' treatments $g$. In other words, two different treatment allocations that produce the same values of $d$ and $g$ must lead to the same potential outcome for unit $i$, regardless of which other units receive treatment.
 
-For example, if $G_i$ is defined as the share of treated neighboring municipalities, we assume that two municipalities with the same own treatment status and the same treated-neighbor share have the same relevant exposure, even if the treated neighbors are located in different directions or have different sizes.
+For example, if $G_i$ is defined as the share of treated neighboring counties, we assume that two counties with the same own treatment status and the same treated-neighbor share have the same relevant exposure, even if the treated neighbors are located in different directions or have different sizes.
 
-The credibility of the analysis therefore depends on whether the chosen exposure mapping captures the spillover channels that matter in the application.
+The credibility of the analysis therefore depends on whether the chosen exposure mapping adequately captures how treatment received by other units affects the outcomes of the units being studied.
 :::
 
-Once potential outcomes are indexed by both own treatment status and exposure to others' treatment, there is no longer a single treatment effect. Different causal questions correspond to changing different components of $(d,g)$. We can therefore distinguish between **direct**, **indirect**, **total**, and **overall effects**, depending on whether we vary the unit's own treatment, its exposure to others' treatment, or both.
+Once potential outcomes depend on both a unit's own treatment status and its exposure to the treatment of other units, several causal effects can be defined. We can distinguish between **direct**, **indirect**, and **total effects**, depending on whether we change the unit's own treatment status, its exposure to others' treatment, or both. We can also define **overall effects** to assess how outcomes change, on average, under different treatment allocation strategies.
 
 To make these comparisons concrete, let $g_0$ denote the **baseline exposure level**, corresponding to no exposure to others' treatment, and let $g_1$ denote a higher level of exposure.^[If exposure is measured as the share of treated neighbors, for example, $g_0=0$ corresponds to having no treated neighbors, while $g_1>0$ represents positive exposure.]
 
-The **direct effect** compares treated and untreated status while holding exposure fixed at a given level $g$, where $g$ can take any admissible exposure value, including the baseline level $g_0$:
+The **direct effect** compares treated and untreated status while holding exposure to other units' treatment fixed at a given value $g$, which can be any admissible exposure value, including the baseline value $g_0$:
 
 $$
 DE(g)=E[Y_i(1,g)-Y_i(0,g)].
 $$
 
-This captures the effect of receiving the treatment directly for units exposed to the same level $g$ of spillovers. In particular, $DE(g_0)$ is the direct effect when units are unexposed to others' treatment.
+This captures the average effect of receiving the treatment directly, holding exposure to other units' treatment constant. In particular, $DE(g_0)$ is the direct effect when units are unexposed to others' treatment.
 
 The **indirect effect** compares different exposure levels while holding the unit's own treatment status fixed. For untreated units, it can be written as
 
@@ -116,13 +116,13 @@ $$
 
 This captures the spillover effect of moving an untreated unit from no exposure, $g_0$, to a higher exposure level, $g_1$.
 
-The **total effect** compares being treated and exposed to a treated environment with being untreated and unexposed:
+The **total effect** compares the potential outcome of a unit receiving treatment at exposure level $g_1$ with its potential outcome when untreated at the baseline exposure level $g_0$:
 
 $$
 TE(g_1,g_0)=E[Y_i(1,g_1)-Y_i(0,g_0)].
 $$
 
-It therefore combines the effect of receiving the treatment directly with the effect of moving from no exposure, $g_0$, to the higher exposure level $g_1$.
+It therefore combines the effect of receiving the treatment directly with the effect of changing exposure to other units' treatment from $g_0$ to $g_1$.
 
 The **overall effect** takes a population-wide perspective. Rather than focusing on a particular combination of own treatment and exposure, it compares average outcomes under the policy with average outcomes under a counterfactual scenario in which no unit is treated and, consequently, no unit is exposed to others' treatment. If the policy generates treatment status $d_i^1$ and exposure $g_i^1$ for each unit $i$, the overall effect can be written as
 
@@ -134,52 +134,45 @@ Y_i(d_i^1,g_i^1)-Y_i(0,g_0)
 \right].
 $$
 
-The overall effect therefore captures the **total impact of the policy on the population**, combining the direct effects on treated units with the spillover effects generated by their treatment on other units.^[Unlike the total effect, which compares two specific treatment-exposure states, the overall effect averages over the different treatment and exposure conditions generated by the policy across the population.]
-
+The overall effect therefore captures the **average impact of the policy across the entire population**, accounting for both the direct effects on treated units and the spillover effects on treated and untreated units.^[Unlike the total effect, which compares two specific treatment-exposure states, the overall effect averages across the different treatment and exposure conditions generated by the policy.]
 
 ::: {.callout-note}
 ### Four effects
 
-With spillovers, the direct effect is only part of the story. A complete evaluation may also need indirect, total, and overall effects.
+In the presence of spillovers, the direct effect provides only a partial picture of the impact of an intervention. A comprehensive evaluation may also require estimating indirect, total, and overall effects.
 :::
 
-## Why Spillover Effects Are a Problem for Control-Based Designs
+## Why Spillover Effects Are a Problem for Control-Based Counterfactual Designs
 
-Suppose we are analyzing an RCT and we adopt a simple difference in means estimator:
+Suppose we are analyzing an RCT using a simple difference-in-means (DIM) estimator:
 
 $$
 DIM = E[Y_i^{obs}\mid D_i=1] - E[Y_i^{obs}\mid D_i=0].
 $$
 
-Without spillovers, the average outcome of untreated units provides a reliable estimate of the missing counterfactual outcome for treated units.
+In the absence of spillovers, random assignment ensures that the average observed outcome of untreated units provides an unbiased estimate of the average counterfactual outcome for treated units.
 
-With spillovers, however, untreated units may themselves be affected by the policy and therefore no longer provide a clean untreated counterfactual. If, for instance, untreated units benefit from positive spillovers, their observed outcomes are higher than they would have been in the absence of the policy. A treated-control comparison then subtracts part of the policy-induced benefit and may **understate the total effect of the program**.
+With spillovers, however, untreated units may themselves be affected by the policy and therefore no longer provide a valid counterfactual for what would have happened in its absence. For example, if untreated units benefit from positive spillovers, their observed outcomes will be higher than they would have been without the policy. Comparing treated and untreated units therefore subtracts part of the benefit generated by the policy. As a result, this comparison may **underestimate the policy's effect on treated units while failing to capture its positive spillover effects on untreated units**.
 
-Conversely, if untreated units are harmed by negative spillovers, their observed outcomes are lower than they would have been in the absence of the policy. The treated-control difference may then **overstate the effect of the program**, because part of the observed gap is generated by the negative spillover on the control group rather than by the direct effect of treatment.
+Conversely, if untreated units experience negative spillovers, their observed outcomes will be lower than they would have been without the policy. Comparing treated and untreated units may then **overestimate the policy's effect on treated units while failing to capture its negative spillover effects on untreated units**. This is because part of the observed difference reflects the harm experienced by untreated units rather than the benefit received by treated units.
 
 The bias depends on the type, direction, and intensity of interference.
 
-**Randomization does not automatically solve the problem of spillovers**. If treated units affect untreated units, then even a perfectly randomized experiment will not identify the treatment effects of interest.
+**Randomized treatment assignment alone does not solve the problem of spillovers**. Randomization addresses selection bias but does not prevent interference between units. If untreated units are indirectly affected by the treatment, even a perfectly randomized experiment may fail to identify the causal effects of interest. For example, in an experiment on job training, assigning some workers to training may change the labor-market opportunities of untreated workers. In an experiment on vaccination, assigning some individuals to treatment may reduce infection risk for untreated individuals.
 
-For example, in an experiment on job training, assigning some workers to training may change the labor-market opportunities of untreated workers. In an experiment on vaccination, assigning some individuals to treatment may reduce infection risk for untreated individuals.
-
-Randomization still simplifies identification, but the design must be adapted to the relevant estimand. In some cases, researchers may randomize treatment saturation across groups, so that some groups have many treated units while others have few. This makes it possible to study how outcomes vary with exposure to treatment [@hudgens2008].
+Randomization still simplifies causal identification, but the experimental design must be adapted to the causal effects of interest. For example, researchers may randomly assign different proportions of treated units to different groups. By comparing outcomes across groups with different treatment saturation levels, researchers can estimate how exposure to other units' treatment affects both treated and untreated units [@hudgens2008].
 
 ### Partial Interference
 
-One common restriction is **partial interference** [@sobel2006]. Units are divided into groups, and interference is assumed to occur within groups but not between groups.
+One common way to simplify the problem of interference is to divide units into non-overlapping groups and assume that interference can occur within groups but not between them. This assumption is known as **partial interference** [@sobel2006].
 
-For example, firms may interact within local labor markets but not across distant markets. Students may interact within schools but not across schools. Households may interact within villages but not across villages.
+For example, spillovers may occur among firms operating in the same local labor market, students attending the same school, or households living in the same village. Under partial interference, these spillovers are assumed not to extend beyond the boundaries of each group.
 
-Under partial interference, the potential outcome of unit $i$ in group $c$ may depend on the treatment assignments of units in the same group:
+Under partial interference, the potential outcome of unit $i$ in group $c$ may depend on the treatment assignments of units in the same group: $Y_{ic}=Y_{ic}(D_{1c},D_{2c},\ldots,D_{n_c c}),$ but not on treatment assignments in other groups.
 
-$$
-Y_{ic}=Y_{ic}(D_{1c},D_{2c},\ldots,D_{n_c c}),
-$$
+This assumption greatly simplifies the problem by restricting the set of units whose treatment status can affect a given unit's outcome. It also provides a useful framework for designing studies that identify direct and spillover effects.
 
-but not on treatment assignments in other groups.
-
-This assumption greatly simplifies the problem. It allows the researcher to compare groups with different treatment intensities and to estimate direct and spillover effects within a structured framework.
+Suppose, for example, that we want to evaluate a tutoring program involving 100 students across 10 schools, each with 10 students. Without any restrictions on interference, each student could have up to $2^{100}$ potential outcomes. Under partial interference, each student's outcome depends only on the treatment assignments of the 10 students in their own school, reducing the number of potential outcomes to at most $2^{10}$ per student. Researchers could then randomly assign schools to different treatment saturation levels: 0%, 30%, and 70%, and randomly select which students receive tutoring within each school. Comparing untreated students across schools with different treatment saturation levels would allow researchers to estimate whether students benefit indirectly from having more treated schoolmates. Comparing treated and untreated students within schools assigned to the same saturation level would instead help identify direct effects under that assignment strategy.
 
 ::: {.callout-note}
 ### Partial interference
@@ -188,31 +181,10 @@ Partial interference assumes that units can affect each other within groups, but
 :::
 
 The assumption is useful, but it may be unrealistic for some policies. Economic interactions often cross administrative boundaries. Firms trade with suppliers outside their municipality, workers commute across local labor markets, and households may respond to opportunities in nearby areas.
-<!---
-## Exposure Mappings
-
-A more flexible approach is to define an **exposure mapping** [@manski2013; @aronow2017]. Instead of allowing every possible treatment allocation to matter separately, the researcher summarizes the treatment environment of each unit using a lower-dimensional exposure variable.
-
-For example:
-
-- $G_i$ may equal one if at least one neighbor of unit $i$ is treated;
-- $G_i$ may be the share of treated units in the same cluster;
-- $G_i$ may be the number of treated friends in a network;
-- $G_i$ may be the distance to the nearest treated unit;
-- $G_i$ may be a weighted average of treatment intensity nearby.
-
-The key assumption is that the full treatment vector matters for unit $i$ only through $G_i$:
-
-$$
-Y_i(D_1,\ldots,D_N)=Y_i(D_i,G_i).
-$$
-
-This assumption is not innocuous. It must be justified by theory, institutional knowledge, or knowledge of the mechanism.
---->
 
 ## Spatial Econometric Models
 
-In regional and urban policy, spillovers often depend on geography. The treatment assigned to one municipality, region, or firm may affect nearby units more than distant units.
+In regional and urban policy, spillovers often depend on geography. The treatment assigned to one municipality, county, region, or firm may affect nearby units more than distant units.
 
 Spatial econometric models formalize this idea by using a spatial weights matrix $W$ [@halleckvega2015]. The element $w_{ij}$ measures the connection between units $i$ and $j$.
 
@@ -236,22 +208,26 @@ $$
 Y_i=\alpha+\tau D_i+\theta \sum_{j\neq i}w_{ij}D_j+X_i'\beta+u_i.
 $$
 
-The term $\sum_{j\neq i}w_{ij}D_j$ is the spatial lag of treatment and summarizes unit $i$'s exposure to treatment received by other units, with the spatial weights $w_{ij}$ determining which units are considered connected and how strongly each contributes to $i$'s exposure.^[The spatial weights matrix $W$ must be specified by the researcher. For example, units may be defined as connected when they share a border or are located within a given distance. If the weights are row-standardized, the spatial lag can often be interpreted as a weighted share of connected units that are treated.]
+The term $\sum_{j\neq i}w_{ij}D_j$ is the spatial lag of treatment and summarizes unit $i$'s exposure to treatment received by other units, with the spatial weights $w_{ij}$ determining which units are considered connected and how strongly each contributes to $i$'s exposure.^[The spatial weights matrix $W$ defines which units are connected and how much weight each connection receives. For example, we may consider two municipalities connected if they share a border. A common practice, known as **row-standardization**, is to rescale the weights so that they sum to one for each unit. This makes the spatial lag of a binary treatment easy to interpret: if a municipality has five equally weighted neighbors and two of them are treated, its exposure is $2/5=0.4$, meaning that 40% of its neighbors receive treatment.]
 
-In this specification, $\tau$ captures the effect associated with unit $i$'s **own treatment**, holding its exposure to other treated units fixed, while $\theta$ captures how the outcome changes with **spillover exposure to treatment received by connected units**, holding own treatment status fixed. A positive $\theta$, for example, indicates that greater exposure to treated neighbors is associated with higher outcomes.
+In this specification, $\tau$ captures the difference in outcomes associated with unit $i$'s **own treatment**, holding exposure to other units' treatment and observed covariates constant. The coefficient $\theta$ captures the change in the outcome associated with a one-unit increase in **exposure to other units' treatment**, holding own treatment status and observed covariates constant.
 
 ### A Caution on Spatial Econometrics
 
-Spatial econometric models can be useful, but their estimates do not have a causal interpretation by default. For causal interpretation, the spatial weights matrix $W$ must provide a credible representation of the true structure of interactions.
+Spatial econometric models can be useful for studying spillover effects, but their estimates do not automatically have a causal interpretation.
 
-If the researcher uses geographic distance but the relevant interactions occur through commuting networks, the spatial weights matrix may be misspecified. If spillovers operate through suppliers, competitors, or social networks, a simple border-contiguity matrix may be misleading.
+A first challenge is that the spatial weights matrix $W$ must adequately capture the relevant channels through which spillovers occur. For example, a matrix based on geographic distance may be inappropriate if spillovers operate primarily through commuting flows. Similarly, a matrix based on shared borders may fail to capture spillovers transmitted through suppliers, competitors, or social networks.
 
-This is one reason why the use of spatial econometrics for causal policy evaluation has been criticized [@gibbons2012]. Spatial methods can be informative, but spatial correlation alone is not enough for causal interpretation. What is needed is a credible identification strategy that defines the relevant potential outcomes and clarifies the assumptions under which they can be identified.
+A second challenge is that, even when the spatial weights matrix is appropriately specified, identifying causal spillover effects requires additional assumptions. This is a central concern in the use of spatial econometrics for causal policy evaluation [@gibbons2012].
+
+Consider the spatial lag of treatment model presented above. To interpret $\tau$ and $\theta$ as causal parameters, we need to assume that, conditional on the observed pre-treatment characteristics, neither own treatment status nor exposure to other units' treatment is systematically related to unobserved determinants of the outcome. Formally, this requires: $E[u_i\mid D_i,G_i,X_i]=0,$ where $G_i=\sum_{j\neq i}w_{ij}D_j$. We also need sufficient variation in treatment status and exposure to distinguish direct effects from spillover effects, as well as a correctly specified functional form. For instance, the model above assumes that direct effects do not vary with exposure and that spillover effects are linear in exposure.
+
+These assumptions may be difficult to justify in observational studies. A useful strategy is therefore to combine the spatial modeling of treatment exposure with the causal evaluation methods introduced in previous chapters, suitably adapted to account for interference. The key point is that spatial econometric models help us specify how units are exposed to other units' treatment, while causal evaluation designs provide the assumptions and comparisons needed to interpret the resulting estimates as causal effects.
 
 ::: {.callout-warning}
-### Spatial correlation is not spillover identification
+### Spatial proximity does not imply causal spillover effects
 
-Nearby units often look similar for many reasons. To interpret spatial dependence as a causal spillover, the researcher must explain why the spatial exposure measure captures the relevant causal channel.
+Nearby units may have similar outcomes because they share economic conditions, institutional characteristics, or common shocks, rather than because treatment received by one unit affects the outcomes of another. Simply accounting for the fact that nearby units tend to have similar outcomes does not allow us to distinguish between these alternative explanations. A credible identification strategy is still needed to establish whether the observed relationship reflects causal spillover effects.
 :::
 
 ## A Commonly Adopted Empirical Strategy with Control-Based Methods
@@ -274,9 +250,7 @@ The general empirical design should therefore classify units into meaningful exp
 - untreated units exposed to spillovers;
 - untreated units not exposed to spillovers.
 
-In spatial applications, a common extension of the DiD strategy is to define **distance rings** around treated units. For example, untreated units may be classified as being within 0-10 km, 10-20 km, or more than 20 km from the nearest treated unit. Units far enough away from treatment are treated as “pure controls”, while untreated units in closer rings are interpreted as exposed to different spillover intensities. The DiD model can then compare changes in outcomes for each exposed ring with changes among far-away unexposed controls. This provides a transparent way to study whether spillovers decay with distance. However, the strategy remains assumption-based: the researcher must justify the distance cutoffs, the definition of the pure control group, and the parallel-trends assumption between each ring and the unexposed control units.
-
-The **direct effect** compares the outcome of a treated unit with the counterfactual outcome it would have had without treatment, holding its exposure to other treated units fixed. The **indirect effect** captures the effect of exposure to the treatment of others and can be identified by comparing untreated units that are exposed to treated units with otherwise comparable untreated units that are not exposed. The **total effect** combines the unit's own treatment effect with the effect of exposure to other treated units. The **overall effect** summarizes the policy's effect at the population level, averaging the consequences of both direct treatment and spillovers across all affected units.
+In spatial applications, a common extension of the DiD strategy is to define **distance rings** around treated units [@butts2023spillovers]. For example, untreated units may be classified as being within 0-10 km, 10-20 km, or more than 20 km from the nearest treated unit. Units far enough away from treatment are considered as “pure controls”, while untreated units in closer rings are interpreted as exposed to different spillover intensities. The DiD model can then compare changes in outcomes for each exposed ring with changes among far-away unexposed controls. This provides a transparent way to study whether spillovers decay with distance. The credibility of this strategy rests on three main conditions: the distance cutoffs adequately capture the spatial extent of spillovers, the pure control group is unaffected by the intervention, and, in the absence of the intervention, units in each ring and those in the pure control group would have followed parallel trends. As @lassojaramillo2026spillover emphasizes, adjusting for exposure can itself introduce bias if the exposure mapping is misspecified. Since these conditions cannot be fully tested using observed data, researchers should carefully justify their plausibility in the empirical setting.
 
 ::: {.callout-note}
 ### Example: distance bands around protected blocks
@@ -298,15 +272,22 @@ This example shows why distance bands can be informative: they do not only estim
 
 ## Application: German reunification and the inclusive SCM
 
-Di Stefano and Mellace [-@distefano2024isc] revisit the effect of German reunification on West Germany’s GDP per capita. In the original SCM application, Austria receives 42% of the weight used to construct synthetic West Germany. This large weight substantially improves the pre-treatment fit, reflecting the close historical and economic relationship between the two countries.
+Di Stefano and Mellace [-@distefano2024isc] revisit the German reunification example from [Chapter 10](10-synthetic-control.qmd). Austria receives 42% of the weight in the original synthetic West Germany. Yet reunification in 1990 may have reduced Austrian GDP per capita if West Germany redirected demand and investment toward East Germany. If so, using Austria's observed GDP pulls the synthetic West German series down after reunification, making the West German loss look smaller.
 
-However, Austria may itself have been affected by reunification. West Germany may have diverted demand and investment toward East Germany and away from Austria. Including Austria in the donor pool may therefore contaminate the estimated counterfactual. Excluding it is not an easy solution either: the pre-treatment RMSPE increases from 119.07 to 270.74, substantially weakening the quality of the synthetic control.
+Dropping Austria is not an easy solution: the pre-reunification prediction error for West Germany (RMSPE) rises from 119.07 to 260.74. The authors also estimate the donor weights on 1960-1979 and evaluate the predictions on 1980-1989. This held-out comparison favors keeping Austria in West Germany's donor pool and, conversely, keeping West Germany in Austria's. West Germany receives 33% of the weight in synthetic Austria.
 
-The **inclusive Synthetic Control Method** (iSCM) addresses this trade-off by allowing potentially affected units to remain in the donor pool. It constructs synthetic controls for both West Germany and Austria and uses the resulting system of relationships to separate the direct effect on West Germany from the possible spillover effect on Austria.
+The **inclusive synthetic control method** (iSCM) uses both countries' pre-reunification information without treating their later outcomes as unaffected. It first constructs both synthetic controls. Each post-reunification gap then reflects the country's own effect minus a weighted share of the other country's effect. Using the two gaps and the donor weights, the full iSCM estimates the effects jointly. The simplified version instead estimates Austria's spillover using only the donors assumed to be unaffected, then uses that estimate to adjust West Germany's gap.
 
-The results confirm a negative effect of reunification on West Germany’s GDP per capita. After accounting for spillovers, the estimated loss is up to 1.5% larger than the conventional SCM estimate. For Austria, iSCM estimates a small negative spillover, reaching at most approximately USD 708 per capita, although this effect is not statistically significant.
+| Specification | Effect on West Germany | Spillover on Austria |
+|:--|--:|--:|
+| Standard SCM (with the other country) | -1,570 | 304 |
+| Restricted SCM (without the other country) | -2,387 | 418 |
+| Full iSCM | -1,677 | -254 |
+| Simplified iSCM | -1,394 | 418 |
 
-This application illustrates a central difficulty in spillover analysis: the units most useful for constructing a credible counterfactual may also be those most likely to be indirectly affected by the intervention.
+: Estimated effects on real GDP per capita, averaged over 1990-2003, in 2002 US dollars. Source: Table 3 in Di Stefano and Mellace [-@distefano2024isc]. {#tbl-isc-reunification}
+
+In @tbl-isc-reunification, the full iSCM estimates a West German loss about **7% larger in magnitude** than the standard SCM estimate. Dropping Austria instead gives a loss about **42% larger** than the full iSCM estimate, but comes at the cost of a much worse pre-treatment fit. For Austria, the full iSCM yields a negative point estimate, but its magnitude is not particularly large relative to the placebo estimates. West Germany, by contrast, ranks as the most extreme case in the placebo comparisons.
 
 ## Worked Example
 
@@ -316,26 +297,34 @@ Positive spillovers may arise if beneficiary firms strengthen local input–outp
 
 There may also be negative spillovers if subsidized firms compete more aggressively, hire workers away from non-beneficiary firms, or increase local wages and rents.
 
-A simple evaluation comparing subsidized and non-subsidized firms may therefore be misleading, because some non-subsidized firms may still be indirectly affected by the policy through spillovers. The evaluation should instead distinguish between:
+A simple evaluation comparing subsidized and non-subsidized firms may therefore be misleading, because some non-subsidized firms may be indirectly affected by the policy through spillovers. The evaluation should instead distinguish between:
 
 - subsidized firms;
 - non-subsidized firms located near subsidized firms or connected to them through supply chains;
-- non-subsidized firms that are plausibly unexposed.
+- non-subsidized firms that are plausibly unaffected by the policy.
 
 The policy may have a positive direct effect on subsidized firms, a positive or negative indirect effect on nearby non-subsidized firms, and an overall effect that depends on the balance between the two.
 
-If no units can be considered plausibly unexposed, however, constructing a credible counterfactual from observed control units may no longer be feasible. In such settings, **FBCMs** may provide an alternative by using pre-treatment information to forecast how outcomes would have evolved in the absence of the policy.
+If no units can be considered plausibly unexposed, however, constructing a credible counterfactual from observed control units may no longer be feasible via a CBCM. In such settings, **FBCMs** may be the only viable option for constructing a counterfactual, as they use pre-treatment information to forecast how outcomes would have evolved in the absence of the policy without relying on unaffected control units.
+
+```{=latex}
+\par
+% Start the callout on the next page if too little space remains.
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<27\baselineskip
+\newpage
+\fi
+```
 
 ::: {.callout-note}
 ### When spillovers leave no clean controls
 
-Celli, Cerqua, and Pellegrini show that the presence of spillovers creates an important trade-off between **control-based** and **forecast-based counterfactual methods** [@celli2026spillovers].
+Celli, Cerqua, and Pellegrini [-@celli2026spillovers] show what can still be learned when untreated units are affected by spillovers or when we cannot tell which units are unexposed. Instead of using other units' post-treatment outcomes as controls, FBCMs use pre-treatment information to predict what would have happened without the policy.
 
-CBCMs require untreated units that can credibly represent the no-treatment, no-exposure counterfactual. When spillovers are pervasive, or when the researcher cannot reliably determine which untreated units are exposed, such **clean controls** may not exist or may not be identifiable. In these settings, cross-unit comparisons can become severely contaminated.
+Averaging the observed-minus-forecast gaps across all units estimates the **overall effect of the policy as implemented**. Averaging only over treated units instead estimates the **total effect on the treated**, including any spillovers they experience. Neither average requires knowing precisely how spillovers spread. But forecasts of the no-policy outcome alone cannot separate the direct effect from spillovers among treated units or identify effects for exposure groups we cannot observe.
 
-FBCMs shift the identifying strategy. Rather than using post-treatment outcomes from other units, they forecast the no-treatment, no-exposure outcome from pre-treatment dynamics. This makes it possible to estimate aggregate policy effects even when all units are directly or indirectly affected by the intervention. The advantage, however, comes with a different identifying burden, as discussed in [Chapter 11](../chapters/11-forecast-based-designs.qmd): the credibility of the analysis now depends on the stability and predictability of untreated outcomes. Moreover, exposure-specific direct and spillover effects still require information about the relevant exposure structure.
+This shifts the identifying burden. There must be no anticipation, the outcome process without the policy must remain stable, and the forecasts must be right **on average for the group and horizon of interest**. Pre-treatment validation helps assess plausibility (see [Chapter 11](11-forecast-based-designs.qmd)).
 
-The practical lesson is therefore not that one class of methods is always preferable. **When credible clean controls exist, CBCMs can use them to construct the counterfactual; when spillovers make clean controls unavailable or difficult to identify, FBCMs may provide a more credible alternative, particularly for aggregate and short-run policy effects.**
+The authors revisit the Buenos Aires example discussed above, this time using FBCMs to reconstruct the counterfactual scenario in the absence of the intervention. The estimated effects on theft are negative but imprecise in directly protected blocks and positive in neighboring unprotected blocks. Taken together, these findings are consistent with crime displacement from protected to unprotected blocks rather than an overall reduction in theft across the study area.
 :::
 
 ## Diagnostics and Validity Checks
@@ -348,26 +337,24 @@ Several checks are useful in applications with spillovers.
 
 3. Examine pre-treatment balance and outcome trends across treatment and exposure groups. In particular, exposed untreated units may differ systematically from unexposed untreated units in both their pre-treatment characteristics and outcome trajectories.
 
-4. Check whether exposure intensity is correlated with pre-existing trends or other confounding factors. For example, treated areas may be located in places that were already growing faster.
-
-5. Report direct, indirect, total, and overall effects separately when possible. A policy may look successful for treated units while harming untreated units nearby.
+4. Report direct, indirect, total, and overall effects separately when possible. A policy may look successful for treated units while harming untreated units nearby.
 
 ## Common Mistakes
 
-1. **Ignoring spillovers when they are substantively plausible.** This can contaminate the control group and distort the estimated treatment effect.
+1. *Ignoring spillovers when there are plausible reasons to expect them.* This can contaminate the control group, bias estimates of direct treatment effects, and leave indirect effects unaccounted for.
 
-2. **Treating spillovers as a minor robustness issue.** In some policies, spillovers are central to the policy logic.
+2. *Treating spillovers as a minor robustness issue.* In some policies, spillovers are central to the policy logic.
 
-3. **Defining exposure mechanically without a theory of interaction.** Distance, borders, and networks are not interchangeable measures of exposure.
+3. *Defining exposure mechanically without a theory of interaction.* Distance, borders, and networks are not interchangeable measures of exposure.
 
-4. **Reporting only the direct effect.** If the policy also affects untreated units, the direct effect may not capture the overall social value of the policy.
+4. *Reporting only the direct effect.* If the policy also affects untreated units, the direct effect may not capture the overall social value of the policy.
 
-5. **Assuming that randomization eliminates interference.** Randomization balances treatment assignment, but it does not prevent treated units from affecting untreated units.
+5. *Assuming that randomization eliminates interference.* Randomization addresses selection bias, but it does not prevent the treatment received by some units from affecting the outcomes of other units.
 
 ## Summary
 
-Spillover effects occur when the treatment of one unit affects the outcomes of other units. They violate the no-interference part of SUTVA and can make standard treated-control comparisons misleading.
+Spillover effects occur when the treatment of one or more units affect the outcomes of other units. They violate the no-interference part of SUTVA and can make canonical treated-control comparisons misleading.
 
-The presence of spillovers changes the evaluation question. The researcher should not ask only whether directly treated units benefited. The broader question is how the policy affected the entire system of treated, indirectly exposed, and unexposed units.
+The presence of spillovers changes the evaluation question. The researcher should not ask only whether directly treated units benefited. The broader question is how the policy affected the entire population of treated, indirectly exposed, and unexposed units.
 
-Credible spillover analysis requires a theory of interaction, a clear exposure mapping, and an empirical design that can distinguish direct and indirect effects. Without these ingredients, what looks like a treatment effect may simply be a mixture of direct impacts, spillovers, and spatially correlated confounding.
+Credible spillover analysis requires a clear understanding of how units interact, a well-defined exposure mapping, and an empirical design that can distinguish direct and indirect effects. Without these ingredients, what appears to be a treatment effect may reflect a mixture of direct effects, spillover effects, and the influence of other factors shared by nearby units.
