@@ -1,6 +1,6 @@
 # Continuous Treatments
 
-All methods in this book have been introduced using a binary treatment. A unit is either treated or untreated. A firm either receives a subsidy or does not. A municipality either opens a nursery school or does not. A region either crosses an eligibility threshold or does not.
+All methods in this book have been introduced using a binary treatment. A unit is either treated or untreated. A firm either receives a subsidy or does not. A municipality either opens a nursery school or does not.
 
 This binary representation is useful and often realistic. Policies may be organized around access—for example, receiving the program, being eligible for a benefit, or being exposed to a reform. In other settings, however, treatment is not simply a yes-or-no variable. Units may receive different **amounts**, **intensities**, or **doses** of the same policy.
 
@@ -11,20 +11,14 @@ In these cases, the question is not only whether the policy works. The question 
 ::: {.callout-note appearance="simple"}
 ### Key idea
 
-With continuous treatments, causal inference studies how outcomes change as the dose or intensity of treatment changes.
+With continuous treatments, the goal of causal inference is to understand how outcomes respond to changes in the dose or intensity of treatment, rather than simply comparing treated and untreated units.
 :::
 
 ![With a continuous treatment, a unit can receive many possible treatment intensities. In this example, each possible subsidy amount corresponds to a different potential outcome. For each firm, we observe only the outcome associated with the realized subsidy amount; the outcomes under all other possible amounts remain counterfactual.](../images/firm-subsidies-continuous-treatment.png)
 
 ## From Binary Treatment to Treatment Intensity
 
-In the binary case, each unit has two potential outcomes:
-
-$$
-Y_i(1)
-\quad \text{and} \quad
-Y_i(0).
-$$
+In the binary case, each unit has two potential outcomes: $Y_i(1)\quad \text{and} \quad Y_i(0).$
 
 With a continuous treatment, the treatment can take many values. Let $T_i$ denote the treatment intensity received by unit $i$. For each possible treatment level $t$ within the relevant support of the treatment, unit $i$ has a potential outcome:
 
@@ -40,12 +34,16 @@ $$
 
 As usual, we observe only one potential outcome for each unit: the one corresponding to the dose actually received. All other potential outcomes are counterfactual.
 
-This is the continuous-treatment version of the fundamental problem of causal inference. The difference is that the missingness problem is now richer. Instead of missing one counterfactual outcome, we are missing the full schedule of potential outcomes over all treatment levels not received.
+This is the continuous-treatment version of the fundamental problem of causal inference. However, the problem is now more complex: rather than having just one unobserved potential outcome per unit, we have an entire range of unobserved potential outcomes, one for each treatment level the unit did not receive.
 
 ::: {.callout-warning}
-### Support of treatment intensities
+### The importance of treatment support
 
-The relevant support of the treatment matters because causal effects can be studied only over treatment intensities that are meaningfully represented in the data. Extrapolating to doses that are rarely observed, or not observed at all, requires much stronger assumptions that are also inherently untestable.
+The range of treatment intensities observed in the data determines which causal questions we can credibly answer. For example, if firms receive subsidies ranging from €10,000 to €100,000, we have no direct empirical evidence on what would happen if they received €500,000.
+
+Moreover, observing a given treatment intensity somewhere in the sample is not sufficient. We also need comparable units receiving different treatment intensities to construct credible counterfactuals.
+
+**Causal conclusions should therefore be restricted to treatment intensities for which the data provide adequate support.** Extrapolating beyond this support means relying on additional assumptions about how outcomes respond to treatment, rather than on direct empirical evidence. Importantly, these additional assumptions cannot be validated using the available data.
 :::
 
 ## Why Continuous Treatments Matter
@@ -54,13 +52,11 @@ Discretizing a continuous treatment into a binary variable can be convenient, bu
 
 Suppose a policy provides public subsidies to firms. A binary analysis compares subsidized firms with non-subsidized firms. This can answer whether access to the policy matters. But it cannot answer whether larger subsidies produce larger effects, whether the impact flattens after a certain amount, or whether low subsidies are too small to activate meaningful behavioral responses.
 
-The same issue arises in regional policy. For instance, EU Cohesion Policy funds are allocated across regions classified as less developed, transition, and more developed. Yet funding intensity can remain highly heterogeneous even within the same category. Treating all supported regions as equally treated ignores potentially large differences in the amount of treatment received [@becker2012; @cerqua2018structural].
-<!---
-Continuous-treatment analysis is therefore useful when the policy question concerns the intensity of treatment, not only access to treatment.--->
+The same issue arises in regional policy. For instance, under the 2021–2027 EU Cohesion Policy, NUTS-2 regions are classified as less developed, transition, or more developed based on their GDP per capita relative to the EU average, with different funding allocation and co-financing rules for each category. Yet funding intensity can remain highly heterogeneous even within the same category. Treating all supported regions as equally treated ignores potentially large differences in the amount of treatment received [@becker2012; @cerqua2018structural].
 
 ## The Dose-Response Function
 
-The main quantity of interest in continuous-treatment analysis is the **average dose-response function (ADRF)**. It describes how the expected potential outcome changes with treatment intensity.
+The main quantity of interest in continuous-treatment analysis is the **average dose-response function (ADRF)**. For each treatment intensity, it describes the average outcome that would be observed if all units in the population received that intensity. It therefore captures how the average potential outcome varies across treatment levels.
 
 The ADRF is
 
@@ -73,30 +69,46 @@ For each treatment level $t$, $\mu(t)$ gives the average outcome that would be o
 ::: {.callout-note}
 ### ADRF
 
-**ADRF** describes how the average potential outcome would change across different levels of treatment intensity. **For each possible treatment level, it gives the average outcome that would be observed if all units were assigned that specific intensity.**
+The **average dose-response function (ADRF)** describes how the average potential outcome varies with treatment intensity. For each treatment level, **it gives the average outcome that would be observed if all units in the population received that specific treatment intensity.**
 :::
 
-The causal effect of increasing treatment from $t_0$ to $t_1$ can be written as
+The average causal effect of increasing treatment from $t_0$ to $t_1$ can be written as
 
 $$
 \mu(t_1)-\mu(t_0).
 $$
 
-If the treatment is continuous, we are usually also interested in the marginal effect of treatment intensity:
+If the treatment is continuous, we are usually also interested in the marginal effect^[A **marginal effect** measures how an outcome responds to a small change in an explanatory variable. In this context, it captures the effect of a small increase in treatment intensity, starting from a given dose.] of treatment intensity:
 
 $$
 \frac{\partial \mu(t)}{\partial t}.
 $$
 
-This derivative describes how the expected outcome changes for a small increase in the dose.
+This derivative^[A **derivative** measures the instantaneous rate of change of a function. Graphically, it corresponds to the slope of the function at a given point.] describes how the average potential outcome changes in response to a small increase in treatment intensity from a given dose $t$.
 
 The ADRF may be increasing, decreasing, flat, or nonlinear. For example, subsidies may increase firm employment at low levels of support but have little additional effect after a certain threshold. In that case, the policy may have diminishing returns.
 
-::: {.callout-note}
-## ADRF estimation in a figure
+:::: {.callout-note}
+## Building the average dose-response function
 
-![Stylized example of medical treatment to patients that show the process behind ADRF estimation.](../images/ADRF_example_v2.png)
+::: {.content-visible when-format="html"}
+![Same patients, different doses: building the average dose-response function.](../images/adrf-same-patients.gif){width="100%"}
+
+**Notes.** Each entry is a reduction in systolic blood pressure, measured in mmHg. A larger number means a greater reduction.
+
+1. **Observe one outcome per patient.** Each shaded cell shows what happened at the dose the patient actually received. For example, patient B received 10 mg and their blood pressure fell by 10 mmHg. We do not observe what would have happened to B at any other dose.
+2. **Imagine giving everyone 10 mg.** Read down the 10 mg column: the four patients' potential reductions are 8, 10, 10, and 16 mmHg. Only B's outcome at that dose was observed. Averaging all four values gives $\mu(10)=(8+10+10+16)/4=11$ mmHg.
+3. **Imagine giving the same patients 20 mg.** Now read down the 20 mg column. Only patient C's outcome at that dose was observed. The average is $\mu(20)=(13+18+16+25)/4=18$ mmHg. The patients have not changed; only the dose we consider has changed.
+4. **Repeat across the dose range.** At each dose $t$, including doses between the ones shown in the table, plot the average $\mu(t)$ for the same four patients. These averages trace the ADRF. In this example, giving everyone 20 mg rather than 10 mg would lower blood pressure by an additional $18-11=7$ mmHg on average.
+
+The unshaded values are hypothetical and supplied for illustration. In real data, the curve cannot be read off the observed cells alone: estimating it requires a credible way to recover the average outcome under each dose.
 :::
+
+::: {.content-visible when-format="pdf"}
+![Same patients, different doses. At each dose $t$, the ADRF $\mu(t)$ averages the potential reductions in systolic blood pressure for the same four patients. Each patient's observed outcome is shaded; the other values are hypothetical and supplied only for illustration.](../images/adrf-same-patients.png){width="100%"}
+:::
+
+::::
 
 ## The Policy Question
 

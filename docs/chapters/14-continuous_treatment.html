@@ -600,7 +600,7 @@ window.Quarto = {
 </header>
 
 
-<p>All methods in this book have been introduced using a binary treatment. A unit is either treated or untreated. A firm either receives a subsidy or does not. A municipality either opens a nursery school or does not. A region either crosses an eligibility threshold or does not.</p>
+<p>All methods in this book have been introduced using a binary treatment. A unit is either treated or untreated. A firm either receives a subsidy or does not. A municipality either opens a nursery school or does not.</p>
 <p>This binary representation is useful and often realistic. Policies may be organized around access—for example, receiving the program, being eligible for a benefit, or being exposed to a reform. In other settings, however, treatment is not simply a yes-or-no variable. Units may receive different <strong>amounts</strong>, <strong>intensities</strong>, or <strong>doses</strong> of the same policy.</p>
 <p>For example, firms may receive different subsidy amounts. Regions may receive different amounts of EU Cohesion Policy funds per capita. Schools may receive different numbers of additional teachers. Patients may receive different drug dosages. Municipalities may experience different levels of exposure to an environmental shock.</p>
 <p>In these cases, the question is not only whether the policy works. The question is also how the effect changes with the intensity of treatment.</p>
@@ -614,7 +614,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>With continuous treatments, causal inference studies how outcomes change as the dose or intensity of treatment changes.</p>
+<p>With continuous treatments, the goal of causal inference is to understand how outcomes respond to changes in the dose or intensity of treatment, rather than simply comparing treated and untreated units.</p>
 </div>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -625,12 +625,7 @@ window.Quarto = {
 </div>
 <section id="from-binary-treatment-to-treatment-intensity" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="from-binary-treatment-to-treatment-intensity"><span class="header-section-number">14.1</span> From Binary Treatment to Treatment Intensity</h2>
-<p>In the binary case, each unit has two potential outcomes:</p>
-<p><span class="math display">\[
-Y_i(1)
-\quad \text{and} \quad
-Y_i(0).
-\]</span></p>
+<p>In the binary case, each unit has two potential outcomes: <span class="math inline">\(Y_i(1)\quad \text{and} \quad Y_i(0).\)</span></p>
 <p>With a continuous treatment, the treatment can take many values. Let <span class="math inline">\(T_i\)</span> denote the treatment intensity received by unit <span class="math inline">\(i\)</span>. For each possible treatment level <span class="math inline">\(t\)</span> within the relevant support of the treatment, unit <span class="math inline">\(i\)</span> has a potential outcome:</p>
 <p><span class="math display">\[
 Y_i(t).
@@ -640,18 +635,20 @@ Y_i(t).
 Y_i^{obs}=Y_i(T_i).
 \]</span></p>
 <p>As usual, we observe only one potential outcome for each unit: the one corresponding to the dose actually received. All other potential outcomes are counterfactual.</p>
-<p>This is the continuous-treatment version of the fundamental problem of causal inference. The difference is that the missingness problem is now richer. Instead of missing one counterfactual outcome, we are missing the full schedule of potential outcomes over all treatment levels not received.</p>
+<p>This is the continuous-treatment version of the fundamental problem of causal inference. However, the problem is now more complex: rather than having just one unobserved potential outcome per unit, we have an entire range of unobserved potential outcomes, one for each treatment level the unit did not receive.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Support of treatment intensities
+<span class="screen-reader-only">Warning</span>The importance of treatment support
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The relevant support of the treatment matters because causal effects can be studied only over treatment intensities that are meaningfully represented in the data. Extrapolating to doses that are rarely observed, or not observed at all, requires much stronger assumptions that are also inherently untestable.</p>
+<p>The range of treatment intensities observed in the data determines which causal questions we can credibly answer. For example, if firms receive subsidies ranging from €10,000 to €100,000, we have no direct empirical evidence on what would happen if they received €500,000.</p>
+<p>Moreover, observing a given treatment intensity somewhere in the sample is not sufficient. We also need comparable units receiving different treatment intensities to construct credible counterfactuals.</p>
+<p><strong>Causal conclusions should therefore be restricted to treatment intensities for which the data provide adequate support.</strong> Extrapolating beyond this support means relying on additional assumptions about how outcomes respond to treatment, rather than on direct empirical evidence. Importantly, these additional assumptions cannot be validated using the available data.</p>
 </div>
 </div>
 </section>
@@ -659,12 +656,11 @@ Y_i^{obs}=Y_i(T_i).
 <h2 data-number="14.2" class="anchored" data-anchor-id="why-continuous-treatments-matter"><span class="header-section-number">14.2</span> Why Continuous Treatments Matter</h2>
 <p>Discretizing a continuous treatment into a binary variable can be convenient, but it often throws away important information.</p>
 <p>Suppose a policy provides public subsidies to firms. A binary analysis compares subsidized firms with non-subsidized firms. This can answer whether access to the policy matters. But it cannot answer whether larger subsidies produce larger effects, whether the impact flattens after a certain amount, or whether low subsidies are too small to activate meaningful behavioral responses.</p>
-<p>The same issue arises in regional policy. For instance, EU Cohesion Policy funds are allocated across regions classified as less developed, transition, and more developed. Yet funding intensity can remain highly heterogeneous even within the same category. Treating all supported regions as equally treated ignores potentially large differences in the amount of treatment received <span class="citation" data-cites="becker2012 cerqua2018structural">(<a href="references.html#ref-becker2012" role="doc-biblioref">Becker et al. 2012</a>; <a href="references.html#ref-cerqua2018structural" role="doc-biblioref">Cerqua and Pellegrini 2018</a>)</span>. <!---
-Continuous-treatment analysis is therefore useful when the policy question concerns the intensity of treatment, not only access to treatment.---></p>
+<p>The same issue arises in regional policy. For instance, under the 2021–2027 EU Cohesion Policy, NUTS-2 regions are classified as less developed, transition, or more developed based on their GDP per capita relative to the EU average, with different funding allocation and co-financing rules for each category. Yet funding intensity can remain highly heterogeneous even within the same category. Treating all supported regions as equally treated ignores potentially large differences in the amount of treatment received <span class="citation" data-cites="becker2012 cerqua2018structural">(<a href="references.html#ref-becker2012" role="doc-biblioref">Becker et al. 2012</a>; <a href="references.html#ref-cerqua2018structural" role="doc-biblioref">Cerqua and Pellegrini 2018</a>)</span>.</p>
 </section>
-<section id="the-dose-response-function" class="level2" data-number="14.3">
+<section id="the-dose-response-function" class="level2 page-columns page-full" data-number="14.3">
 <h2 data-number="14.3" class="anchored" data-anchor-id="the-dose-response-function"><span class="header-section-number">14.3</span> The Dose-Response Function</h2>
-<p>The main quantity of interest in continuous-treatment analysis is the <strong>average dose-response function (ADRF)</strong>. It describes how the expected potential outcome changes with treatment intensity.</p>
+<p>The main quantity of interest in continuous-treatment analysis is the <strong>average dose-response function (ADRF)</strong>. For each treatment intensity, it describes the average outcome that would be observed if all units in the population received that intensity. It therefore captures how the average potential outcome varies across treatment levels.</p>
 <p>The ADRF is</p>
 <p><span class="math display">\[
 \mu(t)=E[Y_i(t)].
@@ -680,35 +676,43 @@ Continuous-treatment analysis is therefore useful when the policy question conce
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>ADRF</strong> describes how the average potential outcome would change across different levels of treatment intensity. <strong>For each possible treatment level, it gives the average outcome that would be observed if all units were assigned that specific intensity.</strong></p>
+<p>The <strong>average dose-response function (ADRF)</strong> describes how the average potential outcome varies with treatment intensity. For each treatment level, <strong>it gives the average outcome that would be observed if all units in the population received that specific treatment intensity.</strong></p>
 </div>
 </div>
-<p>The causal effect of increasing treatment from <span class="math inline">\(t_0\)</span> to <span class="math inline">\(t_1\)</span> can be written as</p>
+<p>The average causal effect of increasing treatment from <span class="math inline">\(t_0\)</span> to <span class="math inline">\(t_1\)</span> can be written as</p>
 <p><span class="math display">\[
 \mu(t_1)-\mu(t_0).
 \]</span></p>
-<p>If the treatment is continuous, we are usually also interested in the marginal effect of treatment intensity:</p>
-<p><span class="math display">\[
+<p>If the treatment is continuous, we are usually also interested in the marginal effect<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> of treatment intensity:</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;A <strong>marginal effect</strong> measures how an outcome responds to a small change in an explanatory variable. In this context, it captures the effect of a small increase in treatment intensity, starting from a given dose.</p></div></div><p><span class="math display">\[
 \frac{\partial \mu(t)}{\partial t}.
 \]</span></p>
-<p>This derivative describes how the expected outcome changes for a small increase in the dose.</p>
-<p>The ADRF may be increasing, decreasing, flat, or nonlinear. For example, subsidies may increase firm employment at low levels of support but have little additional effect after a certain threshold. In that case, the policy may have diminishing returns.</p>
+<p>This derivative<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> describes how the average potential outcome changes in response to a small increase in treatment intensity from a given dose <span class="math inline">\(t\)</span>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;A <strong>derivative</strong> measures the instantaneous rate of change of a function. Graphically, it corresponds to the slope of the function at a given point.</p></div></div><p>The ADRF may be increasing, decreasing, flat, or nonlinear. For example, subsidies may increase firm employment at low levels of support but have little additional effect after a certain threshold. In that case, the policy may have diminishing returns.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>ADRF estimation in a figure
+<span class="screen-reader-only">Note</span>Building the average dose-response function
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../images/ADRF_example_v2.png" class="img-fluid figure-img"></p>
-<figcaption>Stylized example of medical treatment to patients that show the process behind ADRF estimation.</figcaption>
+<p><img src="../images/adrf-same-patients.gif" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Same patients, different doses: building the average dose-response function.</figcaption>
 </figure>
 </div>
+<p><strong>Notes.</strong> Each entry is a reduction in systolic blood pressure, measured in mmHg. A larger number means a greater reduction.</p>
+<ol type="1">
+<li><strong>Observe one outcome per patient.</strong> Each shaded cell shows what happened at the dose the patient actually received. For example, patient B received 10 mg and their blood pressure fell by 10 mmHg. We do not observe what would have happened to B at any other dose.</li>
+<li><strong>Imagine giving everyone 10 mg.</strong> Read down the 10 mg column: the four patients’ potential reductions are 8, 10, 10, and 16 mmHg. Only B’s outcome at that dose was observed. Averaging all four values gives <span class="math inline">\(\mu(10)=(8+10+10+16)/4=11\)</span> mmHg.</li>
+<li><strong>Imagine giving the same patients 20 mg.</strong> Now read down the 20 mg column. Only patient C’s outcome at that dose was observed. The average is <span class="math inline">\(\mu(20)=(13+18+16+25)/4=18\)</span> mmHg. The patients have not changed; only the dose we consider has changed.</li>
+<li><strong>Repeat across the dose range.</strong> At each dose <span class="math inline">\(t\)</span>, including doses between the ones shown in the table, plot the average <span class="math inline">\(\mu(t)\)</span> for the same four patients. These averages trace the ADRF. In this example, giving everyone 20 mg rather than 10 mg would lower blood pressure by an additional <span class="math inline">\(18-11=7\)</span> mmHg on average.</li>
+</ol>
+<p>The unshaded values are hypothetical and supplied for illustration. In real data, the curve cannot be read off the observed cells alone: estimating it requires a credible way to recover the average outcome under each dose.</p>
 </div>
 </div>
 </section>
@@ -735,10 +739,10 @@ Continuous-treatment analysis is therefore useful when the policy question conce
 </div>
 <div class="callout-body-container callout-body">
 <p>This chapter focuses on settings in which treatment varies <strong>continuously in intensity</strong>. A related challenge arises when treatment is <strong>discrete but has multiple versions</strong>. For instance, unemployed workers may participate in different active labor market programs, such as training, job-search assistance, or wage subsidies. In this setting, the relevant causal question is not simply whether receiving a program has an effect, but how the effects differ across alternative treatments.</p>
-<p>The methods required for multiple discrete treatments differ from those used for continuous treatment intensity, even though both settings move beyond the standard binary treatment framework.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>The methods required for multiple discrete treatments differ from those used for continuous treatment intensity, even though both settings move beyond the standard binary treatment framework.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 </div>
 </div>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Methods for multiple discrete treatments are not discussed in this book</p></div></div></section>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Methods for multiple discrete treatments are not discussed in this book</p></div></div></section>
 <section id="the-challenge-of-comparing-treatment-intensities" class="level2" data-number="14.5">
 <h2 data-number="14.5" class="anchored" data-anchor-id="the-challenge-of-comparing-treatment-intensities"><span class="header-section-number">14.5</span> The Challenge of Comparing Treatment Intensities</h2>
 <p>Continuous-treatment evaluation is difficult because treatment intensity is generally endogenous. Only when treatment intensity is randomly assigned can units receiving different doses be directly compared without further adjustment.</p>
