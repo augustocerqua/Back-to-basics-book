@@ -182,7 +182,7 @@ This representation is useful pedagogically, but real applications often require
 
 The estimated counterfactual is the forecasted outcome trajectory after $T_0$, representing how the outcome would have evolved in the absence of the intervention, based on the dynamics observed before treatment.
 
-The ITS design works best when the number of pre-treatment periods is large. With few pre-treatment observations, it is difficult to learn the untreated dynamics, distinguish signal from noise, and assess whether the post-treatment deviation reflects a genuine treatment effect rather than random fluctuations.
+The ITS design works best when a large number of pre-treatment observations is available. With few pre-treatment observations, it is difficult to learn the untreated dynamics, distinguish signal from statistical noise,^[**Statistical noise** refers to random fluctuations in observed data that do not reflect systematic patterns. For example, monthly employment may fluctuate even in the absence of changes in underlying economic conditions.] and assess whether the post-treatment deviation reflects a genuine treatment effect rather than random fluctuations.
 
 ### Application: the Italian smoking ban
 
