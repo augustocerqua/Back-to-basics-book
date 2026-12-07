@@ -101,11 +101,38 @@ In the latter model, $\tau$ compares road segments with and without speed camera
 ::: {.callout-warning}
 ## Extrapolation and lack of common support
 
-The expression “holding constant” can be misleading when treated and untreated units are very different in their pre-treatment characteristics. In some applications, there may be no untreated units that are comparable to the treated ones for relevant values of $X_i$.
+The expression "holding constant" can be misleading when treated and untreated units differ substantially in their pre-treatment characteristics. Even with a large number of observations, there may be no untreated units comparable to the treated ones.
 
-For example, suppose speed cameras are installed only on particularly dangerous roads with high pre-treatment accident rates and heavy traffic. If no untreated roads have similar characteristics, the regression model must extrapolate from roads that are quite different to estimate the counterfactual outcome. OLS can still produce an estimate of $\tau$, but this estimate may depend heavily on the assumed linear functional form rather than on comparisons between comparable treated and untreated units.
+Suppose we want to evaluate the effect of speed cameras on road accidents using data on 1,000 roads. The local authority installs cameras exclusively on high-risk roads, defined as those that recorded at least 10 accidents in the year before the intervention. As a result, we observe:
 
-In this case, although the regression formally holds the observed covariates constant, the data provide little or no direct evidence about what would have happened to the treated roads without speed cameras. This is a problem of **lack of common support**, which we will discuss in more detail in the section on matching.
+- 800 untreated roads, with between 0 and 9 accidents before the intervention;
+- 200 treated roads, with 10 or more accidents before the intervention.
+
+Despite having 800 potential control units, not a single untreated road has a pre-treatment accident count comparable to those of the high-risk treated roads in terms of common support.
+
+Suppose that, using the 800 untreated roads, we estimate the following relationship between the number of accidents before the intervention ($X_i$) and the number of accidents afterward:
+
+$$
+\widehat{Y}_i(0)=1+X_i.
+$$
+
+Now consider a treated road that recorded 15 accidents before the camera was installed and 9 afterward. Extending the estimated relationship to $X_i=15$, we predict that 16 accidents would have occurred without the camera. The estimated treatment effect is therefore:
+
+$$
+9-16=-7 \text{ accidents}.
+$$
+
+However, consider an alternative scenario in which the expected number of accidents without a camera increases with $X_i$ up to 9 pre-intervention accidents but remains constant at 10 thereafter. This alternative specification fits the untreated data equally well but predicts only 10 accidents in the absence of the camera. The estimated treatment effect would then be:
+
+$$
+9-10=-1 \text{ accident}.
+$$
+
+Which counterfactual prediction is more credible? The untreated data cannot tell us, because no untreated road recorded more than 9 accidents before the intervention.
+
+This is precisely what **extrapolation** means: extending a relationship estimated within the range of observed data to values outside that range. In this example, the estimated treatment effect depends on assumptions about how the relationship extends beyond the range observed for untreated roads.
+
+**Even adding thousands of untreated roads with fewer than 10 pre-treatment accidents would not solve the problem.** What is missing is not more observations, but untreated roads with comparable pre-treatment characteristics. This is a problem of **lack of common support**, which we will discuss in more detail in the section on matching.
 :::
 
 Ultimately, it is important to remember that OLS regression is not inherently causal. It becomes a tool for causal inference only when embedded in a credible research design and supported by appropriate identifying assumptions, which are often quite demanding. Without a credible justification for these assumptions, the estimated treatment coefficient captures a conditional association rather than a causal effect. In the next section, we introduce matching methods, which address the same problem of selection on observables through a different strategy: rather than relying on a regression model to adjust for differences between units, they explicitly construct a comparison group of untreated units with characteristics similar to those of the treated units.
