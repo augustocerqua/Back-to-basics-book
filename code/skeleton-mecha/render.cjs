@@ -17,10 +17,7 @@ async function main(){
  fs.mkdirSync(vendor,{recursive:true});fs.mkdirSync(frames,{recursive:true});
  const assets={
   'three.module.js':'build/three.module.js',
-  'three.core.js':'build/three.core.js',
-  'FontLoader.js':'examples/jsm/loaders/FontLoader.js',
-  'TextGeometry.js':'examples/jsm/geometries/TextGeometry.js',
-  'helvetiker_bold.typeface.json':'examples/fonts/helvetiker_bold.typeface.json'
+  'three.core.js':'build/three.core.js'
  };
  for(const [name,url] of Object.entries(assets)){
   const target=path.join(vendor,name);
@@ -38,11 +35,26 @@ async function main(){
   const page=await browser.newPage({viewport:{width:1440,height:1080},deviceScaleFactor:1});
   page.on('pageerror',e=>console.error('PAGE ERROR',e));
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
-  await page.waitForFunction(()=>window.ready,{timeout:60000});
+  await page.waitForFunction(()=>window.ready,null,{timeout:60000});
   const times=[1.7,4.5,7.4,10.8,13,18];
   for(const t of times){console.log('CHECK',t,await page.evaluate(t=>window.renderAt(t),t));await page.screenshot({path:path.join(cache,`preview-${t}.png`)});}
   const tiles=await Promise.all(times.map(async(t,i)=>({input:await sharp(path.join(cache,`preview-${t}.png`)).resize(480,360).toBuffer(),left:i%3*480,top:Math.floor(i/3)*360})));
   await sharp({create:{width:1440,height:720,channels:3,background:'#ffffff'}}).composite(tiles).png().toFile(path.join(cache,'contact-sheet.png'));
+  await page.setViewportSize({width:390,height:844});
+  const film=page.locator('#film');
+  for(const t of [0,11.8,18]){
+   const check=await page.evaluate(t=>{
+    window.renderAt(t);
+    const canvas=document.querySelector('#film');
+    const pixels=canvas.getContext('2d').getImageData(730,20,630,1040).data;
+    let light=0;
+    for(let i=0;i<pixels.length;i+=4) if(pixels[i]>155)light++;
+    return {width:canvas.clientWidth,light};
+   },t);
+   if(check.width!==390||check.light<2500)throw new Error('Empty or clipped canvas');
+   await film.screenshot({path:path.join(cache,`mobile-${t}.png`)});
+  }
+  await page.setViewportSize({width:1440,height:1080});
   if(process.argv.includes('--preview')){console.log('PREVIEWS',cache);return;}
   // 250 frames at 80 ms per frame = exactly 20 seconds.
   for(let i=0;i<250;i++){

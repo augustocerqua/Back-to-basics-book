@@ -19,7 +19,8 @@ for i, p in enumerate(paths):
         frames.append(im.convert('RGB').quantize(palette=palette, dither=Image.Dither.NONE))
     if i % 50 == 0:
         print(f'Encoding {i}/250', flush=True)
-frames[0].save(output, save_all=True, append_images=frames[1:], duration=80, loop=0, optimize=False, disposal=1)
+# Keep the previous frame in place and compress unchanged pixels as transparent.
+frames[0].save(output, save_all=True, append_images=frames[1:], duration=80, loop=0, optimize=True, disposal=1)
 with Image.open(output) as gif:
     duration = 0
     for i in range(gif.n_frames):
