@@ -1,6 +1,6 @@
 # Miscellanea
 
-This chapter discusses several important topics that do not fit neatly into each of the previous chapters, but are highly relevant for understanding modern causal analysis. The book has mainly focused on how to estimate causal effects using research designs such as RCTs, DiD, RD, IV, matching, synthetic control and FBCMs. These methods are powerful because they make the counterfactual comparison explicit.
+This chapter discusses several important topics that do not fit neatly into any of the previous chapters, but are highly relevant for understanding modern causal analysis. The book has mainly focused on how to estimate causal effects using research designs such as RCTs, DiD, RD, IV, matching, synthetic control and FBCMs. These methods are powerful because they make the counterfactual comparison explicit.
 
 However, causal inference does not end with estimating one average effect. Researchers often want to understand why an effect occurs, how flexible prediction tools can help causal analysis, and what role theory should play. The topics in this chapter provide a bridge between the basic logic of impact evaluation and broader approaches to causal research.
 
@@ -37,13 +37,13 @@ However, using machine learning naively can create problems for causal inference
 If this prediction error enters directly into the causal effect estimator, standard inference may become invalid. **Double/debiased machine learning** addresses this problem by combining flexible prediction tools with two key ideas:
 
 i) **Orthogonalization**: the estimator is constructed so that small errors in the nuisance functions have only a second-order effect on the estimated causal parameter.
-ii) **Sample splitting** or **cross-fitting**: one part of the data is used to estimate the nuisance components, and another part is used to estimate the causal effect. This reduces overfitting bias because the same observations are not used both to learn the prediction functions and to evaluate the causal moment.
+ii) **Cross-fitting**: with a single **sample split**, we train the prediction models on one part of the sample and use their predictions to estimate the causal effect in the other. Cross-fitting takes this idea a step further. For example, we divide the sample into five groups (*folds*), train the models on four, and predict outcomes and treatment probabilities for the fifth. We repeat the procedure until each group has been left out once. This way, every observation contributes to the final estimate, but none is used to train the models that generate its own predictions.
 
 The intuition is simple. Machine learning is used where flexibility is useful, namely in modeling treatment assignment and outcome prediction. But the final causal estimate is protected from the most direct consequences of prediction error. In this way, double/debiased machine learning allows researchers to use rich covariate information while still targeting a clearly defined causal estimand.
 
 In one common application, double/debiased machine learning (DML) offers a more flexible version of the regression adjustment introduced in [Chapter 5](../chapters/05-selection-on-observables.qmd). The model is called **partially linear** because it retains a single coefficient on treatment while allowing the outcome to depend on the pre-treatment covariates in complex, nonlinear ways [@ahrens2026dml].
 
-Recall the speed camera example. We use pre-treatment road characteristics to predict both the number of accidents in the follow-up period and the probability that a road segment receives a camera. We then subtract each prediction from the corresponding observed value and regress the outcome residual on the treatment residual. This approach is especially useful when many road characteristics interact in ways that are difficult to specify in advance.
+Recall the speed camera example. For each road segment, we use cross-fitting and pre-treatment road characteristics to predict both the number of accidents in the follow-up period and the probability of receiving a camera. We then subtract each prediction from the corresponding observed value and regress the outcome residual on the treatment residual.^[If the effect varies with road characteristics, this regression generally estimates neither the ATE nor the ATT. Under the assumptions below, it averages conditional treatment effects with weights proportional to $p(X_i)[1-p(X_i)]$, where $p(X_i)$ is the propensity score. The greatest weight goes to road segments whose probability of receiving a camera is closest to 50%.] This approach is especially useful when many road characteristics interact in ways that are difficult to specify in advance.
 
 What changes here is **how we adjust for observed differences**, not the **identification strategy**. We still rely on selection on observables: after accounting for the observed road characteristics, camera placement must be as good as random. We also need sufficient overlap between roads with and without cameras.
 
@@ -52,19 +52,19 @@ The key point for this book is that **machine learning does not replace identifi
 ::: {.callout-note}
 ### Empirical example: active labor market policies in Switzerland
 
-An interesting application of **Double Machine Learning (DML)** is Knaus [-@knaus2022dml], who studies active labor market programs in Switzerland.
+Knaus [-@knaus2022dml] applies DML to the evaluation of active labor market programs in Switzerland.
 
 ```{=latex}
 \smallskip
 ```
 
-The empirical question is whether participation in different labor market programs improves later employment outcomes. This is a typical observational-policy setting: unemployed individuals are not randomly assigned to programs, and participants may differ from non-participants in many observed characteristics, such as age, education, employment history, unemployment duration, occupation, and local labor-market conditions.
+The empirical question is whether participation in different labor market programs improves later employment outcomes. This is a typical observational study of a public policy: unemployed individuals are not randomly assigned to programs, and participants may differ from non-participants in many observed characteristics, such as age, education, employment history, unemployment duration, occupation, and local labor-market conditions.
 
 ```{=latex}
 \smallskip
 ```
 
-DML is useful in this setting because it allows the researcher to flexibly control for a rich set of observed confounders. Machine learning methods are used to predict both treatment participation and potential outcomes from pre-treatment covariates. The debiasing step then combines these predictions in a way that reduces the sensitivity of the final treatment-effect estimate to regularization and prediction errors.
+DML is useful in this setting because it allows the researcher to flexibly control for a rich set of observed confounders. For individuals with the same pre-treatment characteristics, machine learning methods estimate the probability of entering each program and the average employment outcome among participants in that program. They also estimate the probability of entering no program and the average employment outcome among non-participants. The debiasing step then combines these predictions in a way that reduces the sensitivity of the final treatment-effect estimate to regularization and prediction errors.
 
 ```{=latex}
 \smallskip
@@ -81,7 +81,7 @@ The application also shows that DML can go beyond estimating a single average ef
 
 ## Structural Models
 
-Structural models use economic theory to describe how individuals, firms, or institutions make decisions. Unlike **reduced-form causal designs**^[In the broad sense used here, reduced-form approaches estimate causal effects without explicitly modeling the behavioral mechanisms that generate them. All the causal evaluation methods discussed in this book fall within this broad reduced-form tradition.], which often focus on estimating a specific treatment effect, **structural models** aim to recover deeper behavioral parameters.
+Structural models use economic theory to describe how individuals, firms, or institutions make decisions. Unlike **reduced-form causal designs**^[In the broad sense used here, reduced-form approaches estimate causal effects without explicitly modeling the behavioral mechanisms that generate them. All the causal evaluation methods discussed so far fall within this broad reduced-form tradition.], which often focus on estimating a specific treatment effect, **structural models** aim to recover deeper behavioral parameters.
 
 For example, a reduced-form evaluation may estimate whether a subsidy increases firm investment. A structural model may instead seek to explain firms' investment decisions by explicitly modeling their expectations, constraints, and responses to different subsidy schemes. This is a considerably more ambitious approach that, under appropriate assumptions, allows researchers to address a broader range of policy questions, including the ex-ante evaluation of policies that have not yet been implemented.
 
@@ -115,15 +115,17 @@ This approach illustrates a productive bridge between design-based and structura
 
 ## Parametric vs. Non-Parametric Estimation
 
-A **parametric** approach imposes a specific functional form on the relationship between variables. For example, a linear regression assumes that the conditional expectation of the outcome changes linearly with covariates, unless interactions or nonlinear terms are added.
+In causal inference, **identification and estimation are two distinct problems**. Identification concerns whether and under which assumptions a causal quantity can be recovered from observed data. Estimation concerns how that quantity is estimated using the available sample. Once an identification strategy has been established, researchers often have several options for implementing it. In this section, we distinguish between two broad approaches to estimation: **parametric** and **non-parametric**.^[**Semiparametric models** combine elements of both approaches. In the partially linear model discussed above, treatment enters with a single coefficient, while the relationship between the outcome and the pre-treatment covariates is estimated flexibly without specifying its functional form in advance.]
 
-A **non-parametric** approach imposes fewer functional-form restrictions. It allows the data to speak more flexibly, often by estimating relationships locally or using flexible functions. Matching, local polynomial regression in the RD design, and some machine-learning methods can be seen as moving in this direction.
+A **parametric** approach assumes a specific functional form for the relationship between variables, described by a finite number of parameters. For example, a standard linear regression assumes that the conditional expectation of the outcome is a linear function of the covariates, although nonlinear terms and interactions can be introduced explicitly.
 
-The distinction matters because causal conclusions may be sensitive to functional-form assumptions. A parametric model can be efficient and easy to interpret when correctly specified, but misleading when the specification is incorrect. A non-parametric method can be more flexible, but may require more data and produce less precise estimates.
+A **non-parametric** approach imposes fewer restrictions on the functional form, allowing relationships to be estimated more flexibly from the data. Matching, local polynomial regression in RD designs, and several machine learning methods follow this logic.
 
-For this book, the key lesson is practical: **identification and estimation are different problems. A credible research design tells us which comparison can identify a causal effect. The estimation method determines how that comparison is implemented in the data**.
+The choice between these approaches involves an important trade-off. Parametric methods can provide precise and easily interpretable estimates when the model is correctly specified, but may introduce bias when it is not. Non-parametric methods reduce reliance on restrictive functional-form assumptions but generally require more data to achieve comparable precision.
 
-When possible, this comparison should remain as transparent as possible. Strong parametric assumptions may sometimes be useful, but they can also obscure the source of identification and make it harder to understand who is being compared with whom. For this reason, the emphasis of the book is on empirical strategies that make the construction of the counterfactual explicit and the assumptions behind the comparison clearly visible.
+From a causal inference perspective, an additional concern is the transparency of the underlying comparison. Strong parametric assumptions may obscure the source of identification, making it difficult to understand which units are effectively being compared and to distinguish what is learned from the data from what is driven by modeling assumptions.
+
+For this reason, throughout this book, we emphasize estimation methods that make the construction of the counterfactual explicit and the assumptions behind the comparison clearly visible. More sophisticated estimation methods can be valuable, but their use should be motivated by a clear improvement in the quality of the estimation rather than by methodological complexity itself.
 
 ## Qualitative Ex-Post Analyses
 
@@ -144,6 +146,7 @@ This book focuses mainly on **ex-post impact evaluation**, that is, on methods d
 **Ex-ante evaluation** takes place before a policy is implemented. Its purpose is to assess whether an intervention is desirable, feasible, and likely to produce benefits larger than its costs. Ex-ante analyses may rely on theory, simulations, cost-benefit analysis, previous evidence, pilot studies, or forecasts. They are especially useful when policymakers must decide whether to introduce a policy, how to design it, or which alternative intervention to choose.
 
 **Monitoring** takes place while a policy is being implemented. Its goal is not usually to estimate causal effects, but to verify whether the program is operating as intended. Monitoring systems track inputs, activities, outputs, timelines, spending, take-up, and coverage. For example, they can show whether funds have been disbursed, whether beneficiaries have received the service, or whether implementation is delayed.
+
 A useful example is the monitoring of spending under **NextGenerationEU (NGEU)**. Monitoring can track whether resources are being committed and spent according to schedule, whether projects are progressing as planned, and whether implementation milestones are being met. This information is essential for accountability and program management, but it does not, by itself, tell us what effects the funded projects have produced.
 
 **Process evaluation** focuses on how the policy is implemented. It asks whether the intervention reached the intended target population, whether local actors followed the planned procedures, and whether implementation barriers emerged. This type of evaluation is crucial because a policy may fail not because its underlying theory is wrong, but because it was not implemented properly.
