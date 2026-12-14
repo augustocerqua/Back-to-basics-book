@@ -35,3 +35,50 @@ blockquote {
   padding-left: 0.1rem;
   margin-bottom: 0.8rem;
 }
+
+
+/* Leanpub book purchase box */
+
+.book-purchase-box {
+  margin-top: 25px;
+  padding: 15px;
+  border: 1px solid #b9a16c;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.book-purchase-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.book-purchase-box img {
+  width: 85%;
+  max-width: 180px;
+  height: auto;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.book-purchase-button {
+  display: block;
+  background-color: #233b60;
+  color: #ffffff !important;
+  padding: 12px 8px;
+  border-radius: 7px;
+  text-decoration: none !important;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.book-purchase-button:hover {
+  background-color: #b49a5e;
+}
+
+.book-purchase-caption {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+

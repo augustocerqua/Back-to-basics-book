@@ -156,7 +156,7 @@ In practice, 2SLS should be estimated using an IV routine. It is not correct to 
 2. The second stage relates the outcome to this instrument-induced variation in treatment.
 :::
 
-With a single instrument and a single treatment, the same idea can also be expressed as a ratio. The first stage measures how much the instrument changes the treatment, while the **reduced form** measures how much the instrument changes the outcome:
+With a single instrument and a single treatment, the same idea can also be expressed as a ratio. The first stage measures how much the instrument changes the treatment, while the **reduced form**^[In the linear IV model, substituting the first-stage equation for treatment into the outcome equation gives the reduced form. It relates the outcome to the instrument and any included covariates, without treatment as a separate regressor.] measures how much the instrument changes the outcome:
 
 $$
 Y_i
