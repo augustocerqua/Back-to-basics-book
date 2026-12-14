@@ -22,7 +22,7 @@ blockquote {
 }
 
 .quarto-title-meta > div:nth-child(2) .date::after {
-  content: "Book Version 0.3";
+  content: "Book Version 0.5";
   font-size: 1rem;
 }
 
