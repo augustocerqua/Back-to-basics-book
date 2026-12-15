@@ -632,6 +632,22 @@ window.Quarto = {
 <p>In one common application, double/debiased machine learning (DML) offers a more flexible version of the regression adjustment introduced in <a href="../chapters/05-selection-on-observables.html">Chapter 5</a>. The model is called <strong>partially linear</strong> because it retains a single coefficient on treatment while allowing the outcome to depend on the pre-treatment covariates in complex, nonlinear ways <span class="citation" data-cites="ahrens2026dml">(<a href="references.html#ref-ahrens2026dml" role="doc-biblioref">Ahrens et al. 2026</a>)</span>.</p>
 <p>Recall the speed camera example. For each road segment, we use cross-fitting and pre-treatment road characteristics to predict both the number of accidents in the follow-up period and the probability of receiving a camera. We then subtract each prediction from the corresponding observed value and regress the outcome residual on the treatment residual.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> This approach is especially useful when many road characteristics interact in ways that are difficult to specify in advance.</p>
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;If the effect varies with road characteristics, this regression generally estimates neither the ATE nor the ATT. Under the assumptions below, it averages conditional treatment effects with weights proportional to <span class="math inline">\(p(X_i)[1-p(X_i)]\)</span>, where <span class="math inline">\(p(X_i)\)</span> is the propensity score. The greatest weight goes to road segments whose probability of receiving a camera is closest to 50%.</p></div></div><p>What changes here is <strong>how we adjust for observed differences</strong>, not the <strong>identification strategy</strong>. We still rely on selection on observables: after accounting for the observed road characteristics, camera placement must be as good as random. We also need sufficient overlap between roads with and without cameras.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Just one more control: the kitchen sink regression
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>kitchen sink regression</strong> takes its name from the expression <em>everything but the kitchen sink</em>. Worried about omitted variable bias, a researcher adds almost every available variable to the regression, hoping that enough controls will solve the problem.</p>
+<p><img src="../images/kitchen-sink-regression.gif" class="img-fluid" style="width:100.0%" alt="A researcher tries to stop a leak labeled omitted variable bias with strips of tape for age, education, region, experience, and past earnings. The leak returns: motivation was never measured."></p>
+<p>Suppose we want to know whether job training helps people find work. Each strip of tape represents another pre-treatment control. Even among people who are alike on all five characteristics, those who are more motivated to find work may be more likely to enroll. They may also have better job prospects even without training. The regression may then give the program credit for an advantage that participants already had.</p>
+<p>In one sense, <strong>DML takes the kitchen sink idea to an extreme</strong>: it can explore nonlinear relationships and interactions among hundreds of potential controls <span class="citation" data-cites="baiardi2024value">(<a href="references.html#ref-baiardi2024value" role="doc-biblioref">Baiardi and Naghi 2024</a>)</span>. The crucial difference is how it uses them. Orthogonalization and cross-fitting allow researchers to obtain valid confidence intervals under suitable conditions, even when they use flexible prediction models <span class="citation" data-cites="ahrens2026dml">(<a href="references.html#ref-ahrens2026dml" role="doc-biblioref">Ahrens et al. 2026</a>)</span>. But neither technique can tell us which variables are safe to control for or eliminate bias from unmeasured motivation.</p>
+</div>
+</div>
 <p>The key point for this book is that <strong>machine learning does not replace identification</strong>. Even a highly accurate predictive model cannot, by itself, eliminate confounding, correct selection bias, or restore identification when assumptions such as parallel trends fail. Causal machine learning is therefore most useful when it is embedded within a credible causal design. The interested reader can find a much more detailed treatment of these methods in <em>Applied Causal Inference Powered by ML and AI</em> <span class="citation" data-cites="chernozhukov2024causalml">(<a href="references.html#ref-chernozhukov2024causalml" role="doc-biblioref">Chernozhukov et al. 2024</a>)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -708,6 +724,9 @@ window.Quarto = {
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-ahrens2026dml" class="csl-entry" role="listitem">
 Ahrens, Achim, Victor Chernozhukov, Christian Hansen, Damian Kozbur, Mark E. Schaffer, and Thomas Wiemann. 2026. <span>“An Introduction to Double/Debiased Machine Learning.”</span> <em>Journal of Economic Literature</em> 64 (4): 1263–313. <a href="https://doi.org/10.1257/jel.20261758">https://doi.org/10.1257/jel.20261758</a>.
+</div>
+<div id="ref-baiardi2024value" class="csl-entry" role="listitem">
+Baiardi, Anna, and Andrea A. Naghi. 2024. <span>“The Value Added of Machine Learning to Causal Inference: Evidence from Revisited Studies.”</span> <em>The Econometrics Journal</em> 27 (2): 213–34. <a href="https://doi.org/10.1093/ectj/utae004">https://doi.org/10.1093/ectj/utae004</a>.
 </div>
 <div id="ref-bueno2019" class="csl-entry" role="listitem">
 Bueno, Matheus, and Marica Valente. 2019. <span>“The Effects of Pricing Waste Generation: A Synthetic Control Approach.”</span> <em>Journal of Environmental Economics and Management</em> 96: 274–85. <a href="https://doi.org/10.1016/j.jeem.2019.06.004">https://doi.org/10.1016/j.jeem.2019.06.004</a>.

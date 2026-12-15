@@ -47,6 +47,45 @@ Recall the speed camera example. For each road segment, we use cross-fitting and
 
 What changes here is **how we adjust for observed differences**, not the **identification strategy**. We still rely on selection on observables: after accounting for the observed road characteristics, camera placement must be as good as random. We also need sufficient overlap between roads with and without cameras.
 
+```{=latex}
+% Leave enough space for the heading, illustration and explanation.
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<0.82\textheight\newpage\fi
+```
+
+:::: {.callout-note}
+### Just one more control: the kitchen sink regression
+
+A **kitchen sink regression** takes its name from the expression *everything but the kitchen sink*. Worried about omitted variable bias, a researcher adds almost every available variable to the regression, hoping that enough controls will solve the problem.
+
+::: {.content-visible when-format="html"}
+![](../images/kitchen-sink-regression.gif){width="100%" fig-alt="A researcher tries to stop a leak labeled omitted variable bias with strips of tape for age, education, region, experience, and past earnings. The leak returns: motivation was never measured."}
+:::
+
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\smallskip
+```
+
+![](../images/kitchen-sink-regression.png){width="100%"}
+
+```{=latex}
+\smallskip
+```
+:::
+
+Suppose we want to know whether job training helps people find work. Each strip of tape represents another pre-treatment control. Even among people who are alike on all five characteristics, those who are more motivated to find work may be more likely to enroll. They may also have better job prospects even without training. The regression may then give the program credit for an advantage that participants already had.
+
+```{=latex}
+\smallskip
+```
+
+In one sense, **DML takes the kitchen sink idea to an extreme**: it can explore nonlinear relationships and interactions among hundreds of potential controls [@baiardi2024value]. The crucial difference is how it uses them. Orthogonalization and cross-fitting allow researchers to obtain valid confidence intervals under suitable conditions, even when they use flexible prediction models [@ahrens2026dml]. But neither technique can tell us which variables are safe to control for or eliminate bias from unmeasured motivation.
+::::
+
+```{=latex}
+\smallskip
+```
+
 The key point for this book is that **machine learning does not replace identification**. Even a highly accurate predictive model cannot, by itself, eliminate confounding, correct selection bias, or restore identification when assumptions such as parallel trends fail. Causal machine learning is therefore most useful when it is embedded within a credible causal design. The interested reader can find a much more detailed treatment of these methods in *Applied Causal Inference Powered by ML and AI* [@chernozhukov2024causalml].
 
 ::: {.callout-note}

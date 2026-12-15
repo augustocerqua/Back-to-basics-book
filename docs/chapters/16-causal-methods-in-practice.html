@@ -649,7 +649,7 @@ window.Quarto = {
   <li><a href="#causal-arima" id="toc-causal-arima" class="nav-link" data-scroll-target="#causal-arima"><span class="header-section-number">16.8</span> Causal-ARIMA</a>
   <ul class="collapse">
   <li><a href="#a-national-workplace-safety-regulation" id="toc-a-national-workplace-safety-regulation" class="nav-link" data-scroll-target="#a-national-workplace-safety-regulation"><span class="header-section-number">16.8.1</span> A national workplace-safety regulation</a></li>
-  <li><a href="#the-estimand-and-the-data-generating-process" id="toc-the-estimand-and-the-data-generating-process" class="nav-link" data-scroll-target="#the-estimand-and-the-data-generating-process"><span class="header-section-number">16.8.2</span> The estimand and the data-generating process</a></li>
+  <li><a href="#the-estimand-and-the-dgp" id="toc-the-estimand-and-the-dgp" class="nav-link" data-scroll-target="#the-estimand-and-the-dgp"><span class="header-section-number">16.8.2</span> The estimand and the DGP</a></li>
   <li><a href="#the-ideal-setting-a-stable-untreated-process" id="toc-the-ideal-setting-a-stable-untreated-process" class="nav-link" data-scroll-target="#the-ideal-setting-a-stable-untreated-process"><span class="header-section-number">16.8.3</span> The ideal setting: a stable untreated process</a></li>
   <li><a href="#a-failure-an-additional-policy-during-the-post-treatment-period" id="toc-a-failure-an-additional-policy-during-the-post-treatment-period" class="nav-link" data-scroll-target="#a-failure-an-additional-policy-during-the-post-treatment-period"><span class="header-section-number">16.8.4</span> A failure: an additional policy during the post-treatment period</a></li>
   <li><a href="#main-lessons-from-the-causal-arima-simulation" id="toc-main-lessons-from-the-causal-arima-simulation" class="nav-link" data-scroll-target="#main-lessons-from-the-causal-arima-simulation"><span class="header-section-number">16.8.5</span> Main lessons from the Causal ARIMA simulation</a></li>
@@ -664,7 +664,19 @@ window.Quarto = {
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/augustocerqua/Back-to-basics-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<div class="book-purchase-box">
+  <div class="book-purchase-title">Get the book</div>
+  <a href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <img src="../images/book_cover_v3.png" alt="The Backbone of Impact Evaluation Methods book cover">
+  </a>
+  <a class="book-purchase-button" href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF Edition
+  </a>
+  <div class="book-purchase-caption">Available on Leanpub</div>
+</div>
+
+</div></div></div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
 
@@ -688,7 +700,7 @@ window.Quarto = {
 </header>
 
 
-<p>This chapter uses simulated data to illustrate how the main evaluation methods discussed in this book estimate causal effects. Simulations are preferred to real-world applications because they allow us to know the true causal effect and assess the circumstances under which each estimator successfully recovers it.</p>
+<p>This chapter uses simulated data to illustrate how the main evaluation methods discussed in this book estimate causal effects. Simulations are particularly useful because they allow us to know the true causal effect, control the process that generates the data, and assess the conditions under which each estimator successfully recovers it. They also help clarify the distinction between <strong>identification and estimation</strong> by allowing us to examine separately what happens when identifying assumptions are violated and when different estimation methods are used under the same identifying assumptions.</p>
 <section id="why-simulations-add-value" class="level2 unnumbered page-columns page-full">
 <h2 class="unnumbered anchored" data-anchor-id="why-simulations-add-value">Why Simulations Add Value</h2>
 <p>In real applications, the fundamental difficulty is that the correct counterfactual is never observed. We may obtain an estimate, but we do not know with certainty how far it is from the true causal effect. This makes it difficult to see from a real dataset alone exactly why a method succeeds or fails.</p>
@@ -699,7 +711,7 @@ window.Quarto = {
 <li>an <strong>ideal setting</strong>, in which the assumptions required for identification hold;</li>
 <li>a <strong>failure setting</strong>, in which one important feature of the design is deliberately compromised.</li>
 </ol>
-<p>The examples are deliberately stylized. They are not evidence about the real policies or studies that inspire them. Their purpose is to expose the logic of the estimators and the consequences of their assumptions.</p>
+<p>The examples are deliberately stylized. They do not provide evidence about the real-world policies or studies that inspire them. Their purpose is to illustrate the logic of the evaluation methods, clarify their identifying assumptions, and show how violations of these assumptions or inappropriate estimation choices can affect the results.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -713,7 +725,7 @@ window.Quarto = {
 <p>A <strong>simulation</strong> is an artificial dataset created by a computer according to rules chosen by the researcher. These rules define how units are generated, how treatment is assigned, how outcomes are determined, and how random variation enters the process.</p>
 <p>The complete set of these rules is called the <strong>data-generating process (DGP)</strong>. For example, a DGP may state that baseline scores follow a particular distribution, treatment is randomly assigned, and treatment raises outcomes by four points on average. Outcomes typically include an idiosyncratic random component that generates differences across otherwise similar units and prevents observations with the same characteristics from having identical values.</p>
 <p>In real research, the true DGP is unknown. In a simulation, it is known because we specify both the systematic relationships among variables and the distributions from which the random components are drawn.</p>
-<p>Knowing the DGP does not give the estimator extra information. We still estimate each model using only the variables that would be available in the corresponding empirical study. The additional information is used afterward to check whether the estimate recovered the truth.</p>
+<p>Knowing the DGP does not give the estimator access to additional information. We still estimate each model using only the variables that would be available in the corresponding empirical study. The additional information is used afterward to assess how close the estimated causal effect is to the true one.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -746,7 +758,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;A <strong>seed</strong> is a number used to initialize the software’s random-number generator. Using the same seed reproduces the same sequence of pseudo-random numbers, and therefore the same simulated data and results.</p></div></div></section>
-<section id="randomized-controlled-trial" class="level2" data-number="16.1">
+<section id="randomized-controlled-trial" class="level2 page-columns page-full" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="randomized-controlled-trial"><span class="header-section-number">16.1</span> Randomized Controlled Trial</h2>
 <section id="a-stylized-project-star-experiment" class="level3" data-number="16.1.1">
 <h3 data-number="16.1.1" class="anchored" data-anchor-id="a-stylized-project-star-experiment"><span class="header-section-number">16.1.1</span> A stylized Project STAR experiment</h3>
@@ -793,13 +805,13 @@ Y_i(1)-Y_i(0)=4.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Variables whose names begin with <code>simulated_</code> reveal features of the data-generating process. They are useful for checking whether an estimator recovers the truth, but they must not be treated as variables that a researcher would ordinarily observe.</p>
+<p>Variables whose names begin with <code>simulated_</code> provide information about the underlying DGP that would not normally be available in an empirical study. They are used to assess how close the estimated causal effects are to the true ones, but must not be used as inputs when estimating treatment effects.</p>
 </div>
 </div>
 </section>
-<section id="the-ideal-experiment-perfect-compliance" class="level3" data-number="16.1.2">
+<section id="the-ideal-experiment-perfect-compliance" class="level3 page-columns page-full" data-number="16.1.2">
 <h3 data-number="16.1.2" class="anchored" data-anchor-id="the-ideal-experiment-perfect-compliance"><span class="header-section-number">16.1.2</span> The ideal experiment: perfect compliance</h3>
-<p>Let <span class="math inline">\(W_i\)</span> indicate assignment to a small class and let <span class="math inline">\(D_i\)</span> indicate whether the pupil actually attends a small class. In the ideal experiment, every pupil complies with the assigned status:</p>
+<p>Let <span class="math inline">\(W_i\)</span> and <span class="math inline">\(D_i\)</span> be two binary variables, where <span class="math inline">\(W_i\)</span> indicates whether pupil <span class="math inline">\(i\)</span> is assigned to a small class and <span class="math inline">\(D_i\)</span> indicates whether the pupil actually attends a small class. Both variables take the value 1 if the corresponding condition is met and 0 otherwise. In the ideal experiment, every pupil complies with the assigned status:</p>
 <p><span class="math display">\[
 D_i=W_i.
 \]</span></p>
@@ -809,19 +821,19 @@ Y_i^{obs}
 =
 D_iY_i(1)+(1-D_i)Y_i(0).
 \]</span></p>
-<p>Because treatment assignment is random, the simplest estimator is the difference in average end-of-year scores between pupils assigned to small classes and those assigned to regular classes. In R, this difference can be estimated as the coefficient on the assignment indicator in a simple linear regression:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ideal_unadjusted_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> assigned_small_class,</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> ideal_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The coefficient on assigned_small_class is numerically identical to the raw difference in means:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ideal_dim <span class="ot">&lt;-</span> <span class="fu">with</span>(ideal_data,</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(end_school_year_score[assigned_small_class <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(end_school_year_score[assigned_small_class <span class="sc">==</span> <span class="dv">0</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The regression formulation does not change the point estimate. Its practical advantage is that it also provides the estimated standard error, confidence interval, and corresponding hypothesis test using a familiar framework. The same quantities could be calculated directly from the two group means, but regression makes inference and subsequent extensions more convenient.</p>
+<p>Because assignment to small classes is random, the simplest estimator is the difference in means (DIM), which compares average end-of-year scores between pupils assigned to small classes and those assigned to regular classes. In R, the DIM can be calculated directly by subtracting the average outcome of pupils assigned to regular classes from that of pupils assigned to small classes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ideal_dim <span class="ot">&lt;-</span> <span class="fu">with</span>(ideal_data,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(end_school_year_score[assigned_small_class <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mean</span>(end_school_year_score[assigned_small_class <span class="sc">==</span> <span class="dv">0</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Alternatively, the same quantity can be estimated using a simple linear regression:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ideal_unadjusted_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> assigned_small_class,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> ideal_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The coefficient on <code>assigned_small_class</code> is numerically identical to the difference in means. The regression formulation does not change the point estimate, but it provides a convenient framework for calculating standard errors, constructing confidence intervals, and conducting hypothesis tests.</p>
 <p>Because randomization was conducted within schools, we also estimate a model that includes school indicators:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ideal_blocked_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> assigned_small_class <span class="sc">+</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">factor</span>(school_id),  <span class="at">data =</span> ideal_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Including school indicators accounts for the blocked randomization design and removes persistent differences in average outcomes across schools. Randomization already ensures unbiasedness, but this adjustment can improve precision when schools differ substantially in their average test scores.</p>
-<p><a href="#fig-rct-star-ideal" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> shows both parts of the exercise: baseline balance after randomization and the estimated treatment effects.</p>
+<p>Including school indicators accounts for the blocked randomization design and removes persistent differences in average outcomes across schools. Randomization already ensures unbiasedness, but this adjustment can improve precision<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> when schools differ substantially in their average test scores.</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;<strong>Improving precision</strong> means reducing the variability of an estimator across repeated samples or treatment assignments. A more precise estimator has a smaller standard error and typically produces narrower confidence intervals, allowing us to estimate the causal effect with less statistical uncertainty.</p></div></div><p><a href="#fig-rct-star-ideal" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> shows both parts of the exercise: baseline balance after randomization and the estimated treatment effects.</p>
 <div id="fig-rct-star-ideal" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rct-star-ideal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -883,8 +895,8 @@ Table&nbsp;16.1: Estimates from the ideal Project STAR simulation
 </div>
 </figure>
 </div>
-<p><em>Note:</em> Adding school indicators slightly improves precision by accounting for differences in average outcomes across schools. This is reflected in the smaller standard error and the narrower 95% confidence interval.</p>
-<p>The estimate is not exactly four because randomization does not eliminate sampling variation. It makes the estimator unbiased across repeated random assignments. In one particular experiment, the estimate will generally differ somewhat from the true effect.</p>
+<p><em>Note:</em> Adding school indicators slightly improves precision by accounting for differences in average outcomes across schools. This is reflected in the slightly smaller standard error and the narrower 95% confidence interval.</p>
+<p>Why is the estimated effect not exactly four? Randomization ensures that the estimator is correct on average across repeated random assignments, not necessarily in every single experiment. By chance, pupils assigned to small classes may have slightly different characteristics from those assigned to regular classes. If we repeated the experiment many times, the estimates would vary across repetitions, but their average would approach the true effect of four points.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -908,12 +920,12 @@ Table&nbsp;16.1: Estimates from the ideal Project STAR simulation
 <p><span class="math display">\[
 D_i=W_iC_i.
 \]</span></p>
-<p>Therefore, assignment <span class="math inline">\(W_i\)</span> remains randomized, but receipt <span class="math inline">\(D_i\)</span> does not. Pupils who actually enter a small class are now a selected subset of those offered one. In this simulation, 58.8% of the pupils assigned to a small class actually attend one, while the remaining 41.2% do not comply with their assignment. Since pupils assigned to a regular class cannot access a small class, the first-stage effect (the effect of assignment on the probability of actually receiving the treatment) is 58.8 percentage points.</p>
+<p>Therefore, assignment <span class="math inline">\(W_i\)</span> remains randomized, but actual treatment receipt <span class="math inline">\(D_i\)</span> does not. Pupils who actually attend a small class are now a selected subset of those assigned to one. In this simulation, 58.8% of the pupils assigned to a small class actually attend one, while the remaining 41.2% do not comply with their assignment. The <strong>first-stage effect</strong> measures how much assignment to a small class increases the probability of actually attending one. To calculate it, we compare the proportion of pupils attending small classes among those assigned to small classes (58.8%) with the corresponding proportion among those assigned to regular classes (0%, since they cannot access small classes). The first-stage effect is therefore 58.8 percentage points.</p>
 <p>This distinction produces three different comparisons:</p>
 <ol type="1">
 <li>The <strong>intention-to-treat estimator</strong> compares pupils according to random assignment. It estimates the ITT, i.e., the average causal effect of being offered a small class, regardless of take-up.</li>
-<li>The <strong>as-treated comparison</strong> compares pupils according to the class they actually attend. It no longer benefits from randomization because receipt depends on pupil characteristics.</li>
-<li>The <strong>Wald ratio</strong> divides the ITT estimate by the effect of assignment on receipt. Under additional IV assumptions, it estimates the LATE for compliers. This will be studied formally in the instrumental-variables application.</li>
+<li>The <strong>as-treated comparison</strong> compares the average outcomes of pupils who actually attend small classes with those of pupils who actually attend regular classes, regardless of their original assignment. Since the decision to comply with the assignment depends on pupil characteristics, the two groups are no longer formed randomly and may differ systematically in ways that also affect their test scores.</li>
+<li>The <strong>Wald ratio</strong> divides the ITT estimate by the first-stage effect, that is, the effect of assignment on actual treatment receipt. Under the IV assumptions discussed in Chapter 8, this ratio estimates the LATE for compliers. We will examine this approach in more detail in the instrumental-variables application.</li>
 </ol>
 <p>The R code for the first two comparisons is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>itt_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> assigned_small_class,</span>
@@ -986,7 +998,7 @@ Table&nbsp;16.2: Estimates under selective non-compliance
 <td style="text-align: left;">Effect of assignment</td>
 <td style="text-align: right;">2.46</td>
 <td style="text-align: center;">[1.92, 3.00]</td>
-<td style="text-align: right;">2.34</td>
+<td style="text-align: right;">2.35</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\rule{0pt}{0.2em}\)</span></td>
@@ -1041,8 +1053,8 @@ Table&nbsp;16.2: Estimates under selective non-compliance
 <h3 data-number="16.1.4" class="anchored" data-anchor-id="reading-the-estimates"><span class="header-section-number">16.1.4</span> Reading the estimates</h3>
 <p>The rows in <a href="#tbl-rct-star-noncompliance" class="quarto-xref">Table&nbsp;<span>16.2</span></a> answer different questions, so they should not be judged against the same target.</p>
 <ul>
-<li>The <strong>ITT estimate</strong> is 2.46 points. It measures the effect of <em>offering</em> a small class, not the effect of attending one. Because only 58.8% of offered pupils attend, an effect of assignment smaller than four points is exactly what we should expect. Its true target is 2.34, and the small difference between the estimate and this target reflects sampling variation.</li>
-<li>The <strong>naive as-treated estimate</strong> is 7.18 points. This does not mean that small classes raise scores by more than seven points. Pupils who attend them already have higher baseline scores and stronger motivation, on average, so the comparison mixes the treatment effect with pre-existing advantages.</li>
+<li>The <strong>ITT estimate</strong> is 2.46 points. It measures the effect of <em>offering</em> a small class, not the effect of attending one. Since the treatment effect is homogeneous and equal to four points, the true ITT is obtained by multiplying this effect by the true proportion of compliers (58.8%): <span class="math inline">\(ITT=4\times 0.588=2.35.\)</span> The estimated effect of assignment is therefore smaller than four points because not all pupils assigned to small classes actually attend one. The small difference between the estimate (2.46) and its true target (2.35) reflects sampling variation.</li>
+<li>The <strong>naive as-treated estimate</strong> is 7.18 points, substantially larger than the true treatment effect of four points. This overestimation arises because pupils who actually attend small classes have, on average, higher baseline scores and stronger motivation than those attending regular classes. The observed difference therefore reflects both the causal effect of attending a small class and pre-existing differences between the two groups. This is a clear example of selection bias.</li>
 <li>The <strong>adjusted as-treated regression</strong> lowers the estimate to 4.54 by controlling for observed characteristics. The estimate remains substantially above four because unobserved motivation affects both treatment take-up and outcomes, generating omitted-variable bias. Consistent with this bias, the true effect of four test-score points lies outside the confidence interval.</li>
 <li>The <strong>Wald estimate</strong> is 4.18 points, close to the true four-point effect. Although the Wald estimator generally identifies the LATE for compliers, treatment effects are homogeneous in this example. Therefore, the LATE, ATE, and ATT all coincide and equal four points.</li>
 </ul>
@@ -1072,7 +1084,7 @@ Table&nbsp;16.2: Estimates under selective non-compliance
 \frac{2.46}{0.588}
 =4.18.
 \]</span></p>
-<p>The ratio works because random assignment provides exogenous variation in treatment receipt. Under the <strong>exclusion restriction</strong>, assignment can affect the end-of-year score only by changing whether a pupil attends a small class. Under <strong>monotonicity</strong>, no pupil is induced by the offer to move in the opposite direction. In this one-sided non-compliance design, pupils assigned to control cannot access treatment, so the first stage represents the proportion of pupils whose treatment status is changed by the offer: the compliers. The reduced-form effect is therefore the complier share multiplied by the average treatment effect for compliers. Dividing by that share recovers the <strong>LATE</strong>. Relevance additionally requires the first stage to be different from zero. These assumptions and the LATE interpretation are examined more fully in <a href="../chapters/08-instrumental-variables.html#binary-instruments-and-late">Chapter 8</a>.</p>
+<p>The ratio works because random assignment provides exogenous variation in treatment receipt. Under the <strong>exclusion restriction</strong>, assignment can affect the end-of-year score only by changing whether a pupil attends a small class. Under <strong>monotonicity</strong>, no pupil is induced by the offer to move in the opposite direction. In this one-sided non-compliance design, pupils assigned to control cannot access treatment, so the first stage represents the proportion of pupils whose treatment status is changed by the offer: the compliers. The reduced-form effect is therefore the complier share multiplied by the average treatment effect for compliers. Dividing by that share recovers the <strong>LATE</strong>. These assumptions and the LATE interpretation are examined more fully in <a href="../chapters/08-instrumental-variables.html#binary-instruments-and-late">Chapter 8</a>.</p>
 <p>The corresponding R calculation is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>reduced_form <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> assigned_small_class,</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> noncompliance_data</span>
@@ -1104,7 +1116,7 @@ Table&nbsp;16.2: Estimates under selective non-compliance
 <li>Randomization balances potential outcomes and pre-treatment characteristics in expectation, not perfectly in every realized sample.</li>
 <li>With perfect compliance, assignment and treatment receipt coincide, and the difference in means estimates the ATE.</li>
 <li>With partial compliance, the ITT remains causally interpretable but answers a policy question about assignment or access.</li>
-<li>Estimating the effect of treatment receipt requires additional assumptions and methods; a naive as-treated comparison generally produces a biased estimate of the treatment effect of interest because it conflates the effect of treatment with pre-existing differences in outcomes between those who receive the treatment and those who do not.</li>
+<li>Estimating the effect of treatment receipt requires additional assumptions and methods; a <em>naive as-treated comparison</em> generally produces a biased estimate of the treatment effect of interest because it conflates the effect of treatment with pre-existing differences in outcomes between those who receive the treatment and those who do not.</li>
 </ul>
 </section>
 </section>
@@ -1113,12 +1125,12 @@ Table&nbsp;16.2: Estimates under selective non-compliance
 <section id="small-classes-in-an-observational-study" class="level3" data-number="16.2.1">
 <h3 data-number="16.2.1" class="anchored" data-anchor-id="small-classes-in-an-observational-study"><span class="header-section-number">16.2.1</span> Small Classes in an Observational Study</h3>
 <p>We now adapt the same small-class setting to an observational study. The potential outcomes and the true treatment effect remain unchanged: attending a small class raises every pupil’s end-of-year score by four points. What changes is the treatment-assignment mechanism.</p>
-<p>Pupils are no longer randomly allocated to class types. Instead, pupils with more highly educated and more affluent parents are more likely to attend small classes. This may reflect residential sorting, access to private schools, parental knowledge of the education system, or a greater ability to request particular class placements. Parental education and family affluence are modeled as two distinct pre-treatment variables. Both affect the probability of attending a small class and the outcome that the pupil would attain in a regular class. They are therefore <strong>confounders</strong>, that is, pre-treatment factors associated with both treatment receipt and potential outcomes.</p>
-<p>Consequently, a raw comparison between pupils in small and regular classes does not identify the causal effect. It also captures pre-existing differences in family background. In this simulation, the unadjusted difference is 8.68 points even though the true ATT is only four points.</p>
+<p>Pupils are no longer randomly assigned to small or regular classes. Instead, pupils with more highly educated and more affluent parents are more likely to attend small classes. This may reflect residential sorting, access to private schools, parental knowledge of the education system, or a greater ability to request particular class placements. Parental education and family affluence are modeled as two distinct pre-treatment variables. Both affect the probability of attending a small class and the outcome that the pupil would attain in a regular class. They are therefore <strong>confounders</strong>, that is, pre-treatment factors associated with both treatment receipt and potential outcomes.</p>
+<p>Consequently, a raw comparison between pupils in small and regular classes does not identify the causal effect. It also captures pre-existing differences in family background. In this simulation, the raw (unadjusted) difference in mean outcomes is 8.68 points, more than twice the true ATT of four points.</p>
 </section>
 <section id="ideal-case-both-confounders-are-observed" class="level3" data-number="16.2.2">
 <h3 data-number="16.2.2" class="anchored" data-anchor-id="ideal-case-both-confounders-are-observed"><span class="header-section-number">16.2.2</span> Ideal case: both confounders are observed</h3>
-<p>Suppose the dataset contains both parental education and family affluence. Conditional on these variables, small-class attendance is independent of the potential outcomes in the simulated data. The selection-on-observables assumption is therefore satisfied by construction.</p>
+<p>Suppose the dataset contains information on both parental education and family affluence. In the simulated data, small-class attendance is independent of the potential outcomes conditional on these two variables. This means that, among pupils with the same levels of parental education and family affluence, attending a small class is as good as randomly assigned. Within these groups, pupils attending small and regular classes are therefore comparable in terms of their expected potential outcomes. The selection-on-observables assumption is therefore satisfied by construction.</p>
 <p>The first approach is an OLS regression:</p>
 <p><span class="math display">\[
 Y_i
@@ -1133,11 +1145,12 @@ Y_i
 +
 u_i.
 \]</span></p>
-<p>In R, the model is estimated as follows:</p>
+<p>where <span class="math inline">\(Y_i\)</span> the parameter of interest is <span class="math inline">\(\tau\)</span>, which measures the difference in expected test scores between pupils attending small and regular classes, holding parental education and family affluence constant.</p>
+<p>In R, this model is estimated as follows:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>complete_ols_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> received_small_class <span class="sc">+</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    parental_education_years <span class="sc">+</span> simulated_parental_affluence,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> observational_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The second approach uses a logistic regression to estimate each pupil’s probability of attending a small class conditional on the two observed confounders. The resulting predicted probability is the pupil’s estimated propensity score. Each treated pupil is then matched to the untreated pupil with the closest estimated propensity score. The simulation uses one-nearest-neighbor matching with replacement:</p>
+<p>The second approach uses a logistic regression to estimate each pupil’s probability of attending a small class conditional on the two observed confounders. The resulting predicted probability is the pupil’s estimated propensity score. Each treated pupil is then matched to the untreated pupil with the closest estimated propensity score. In this simulation we use one-nearest-neighbor matching with replacement:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>complete_propensity_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(received_small_class <span class="sc">~</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>parental_education_years <span class="sc">+</span> simulated_parental_affluence,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(),  <span class="at">data =</span> observational_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1145,14 +1158,14 @@ u_i.
 </section>
 <section id="failure-case-family-affluence-is-unobserved" class="level3" data-number="16.2.3">
 <h3 data-number="16.2.3" class="anchored" data-anchor-id="failure-case-family-affluence-is-unobserved"><span class="header-section-number">16.2.3</span> Failure case: family affluence is unobserved</h3>
-<p>Now suppose the researcher observes parental education but not family affluence. The data-generating process is unchanged; only the information available for adjustment has changed. OLS can include parental education, and matching can balance pupils on parental education, but neither method can directly account for economic differences between their families.</p>
+<p>Now suppose the researcher observes parental education but not family affluence. The DGP is unchanged; only the information available for adjustment has changed. OLS can include parental education, and matching can balance pupils on parental education, but neither method can directly account for economic differences between their families.</p>
 <p>The incomplete OLS and propensity-score models are:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>incomplete_ols_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(end_school_year_score <span class="sc">~</span> received_small_class <span class="sc">+</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    parental_education_years,  <span class="at">data =</span> observational_data)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>incomplete_propensity_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(received_small_class <span class="sc">~</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>parental_education_years,  <span class="at">family =</span> <span class="fu">binomial</span>(),  <span class="at">data =</span> observational_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Panel A of <a href="#fig-star-observational" class="quarto-xref">Figure&nbsp;<span>16.3</span></a> explains what goes wrong. Matching successfully balances the variable supplied to the algorithm, parental education, but substantial imbalance in family affluence remains. In a real observational study, this residual imbalance would be invisible because family affluence would not be measured. It can be displayed here only because simulation reveals the complete data-generating process.</p>
+<p>Panel A of <a href="#fig-star-observational" class="quarto-xref">Figure&nbsp;<span>16.3</span></a> explains what goes wrong. Matching successfully balances the variable supplied to the algorithm, parental education, but substantial imbalance in family affluence remains. In a real observational study, this residual imbalance would be invisible because family affluence would not be measured. It can be displayed here only because simulation reveals the complete DGP.</p>
 <div id="fig-star-observational" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-star-observational-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1245,7 +1258,7 @@ Table&nbsp;16.3: OLS and matching estimates in the observational small-class stu
 </figure>
 </div>
 <p><em>Note:</em> OLS intervals use conventional standard errors; matching intervals use the Abadie–Imbens standard errors from the <code>Matching</code> package.</p>
-<p><a href="#tbl-star-observational" class="quarto-xref">Table&nbsp;<span>16.3</span></a> tells a simple story. Without adjustment, pupils in small classes appear to gain almost nine points because the comparison combines the true class-size effect with their more favorable family backgrounds. When both confounders are observed, OLS and matching recover approximately four points. When family affluence is omitted, both methods still produce an estimate, but neither recovers the causal effect. Their estimates remain too large because treated pupils are more affluent even after adjusting for parental education.</p>
+<p><a href="#tbl-star-observational" class="quarto-xref">Table&nbsp;<span>16.3</span></a> illustrates the consequences of selection bias. Without adjustment, pupils attending small classes appear to score almost nine points higher because the comparison captures both the causal effect of smaller classes and the advantages associated with their more favorable family backgrounds. When both confounders are observed and accounted for, OLS and matching recover estimates close to the true effect of four points. However, when family affluence is omitted, both methods overestimate the treatment effect. Even among pupils with similar levels of parental education, those attending small classes tend to come from more affluent families. Adjusting for parental education alone is therefore insufficient to eliminate selection bias.</p>
 <div class="callout callout-style-simple callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1256,7 +1269,7 @@ Table&nbsp;16.3: OLS and matching estimates in the observational small-class stu
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>OLS and matching use different adjustment procedures, but both rely on the same substantive requirement: all important confounders must be observed and appropriately included. Excellent balance on recorded covariates does not demonstrate balance on an omitted confounder. The final estimate may look precise and technically correct while still answering a non-causal comparison.</p>
+<p>OLS and matching use different adjustment procedures, but both rely on the same identifying assumption: once we account for the relevant observed pre-treatment characteristics, treatment assignment is independent of the potential outcomes. Achieving excellent balance on observed covariates does not guarantee comparability with respect to unobserved characteristics. If an important confounder is omitted, even a carefully implemented estimation method will produce a biased estimate of the causal effect of interest.</p>
 </div>
 </div>
 </section>
@@ -2305,8 +2318,8 @@ Y_{1t}-\widehat{Y}_{1t}(0).
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>synthetic_slovenia <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(donor_matrix <span class="sc">%*%</span> weights)</span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>estimated_effect <span class="ot">&lt;-</span> observed_slovenia <span class="sc">-</span> synthetic_slovenia</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In the ideal simulation, Slovenia’s untreated pre-2019 trajectory lies within the <strong>convex hull</strong> of the donor trajectories.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> This means that a weighted average satisfying the SCM restrictions can closely reproduce it. The estimated weights are shown in <a href="#tbl-scm-youth-cycling-weights" class="quarto-xref">Table&nbsp;<span>16.12</span></a>.</p>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The <strong>convex hull</strong> is the set of all weighted averages of the donor units obtained using non-negative weights that sum to one. If the treated unit lies inside this set, it can in principle be reproduced by a weighted combination of the donors without extrapolating beyond them.</p></div></div><div id="tbl-scm-youth-cycling-weights" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>In the ideal simulation, Slovenia’s untreated pre-2019 trajectory lies within the <strong>convex hull</strong> of the donor trajectories.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> This means that a weighted average satisfying the SCM restrictions can closely reproduce it. The estimated weights are shown in <a href="#tbl-scm-youth-cycling-weights" class="quarto-xref">Table&nbsp;<span>16.12</span></a>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;The <strong>convex hull</strong> is the set of all weighted averages of the donor units obtained using non-negative weights that sum to one. If the treated unit lies inside this set, it can in principle be reproduced by a weighted combination of the donors without extrapolating beyond them.</p></div></div><div id="tbl-scm-youth-cycling-weights" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-scm-youth-cycling-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;16.12: Estimated SCM donor weights
@@ -2374,8 +2387,8 @@ Figure&nbsp;16.8: Synthetic control in the stylized youth-cycling simulation. Pa
 </figcaption>
 </figure>
 </div>
-<p>Panel A shows an almost exact pre-treatment match. The pre-treatment root mean squared prediction error (RMSPE)<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> is only 0.019. After 2019, observed Slovenia diverges from synthetic Slovenia, and the estimated gap closely tracks the true simulated effect.</p>
-<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;The <strong>pre-treatment RMSPE</strong> summarizes how closely the synthetic control reproduces the treated unit before the intervention. It is the square root of the average squared gap between the treated and synthetic outcomes over the pre-treatment periods, so smaller values indicate a better pre-treatment fit.</p></div></div><p>The average post-treatment results are reported in <a href="#tbl-scm-youth-cycling-results" class="quarto-xref">Table&nbsp;<span>16.13</span></a>.</p>
+<p>Panel A shows an almost exact pre-treatment match. The pre-treatment root mean squared prediction error (RMSPE)<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> is only 0.019. After 2019, observed Slovenia diverges from synthetic Slovenia, and the estimated gap closely tracks the true simulated effect.</p>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;The <strong>pre-treatment RMSPE</strong> summarizes how closely the synthetic control reproduces the treated unit before the intervention. It is the square root of the average squared gap between the treated and synthetic outcomes over the pre-treatment periods, so smaller values indicate a better pre-treatment fit.</p></div></div><p>The average post-treatment results are reported in <a href="#tbl-scm-youth-cycling-results" class="quarto-xref">Table&nbsp;<span>16.13</span></a>.</p>
 <div id="tbl-scm-youth-cycling-results" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-scm-youth-cycling-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2498,8 +2511,8 @@ Table&nbsp;16.13: SCM estimates in the youth-cycling simulation
 </blockquote>
 <p>A control-based method cannot answer this question when untreated units are not available. Causal-ARIMA instead uses the 50 pre-treatment observations to model the untreated evolution of the national series and forecast its missing post-treatment path <span class="citation" data-cites="menchetti2023">(<a href="references.html#ref-menchetti2023" role="doc-biblioref">Menchetti et al. 2023</a>)</span>.</p>
 </section>
-<section id="the-estimand-and-the-data-generating-process" class="level3" data-number="16.8.2">
-<h3 data-number="16.8.2" class="anchored" data-anchor-id="the-estimand-and-the-data-generating-process"><span class="header-section-number">16.8.2</span> The estimand and the data-generating process</h3>
+<section id="the-estimand-and-the-dgp" class="level3" data-number="16.8.2">
+<h3 data-number="16.8.2" class="anchored" data-anchor-id="the-estimand-and-the-dgp"><span class="header-section-number">16.8.2</span> The estimand and the DGP</h3>
 <p>Let <span class="math inline">\(T_0=50\)</span> denote the last pre-treatment period. For each post-treatment period <span class="math inline">\(t&gt;T_0\)</span>, the causal effect is</p>
 <p><span class="math display">\[
 \tau_t
@@ -2667,10 +2680,10 @@ Table&nbsp;16.14: Causal-ARIMA estimates in the national workplace-safety simula
 <p>The script compares three predictive approaches:</p>
 <ol type="1">
 <li>the <strong>historical average</strong>, which predicts 2020 mortality using the municipality’s average mortality in previous years;</li>
-<li><strong>LASSO</strong>, estimated by trying 100 values of the penalty parameter <span class="math inline">\(\lambda\)</span> and selecting the value with the lowest cross-validation error<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>;</li>
-<li><strong>random forest</strong>, estimated by cross-validating over three values of <code>mtry</code>: all covariates, half of the covariates, and one third of the covariates.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></li>
+<li><strong>LASSO</strong>, estimated by trying 100 values of the penalty parameter <span class="math inline">\(\lambda\)</span> and selecting the value with the lowest cross-validation error<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>;</li>
+<li><strong>random forest</strong>, estimated by cross-validating over three values of <code>mtry</code>: all covariates, half of the covariates, and one third of the covariates.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></li>
 </ol>
-<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Cross-validation evaluates predictive performance by repeatedly fitting the model on part of the data and assessing its performance on observations not used for estimation.</p></div><div id="fn5"><p><sup>5</sup>&nbsp;MLCM can accommodate a wide range of predictive methods. For brevity, here we illustrate it using only two: LASSO and random forest.</p></div></div><p>The code follows the same structure as the other simulations:</p>
+<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;Cross-validation evaluates predictive performance by repeatedly fitting the model on part of the data and assessing its performance on observations not used for estimation.</p></div><div id="fn6"><p><sup>6</sup>&nbsp;MLCM can accommodate a wide range of predictive methods. For brevity, here we illustrate it using only two: LASSO and random forest.</p></div></div><p>The code follows the same structure as the other simulations:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/16-09-mlcm.R"</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>mlcm_results <span class="ot">&lt;-</span> <span class="fu">run_mlcm_simulation</span>(<span class="at">seed =</span> <span class="dv">123</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Before estimating 2020 excess mortality, the script performs a placebo validation exercise. It trains and tunes the candidate models on ordinary years up to 2018 and asks how well they predict mortality in 2019, an ordinary year with no pandemic by construction. The best-performing ML model in this placebo year is then re-estimated using all available pre-pandemic years and used to predict the no-pandemic 2020 counterfactual.</p>
@@ -2826,8 +2839,8 @@ Table&nbsp;16.16: Area-level estimates in the ideal MLCM simulation
 </div>
 </figure>
 </div>
-<p>Averaging across municipalities with equal weights, the true simulated excess mortality is 7.920 deaths per 10,000 inhabitants, while MLCM estimates 8.172. These quantities describe the effect for the average municipality, not the population-weighted national excess-mortality rate.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;The population-weighted national excess-mortality rate would require weighting each municipality by its population, or aggregating deaths and population directly.</p></div></div></section>
+<p>Averaging across municipalities with equal weights, the true simulated excess mortality is 7.920 deaths per 10,000 inhabitants, while MLCM estimates 8.172. These quantities describe the effect for the average municipality, not the population-weighted national excess-mortality rate.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;The population-weighted national excess-mortality rate would require weighting each municipality by its population, or aggregating deaths and population directly.</p></div></div></section>
 <section id="a-failure-another-shock-affects-recorded-mortality" class="level3" data-number="16.9.4">
 <h3 data-number="16.9.4" class="anchored" data-anchor-id="a-failure-another-shock-affects-recorded-mortality"><span class="header-section-number">16.9.4</span> A failure: another shock affects recorded mortality</h3>
 <p>We now introduce a failure scenario. The pandemic effect is unchanged, but in 2020 there is also a non-pandemic reporting shock: recorded mortality increases by one death per 10,000 inhabitants in the Center and by three deaths per 10,000 inhabitants in the South and Islands. This shock is not caused by the pandemic, but it appears in the observed outcome.</p>
