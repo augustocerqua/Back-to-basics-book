@@ -23,7 +23,7 @@ lamp(0xffbb60,2.4,-5,-3,-5);
 const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>clamp(x)**2*(3-2*clamp(x));
 const tau=Math.PI*2;
-const gold='#ecc078', mint='#7fe0d0', ivory='#fff4df';
+const gold='#955819', teal='#00716e', ink='#142d40';
 function layer(w=W,h=H) {
   const el=document.createElement('canvas');
   el.width=w*S; el.height=h*S;
@@ -52,40 +52,36 @@ function star(ctx,x,y,r,color) {
   ctx.fillStyle=color;
   ctx.fill();
 }
-function type(ctx,txt,x,y,font,color=ivory,width=620) {
+function type(ctx,txt,x,y,font,color=ink,width=620) {
   ctx.fillStyle=color;ctx.font=font;ctx.fillText(txt,x,y,width);
 }
 
 // Engraved construction lines and a faint, full-size tracing behind the moving parts.
 function makePlate() {
   const bg=layer();
-  bg.fillStyle='#0b1c2c';bg.fillRect(0,0,W,H);
+  bg.fillStyle='#ffffff';bg.fillRect(0,0,W,H);
   bg.save();
   bg.translate(center,540);
-  const light=bg.createRadialGradient(0,0,45,0,0,678);
-  light.addColorStop(0,'#1d4b56');
-  light.addColorStop(.58,'#123243');
-  light.addColorStop(1,'#0b1c2c');
-  bg.fillStyle=light;bg.fillRect(-720,-540,1140,1080);
+  circle(bg,0,0,359,'#edf6f5');
   bg.beginPath();bg.arc(0,0,359,0,tau);bg.clip();
   for(let i=-12;i<=12;i++){
     const t=i*30;
-    line(bg,[[t,-360],[t,360]],'#8acfc919',.85);
-    line(bg,[[-360,t],[360,t]],'#8acfc919',.85);
+    line(bg,[[t,-360],[t,360]],'#d6e8e7',.85);
+    line(bg,[[-360,t],[360,t]],'#d6e8e7',.85);
   }
   bg.restore();
   bg.save(); bg.translate(center,540);
-  for (const r of [300,358,366]) circle(bg,0,0,r,r===358?'#d7c08a80':'#6aa8a665',1.25);
+  for (const r of [300,358,366]) circle(bg,0,0,r,r===358?'#c3a268':'#a7c7c6',1.25);
   bg.setLineDash([6,9]);
-  for(const r of [234,320]) circle(bg,0,0,r,'#82c4be75',1);
-  line(bg,[[0,-514],[0,514]],'#e4cd9766',1);
+  for(const r of [234,320]) circle(bg,0,0,r,'#9cc3c2',1);
+  line(bg,[[0,-514],[0,514]],'#c5b58c',1);
   for(const y of [-257,0,132,296]){
     const x=Math.sqrt(366**2-y**2)+25;
-    line(bg,[[-x,y],[x,y]],'#a4c7b869',1);
+    line(bg,[[-x,y],[x,y]],'#adcac8',1);
   }
   bg.setLineDash([]);
   for(let i=0;i<144;i++){
-    line(bg,[[0,357],[0,i%6?351:341]],i%6?'#74b9bc95':'#f1c379cd',i%6?1:2);
+    line(bg,[[0,357],[0,i%6?351:341]],i%6?'#80aaa9':'#b4843e',i%6?1:2);
     if(!(i%18)) star(bg,0,362,13,gold);
     bg.rotate(tau/144);
   }
@@ -105,8 +101,8 @@ function makePlate() {
     const k=i/4, value=mask[k];
     const edge=Math.max(Math.abs(value-mask[k-S]),Math.abs(value-mask[k+S]),
       Math.abs(value-mask[k-stride/4*S]),Math.abs(value-mask[k+stride/4*S]));
-    px[i]=118;px[i+1]=209;px[i+2]=209;
-    px[i+3]=Math.min(134,edge*.76+value*.16);
+    px[i]=33;px[i+1]=105;px[i+2]=115;
+    px[i+3]=Math.min(104,edge*.54+value*.13);
   }
   ghost.putImageData(pic,0,0);
   bg.drawImage(ghost.canvas,center-402,0,804,H);
@@ -115,10 +111,10 @@ function makePlate() {
   type(bg,'Back to Basics',76,119,'italic 48px Georgia',gold);
   line(bg,[[411,104],[612,104]],'#caa464',1.5);
   star(bg,626,104,11,gold);
-  type(bg,'The Backbone',72,233,'bold 84px Georgia',ivory,579);
-  type(bg,'of Impact Evaluation',74,314,'62px Georgia',ivory,578);
+  type(bg,'The Backbone',72,233,'bold 84px Georgia',ink,579);
+  type(bg,'of Impact Evaluation',74,314,'62px Georgia',ink,578);
   type(bg,'Methods',73,394,'73px Georgia');
-  type(bg,'Augusto Cerqua',76,996,'42px Georgia',ivory);
+  type(bg,'Augusto Cerqua',76,996,'42px Georgia');
   return bg.canvas;
 }
 const plate=makePlate();
@@ -139,17 +135,17 @@ function paths(t) {
   const past=[[86,879],[141,857],[192,864],fork];
   const high=[fork,[315,818],[380,829],[444,790],[505,770]];
   const low=[fork,[315,852],[380,877],[444,876],[505,895]];
-  line(c,past,'#a4bbc2',3);
-  for(const p of past) circle(c,...p,5,ivory);
+  line(c,past,'#637c89',3);
+  for(const p of past) circle(c,...p,5,ink);
   c.setLineDash([9,11]);
   line(c,low,gold,3);
   c.setLineDash([]);
-  line(c,high,mint,4);
-  for(const p of high.slice(1)) circle(c,...p,5,mint);
-  circle(c,...fork,11,ivory,2);
+  line(c,high,teal,4);
+  for(const p of high.slice(1)) circle(c,...p,5,teal);
+  circle(c,...fork,11,ink,2);
   circle(c,...low.at(-1),7,gold,3);
-  circle(c,...high.at(-1),8,mint);
-  type(c,'Y(1)',531,783,'italic 39px Georgia',mint);
+  circle(c,...high.at(-1),8,teal);
+  type(c,'Y(1)',531,783,'italic 39px Georgia',teal);
   type(c,'Y(0)',531,908,'italic 39px Georgia',gold);
   // Follow the observed path once per cycle, then illuminate both possibilities.
   const phase=clamp(t/15.8)*7;
@@ -157,7 +153,7 @@ function paths(t) {
   const pts=past.concat(high.slice(1));
   const [x,y]=pts[i].map((v,j)=>v+(pts[i+1][j]-v)*u);
   c.globalAlpha=smooth(t/.5)*(1-smooth((t-19.2)/.8));
-  circle(c,x,y,13,mint,2);
+  circle(c,x,y,13,teal,2);
   if(t>15.8){
     c.globalAlpha*=smooth((t-15.8)/.45);
     circle(c,...low.at(-1),15,gold,2);
@@ -172,14 +168,14 @@ function editorial(t){
   const fade=(n===0?1:smooth((t-start)/.24))*smooth((next-t)/.24);
   for(let i=0;i<phases.length;i++) {
     const x=80+i*94;
-    line(c,[[x,489],[x+81,489]],i<=n?gold:'#37515f',4);
+    line(c,[[x,489],[x+81,489]],i<=n?gold:'#cddcdc',4);
   }
   c.save();
   c.globalAlpha=fade;
   c.translate(0,8*(1-fade));
-  type(c,title,74,588,'bold 56px Georgia',mint,578);
-  type(c,a,76,659,'38px Calibri, Arial',ivory,566);
-  type(c,b,76,707,'38px Calibri, Arial',ivory,566);
+  type(c,title,74,588,'bold 56px Georgia',teal,578);
+  type(c,a,76,659,'38px Calibri, Arial',ink,566);
+  type(c,b,76,707,'38px Calibri, Arial',ink,566);
   c.restore();
   paths(t);
 }
@@ -204,6 +200,10 @@ window.renderAt=function(t) {
   c.drawImage(plate,0,0,W,H);
   editorial(t);
   c.save();
+  // Separate the light enamel from the white page, including at the feet.
+  c.shadowColor='#193b4a55';
+  c.shadowBlur=6*scale;
+  c.shadowOffsetY=3*scale;
   c.drawImage(renderer.domElement,center-402,0,804,H);
   if(t===0) opening.drawImage(canvas,0,0,W,H);
   if(finish>0) {

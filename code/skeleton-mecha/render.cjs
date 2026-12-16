@@ -36,22 +36,28 @@ async function main(){
   page.on('pageerror',e=>console.error('PAGE ERROR',e));
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.waitForFunction(()=>window.ready,null,{timeout:60000});
+  // Count dark detail on the illustration side, not the white page or the title.
+  const checkFrame=async (t,width)=>{
+   const check=await page.evaluate(t=>{
+    const stats=window.renderAt(t);
+    const canvas=document.querySelector('#film');
+    const ctx=canvas.getContext('2d');
+    const pixels=ctx.getImageData(730,20,630,1040).data;
+    let detail=0;
+    for(let i=0;i<pixels.length;i+=4) if(pixels[i+1]<130)detail++;
+    return {...stats,width:canvas.clientWidth,detail};
+   },t);
+   if(check.width!==width||check.detail<1000)throw new Error('Empty or clipped canvas at '+t);
+   return check;
+  };
   const times=[1.7,4.5,7.4,10.8,13,18];
-  for(const t of times){console.log('CHECK',t,await page.evaluate(t=>window.renderAt(t),t));await page.screenshot({path:path.join(cache,`preview-${t}.png`)});}
+  for(const t of times){console.log('CHECK',t,await checkFrame(t,1440));await page.screenshot({path:path.join(cache,`preview-${t}.png`)});}
   const tiles=await Promise.all(times.map(async(t,i)=>({input:await sharp(path.join(cache,`preview-${t}.png`)).resize(480,360).toBuffer(),left:i%3*480,top:Math.floor(i/3)*360})));
   await sharp({create:{width:1440,height:720,channels:3,background:'#ffffff'}}).composite(tiles).png().toFile(path.join(cache,'contact-sheet.png'));
   await page.setViewportSize({width:390,height:844});
   const film=page.locator('#film');
   for(const t of [0,11.8,18]){
-   const check=await page.evaluate(t=>{
-    window.renderAt(t);
-    const canvas=document.querySelector('#film');
-    const pixels=canvas.getContext('2d').getImageData(730,20,630,1040).data;
-    let light=0;
-    for(let i=0;i<pixels.length;i+=4) if(pixels[i]>155)light++;
-    return {width:canvas.clientWidth,light};
-   },t);
-   if(check.width!==390||check.light<2500)throw new Error('Empty or clipped canvas');
+   console.log('CHECK',t,await checkFrame(t,390));
    await film.screenshot({path:path.join(cache,`mobile-${t}.png`)});
   }
   await page.setViewportSize({width:1440,height:1080});
