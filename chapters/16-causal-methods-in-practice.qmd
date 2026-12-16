@@ -877,9 +877,10 @@ The generated datasets are available as [`iv_vietnam_draft_ideal.csv`](../data/s
 
 ### A stylized merit-scholarship setting
 
-This simulation is inspired by the original regression-discontinuity study of Thistlethwaite and Campbell [-@thistlethwaite1960]. Their design exploited a rule under which students received a merit award when their test score crossed a known threshold. Students just below and just above the cutoff were expected to be very similar, but only those above it received the award.
+This simulation is inspired by the original RD study of Thistlethwaite and Campbell [-@thistlethwaite1960]. Their design exploited a rule under which students received a merit award when their test score crossed a known threshold. Students just below and just above the cutoff were expected to be very similar, but only those above it received the award.
 
-Our stylized version contains 10,000 scholarship candidates. Let $S_i$ denote the test score measured relative to the award threshold, so the cutoff is normalized to zero. Scholarship receipt is determined by the sharp assignment rule
+Our stylized version contains 10,000 scholarship candidates. 
+Let $S_i$ denote the test score measured relative to the award threshold, so the cutoff is normalized to zero.^[This normalization is obtained by subtracting the cutoff from each pupil's original test score. For example, if the award threshold is 80 points, a score of 85 becomes $S_i=5$, while a score of 77 becomes $S_i=-3$. This transformation changes neither the ranking of pupils nor their distance from the cutoff; it simply makes the threshold easier to interpret.] Scholarship receipt is determined by the sharp assignment rule
 
 $$
 D_i
@@ -957,7 +958,7 @@ density_test <- rddensity::rddensity(X = failure_data$recorded_test_score,
   c = 0)
 ```
 
-Panel C shows that the score distribution is smooth in the ideal setting. In the failure setting, candidates disappear from the interval just below zero and bunch immediately above it. The formal density test strongly rejects continuity.
+Panel C shows that the score distribution is smooth in the ideal setting. In the failure setting, candidates almost disappear from the interval just below zero and bunch immediately above it. The formal density test strongly rejects continuity.
 
 Predetermined covariates provide a second diagnostic. A valid sharp RD should not generally produce a discontinuity in characteristics determined before treatment. Because this is a simulation, we can apply the same local RD estimator to latent motivation, even though this variable would normally be unobserved. The results are summarized in @tbl-rdd-manipulation-diagnostics.
 
@@ -983,7 +984,7 @@ Density and covariate checks are important diagnostics for assessing the credibi
 
 - A sharp treatment rule is not sufficient for a valid sharp RD design.
 - Identification requires potential outcomes to evolve continuously at the cutoff in the absence of treatment.
-- Even a small manipulated share can be consequential when sorting is concentrated close to the threshold.
+- Even if only a small proportion of units manipulate their scores, the resulting bias in RD estimates can be substantial.
 - Narrower bandwidths do not repair manipulation occurring at the cutoff itself.
 - Density and predetermined-covariate checks are key diagnostics.
 - The RD estimate remains local: it identifies the scholarship effect for candidates at the cutoff, not necessarily for candidates with very different test scores.
@@ -998,7 +999,7 @@ The emergence of an internationally successful athlete may change how children p
 
 These examples suggest interesting causal questions, but they do not by themselves establish causal effects. Participation may already have been increasing before the athlete became successful, and other changes in facilities, funding, or national sporting culture may occur at the same time.
 
-Our simulation focuses on **Slovenia and youth cycling**. Slovenia is the only treated country, and the outcome is the number of new cycling-club registrations per 1,000 children. The observation period runs from 2008 to 2024. We treat 2019 as the year in which the emergence of a Slovenian cycling star begins to affect the visibility of the sport. The exact timing, outcome values, and treatment effects are entirely simulated and should not be interpreted as empirical estimates of Pogačar's impact.
+Our simulation focuses on **Slovenia and youth cycling**. Slovenia is the only treated country, and the outcome is the number of new cycling-club registrations per 1,000 children. The observation period runs from 2008 to 2024. We treat 2019 as the year in which the emergence of a Slovenian cycling star begins to affect the visibility of the sport. The exact timing, outcome values, and treatment effects are entirely simulated.
 
 The counterfactual question is:
 
@@ -1008,9 +1009,9 @@ Because there is only one treated country, a conventional comparison based on av
 
 ### Choosing a credible donor pool
 
-We deliberately restrict the donor pool to seven European countries with relatively small populations: Croatia, Estonia, Latvia, Lithuania, Slovakia, Finland, and Ireland. This restriction illustrates an important design choice. Countries on the same continent may share institutional, economic, and sporting environments, while population size may influence the number and organization of sports clubs. Large countries and established cycling powers, such as France, Italy, Spain, Belgium, or the Netherlands, may be less credible comparisons for Slovenia even if some combination of them improves the numerical fit.
+We deliberately restrict the donor pool to seven European countries with relatively small populations: Croatia, Estonia, Latvia, Lithuania, Slovakia, Finland, and Ireland. This restriction illustrates an important design choice. Countries on the same continent may share institutional, economic, and sporting environments, while population size may influence the number and organization of sports clubs. Large countries or established cycling powers, such as France, Italy, Spain, Belgium, and the Netherlands, may be less credible comparison units for Slovenia, even if including them improves the pre-treatment fit.
 
-A smaller donor pool can reduce the risk that SCM obtains a good pre-treatment fit by combining substantively unrelated countries. However, excessive restriction can also remove units needed to reproduce the treated country. The donor pool should therefore be selected using contextual knowledge and pre-treatment information, not by searching for the collection of countries that produces the preferred post-treatment result.
+Restricting the donor pool can reduce the risk of achieving a good pre-treatment fit by combining countries that are not substantively comparable to the treated country. However, an overly restrictive donor pool may exclude countries that are useful for constructing a credible synthetic control. The selection of donor countries should therefore be guided by contextual knowledge and pre-treatment information, rather than by a search for the combination of countries that yields the desired treatment effect estimate.
 
 <!--::: {.callout-note appearance="simple"}
 ### Why restrict the donor pool before estimation?
@@ -1132,9 +1133,8 @@ Remaining inside the envelope in every individual year is necessary but not suff
 
 - SCM is useful when one aggregate unit is treated and no single untreated unit provides an adequate comparison.
 - The donor pool should be restricted using substantive criteria such as geography, population size, institutional comparability, and the absence of contaminating shocks.
-- A smaller donor pool can improve credibility but may also remove the support required to reproduce the treated unit.
+- Restricting the donor pool can improve the credibility of the comparison but may also exclude units that are essential for reproducing the treated unit's pre-treatment characteristics and outcomes.
 - Good pre-treatment fit is a prerequisite for interpreting post-treatment gaps causally.
-- Non-negative weights that sum to one prevent extrapolation outside the donor convex hull.
 - The SCM algorithm can return weights even when the resulting synthetic control is not credible.
 - In a failure setting, the post-treatment gap may combine a genuine causal effect with continuation of an unmatched pre-treatment trajectory.
 
