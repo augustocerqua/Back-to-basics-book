@@ -567,10 +567,22 @@ window.Quarto = {
   </ul></li>
   <li><a href="#interpreting-iv-estimates" id="toc-interpreting-iv-estimates" class="nav-link" data-scroll-target="#interpreting-iv-estimates"><span class="header-section-number">8.8</span> Interpreting IV Estimates</a></li>
   <li><a href="#practical-concerns-in-applied-iv-work" id="toc-practical-concerns-in-applied-iv-work" class="nav-link" data-scroll-target="#practical-concerns-in-applied-iv-work"><span class="header-section-number">8.9</span> Practical Concerns in Applied IV Work</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.10</span> Summary</a></li>
+  <li><a href="#identification-and-estimation-in-iv" id="toc-identification-and-estimation-in-iv" class="nav-link" data-scroll-target="#identification-and-estimation-in-iv"><span class="header-section-number">8.10</span> Identification and Estimation in IV</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/augustocerqua/Back-to-basics-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<div class="book-purchase-box">
+  <div class="book-purchase-title">Get the book</div>
+  <a href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <img src="../images/book_cover_v3.png" alt="The Backbone of Impact Evaluation Methods book cover">
+  </a>
+  <a class="book-purchase-button" href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF Edition
+  </a>
+  <div class="book-purchase-caption">Available on Leanpub</div>
+</div>
+
+</div></div></div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
 
@@ -1024,12 +1036,12 @@ E[D_i\mid Z_i=1] - E[D_i\mid Z_i=0]
 </div>
 </div>
 </section>
-<section id="summary" class="level2" data-number="8.10">
-<h2 data-number="8.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.10</span> Summary</h2>
-<p>IV estimates causal effects using variation in treatment induced by an instrument that affects the outcome only through treatment and satisfies the other identifying assumptions.</p>
-<p>The <strong>2SLS estimator</strong> implements this approach by first predicting treatment using the instrument and then using these predicted values to estimate its effect on the outcome.</p>
-<p>With binary instruments and treatments, IV identifies the <strong>LATE for compliers</strong> under the appropriate assumptions. More generally, its causal interpretation depends on which units respond to the instrument and how their treatment changes.</p>
-<p>Let me conclude by stressing that a valid instrument must satisfy the <strong>exclusion restriction</strong>: it must affect the outcome only through treatment. In practice, this condition is often difficult to justify, as variables that influence treatment may also affect outcomes through other channels. Researchers should therefore carefully examine these alternative explanations and provide convincing theoretical and institutional arguments for the exclusion restriction, rather than relying solely on the instrument’s ability to predict treatment.</p>
+<section id="identification-and-estimation-in-iv" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="identification-and-estimation-in-iv"><span class="header-section-number">8.10</span> Identification and Estimation in IV</h2>
+<p><strong>Causal estimand.</strong> In the Vietnam draft lottery example, how did military service affect later earnings among men who would serve if draft-eligible but would not serve otherwise? This is the <strong>local average treatment effect (LATE)</strong> for compliers. It need not equal the average effect for all veterans.</p>
+<p><strong>Identification.</strong> We compare men by draft eligibility, not by whether they served. Suppose eligibility was as good as randomly assigned, induced some men to serve, deterred no one from serving, and affected earnings only through military service. Under these assumptions, eligibility changes earnings only for compliers. The difference in service rates identifies their share of the population. Dividing the difference in mean earnings by that share recovers the average effect of service for compliers, even though we cannot tell who they are individually.</p>
+<p><strong>Estimation.</strong> In the illustrative sample, draft-eligible men earn $1,875 less on average than ineligible men (<strong>reduced form</strong>). The share who served is 50% versus 12.5%, a difference of 0.375 (<strong>first stage</strong>). The <strong>Wald estimate</strong> is therefore <span class="math inline">\(-1{,}875/0.375=-5{,}000\)</span> dollars. With this single binary instrument and no covariates, two-stage least squares gives the same estimate.</p>
+<p><strong>A strong first stage does not establish the exclusion restriction.</strong> If draft eligibility also encouraged some men to stay in school to avoid the draft, their earnings could change even if they never served.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

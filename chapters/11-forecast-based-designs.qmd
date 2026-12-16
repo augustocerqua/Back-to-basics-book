@@ -371,10 +371,12 @@ The causal effect is therefore inferred from whether the treated series changes 
 This advantage depends on the choice of controls. The control series should have comparable pre-intervention dynamics, should be exposed to the same relevant external shocks, and should not itself be affected by the intervention. A poorly chosen control can weaken rather than strengthen the design.
 :::
 
-## Summary
+## Identification and Estimation in FBCMs
 
-FBCMs provide a valuable alternative to CBCMs, especially when no credible control group exists. Instead of comparing treated and untreated units, they compare observed post-treatment outcomes with predicted untreated outcomes.
+**Causal estimand.** How did the national workplace-safety reform affect monthly accident rates across all firms over the post-reform period? We target the **average treatment effect (ATE)** for the population of firms, averaged over the post-reform months. Because the reform covered every firm in this population, the ATE and the ATT coincide. We give each firm equal weight, so a small workshop counts as much as a large factory.
 
-The simplest versions use mean, naive, or drift forecasts. More sophisticated approaches include ITS designs and the MLCM.
+**Identification.** All firms faced the new regulation at the same time. With no untreated firms for comparison, we turn to each firm's own history. We assume that firms did not change their behavior in anticipation of the reform and that, without it, past patterns such as seasonal fluctuations would still describe the **expected accident rate**. We also need to account for any unrelated changes that could systematically shift accident rates after the reform.
 
-The strength of these methods is that they can be applied in settings where standard comparison-based methods fail, especially when no credible untreated group is available. Their weakness is that causal interpretation relies heavily on the credibility of the forecasted counterfactual. The key question is therefore whether the model can accurately learn the untreated outcome dynamics from pre-treatment data and extrapolate them into the post-treatment period.
+**Estimation.** In the illustration, we fit a separate **time-series regression** by ordinary least squares for each firm, using only pre-reform data. The model includes a linear time trend and cycles that repeat every 12 and 24 months. We extend these patterns beyond the reform date to forecast each firm's accident rate without the reform. At month 12, Firm 5 records 7.29 accidents per 1,000 workers against a forecast of 9.16. The estimated gap is $7.29-9.16=-1.87$. Averaging the monthly gaps for Firm 5 gives $-1.76$. Averaging the firm-level estimates gives $-1.80$ accidents per 1,000 workers per month.
+
+**A forecast error need not be a policy effect.** Suppose a separate reporting rule introduced six months later allowed firms to stop reporting minor injuries. Even a model that predicted past accident rates accurately could mistake a fall in reporting for an improvement in safety.

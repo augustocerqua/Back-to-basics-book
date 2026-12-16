@@ -447,13 +447,15 @@ The method still requires assumptions: limited carryover, no interference, and c
 An example is the study by Acemoglu, Naidu, Restrepo, and Robinson on the effect of democracy on economic growth, which uses panel methods including matching DiD-style comparisons [@acemoglu2019].
 -->
 
-## Summary
+## Identification and Estimation in DiD
 
-DiD estimates the ATT by comparing changes in average outcomes over time between treated and control groups.
+**Causal estimand.** In the basic two-group, two-period design, we want to know how much the policy changed the treated group's average outcome in the post-treatment period. This is the **average treatment effect on the treated (ATT)**.
 
-Its main strength is that it accounts for persistent differences between groups and shocks that affect both groups in the same way. Its main limitation is that it relies on the **parallel trends assumption**, which requires that, in the absence of treatment, the average outcomes of treated and control groups would have changed by the same amount over time. Crucially, this assumption cannot be tested directly.
+**Identification.** The groups can start at different levels. What we borrow from the control group is the **change** in its average outcome. Under **parallel trends**, the treated group would have experienced the same average change without the policy. If the policy has no effect before it begins and does not affect the control group, we can recover the treated group's counterfactual mean by adding the control group's change to the treated group's pre-treatment mean.
 
-In the simple two-group, two-period setting, DiD is transparent and intuitive. In more complex settings with staggered treatment adoption and heterogeneous treatment effects, additional challenges arise, requiring more sophisticated estimators, as discussed in the next chapter.
+**Estimation.** In our example, the control group's mean rises from 5 to 8. Adding this increase of 3 to the treated group's initial mean of 10 gives an estimated counterfactual of 13. The observed mean is 17, so the DiD estimate is $17-13=4$. We can also use **ordinary least squares (OLS)** to regress $Y_{it}$ on a constant, a treated-group indicator $D_i$, a post-treatment indicator $Post_t$, and their interaction $D_i \times Post_t$. In this two-group, two-period model, the estimated interaction coefficient is exactly the difference between the two changes: $(17-10)-(8-5)=4$.
+
+**Why use 3 as the counterfactual increase?** That choice rests on the parallel trends assumption. Suppose instead that the treated group's mean would have risen by 5 without the policy. The true effect would then be $17-(10+5)=2$, but the DiD estimate would still be 4, even if we used a regression.
 
 ::: {.callout-note appearance="simple"}
 ## Software packages

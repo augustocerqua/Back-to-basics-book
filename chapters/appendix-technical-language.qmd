@@ -7,7 +7,7 @@ The aim is practical. A reader should be able to return to this appendix wheneve
 ::: {.callout-note appearance="simple"}
 ## How to use this appendix
 
-It is not necessary to read every section before starting the book. The appendix can be used as a reference. The final glossary provides short definitions, while the preceding sections explain the most important concepts more carefully and with examples.
+Start with the [brief glossary](#brief-glossary) for a quick definition or [the notation table](#reading-common-notation) to decode a formula. For a worked example, turn to the section on the relevant [research design](#terms-linked-to-specific-designs).
 :::
 
 ## Units, observations, and variables
@@ -28,7 +28,7 @@ If we study workplace accidents among all manufacturing firms in Brazil but obse
 
 How the sample is selected matters. If the 2,000 firms are randomly sampled from the population, the sample is more likely to be representative of Brazilian manufacturing firms as a whole. If, instead, the sample includes only large firms, firms in specific regions, or firms that voluntarily report information, the sample may differ systematically from the population.
 
-This distinction matters for external validity. An effect estimated in a particular sample does not necessarily apply to every unit in the broader population. The more selective the sample is, the more careful we should be when generalizing the results.
+**Internal validity** concerns whether the study credibly estimates the effect for the units and setting it studies. **External validity** concerns whether the findings extend to other populations or settings. Randomly assigning treatment among volunteers can make the comparison credible without making those volunteers representative of all eligible firms.
 
 ### Variables
 
@@ -37,11 +37,13 @@ A **variable** is a characteristic that can take different values across units o
 Variables can be:
 
 - **binary**, taking two values, such as treated or untreated;
-- **categorical**, assigning units to categories, such as region or industry;
-- **discrete**, taking countable numerical values, such as the number of accidents;
-- **continuous**, taking many possible numerical values, such as income or pollution intensity.
+- **categorical**, indicating membership in a group, such as a region or industry;
+- **discrete**, taking values that can be counted, such as the number of accidents;
+- **continuous**, able in principle to take any value in an interval, such as the concentration of a pollutant.
 
-A variable is called a **random variable** when its value depends on chance or uncertainty. For example, the income of a randomly selected individual, the number of workplace accidents in a firm, or a student’s test score can all be treated as random variables because their values are not known before observation.
+These labels can overlap. A binary variable is also categorical. An **indicator** or **dummy variable** takes the value 1 when a condition holds and 0 otherwise.
+
+A **random variable** assigns a numerical value to each possible outcome of a random process. For example, before we randomly select a firm, its number of recorded accidents is a random variable, even if the records for every firm are already complete.
 
 ### Outcome or dependent variable
 
@@ -73,9 +75,9 @@ In causal analysis, covariates should generally be measured before treatment. Co
 
 ### Confounders
 
-A **confounder** is a pre-treatment variable associated with both treatment assignment and potential outcomes. Confounders can make treated and untreated units systematically different even before treatment.
+A **confounder** is a pre-treatment factor that can distort a causal comparison because it influences both treatment and the outcome. An association with both variables is a useful clue, but by itself does not establish that a variable is a confounder.
 
-Suppose speed cameras are installed on roads with high pre-policy accident rates. Previous accidents affect the probability of receiving a camera and predict future accidents. Previous accidents are therefore a confounder of the relationship between cameras and post-policy accidents.
+Suppose authorities are more likely to install speed cameras on busy roads. Heavy traffic also increases the number of accidents a road would experience without a camera. If we ignore traffic volume, we may mistake the higher underlying risk on busy roads for an effect of the cameras.
 
 An **observed confounder** is measured in the data and can potentially be adjusted for. An **unobserved confounder** is not measured and may continue to bias the analysis.
 
@@ -97,7 +99,7 @@ Here, $N$ is the total number of observed units. The symbol $\bar{Y}$ is read as
 
 The **expected value** is the population counterpart of an average and is denoted by $E[Y]$. It represents the long-run or probability-weighted average value of a random variable.
 
-An expected value is not necessarily a value that any individual unit will experience. If half of the firms have zero accidents and half have one accident, the expected number of accidents is 0.5, even though no firm necessarily records exactly half an accident.
+An expected value need not be a possible observation. If half of the firms have zero accidents and half have one, a randomly selected firm has an expected accident count of 0.5. No firm records half an accident.
 
 In causal inference,
 
@@ -135,27 +137,37 @@ is the average outcome among units whose covariates take the value $x$. When $X_
 
 ### Weighted average
 
-A **weighted average** gives different importance to different observations. If the weights are $w_i$ and sum to one, the weighted average is
+A **weighted average** lets observations contribute in different proportions. For non-negative weights $w_i$ that sum to one, it is
 
 $$
 \sum_{i=1}^{N} w_iY_i.
 $$
 
-Matching, weighting, and synthetic control methods use weights to construct a comparison group or counterfactual that better resembles the treated units.
+Suppose a small firm has 10 accidents per 1,000 workers and a large firm has 2. Giving the firms equal weight yields $(10+2)/2=6$. If the large firm employs 90% of all workers, weighting by employment yields $0.1(10)+0.9(2)=2.8$. The first number describes the average firm; the second is the accident rate across all workers.
 
 ### Distribution
 
-The **distribution** of a variable describes which values it can take and how frequently or probably those values occur. Two groups may have the same mean but very different distributions.
+The **distribution** of a variable describes how its values are spread across possible outcomes. For instance, it tells us the proportion of incomes that fall in a given range. Two groups may have the same mean but very different distributions.
 
 For example, two regions may have the same average income even though one has little inequality and the other contains many low-income and high-income households.
 
 ### Variance and standard deviation
 
-The **variance** measures how dispersed values are around their mean. The **standard deviation** is the square root of the variance and is expressed in the same units as the original variable.
+The **variance** of a random variable is the expected squared distance from its mean. The **standard deviation** is the square root of the variance and is expressed in the same units as the original variable.
 
 A small standard deviation means that observations are concentrated near the mean. A large standard deviation means that they are more dispersed.
 
-Standardized outcomes are often expressed in standard-deviation units. An estimated effect of $-0.5$ standard deviations means that treatment reduced the outcome by half of the outcome's reference standard deviation.
+Standardizing puts different measures on a common scale. If the reference standard deviation of test scores is 8 points, an estimated effect of $-0.5$ standard deviations corresponds to $-4$ points.
+
+### Covariance, correlation, and independence
+
+**Covariance** measures whether two variables tend to be above or below their respective means together. A positive covariance indicates that they tend to move in the same direction. **Correlation** divides the covariance by the product of the two standard deviations. When both standard deviations are positive, the correlation lies between $-1$ and $1$.
+
+**Statistical independence** means that learning one variable's value tells us nothing about the distribution of the other. Zero correlation is a weaker condition. Suppose $X$ is equally likely to be $-1$, 0, or 1, and $Y=X^2$. The positive and negative values of $X$ cancel in the covariance, so the correlation is zero. Yet knowing $X$ tells us $Y$ exactly.
+
+### Percentages and percentage points
+
+A rise in participation from 20% to 25% is an increase of **5 percentage points**. Relative to the initial rate, it is a **25% increase**: $(25-20)/20=0.25$. When a regression uses a binary outcome coded 0 or 1, a difference in predicted probabilities of 0.05 means five percentage points.
 
 ## The linear regression model
 
@@ -189,11 +201,13 @@ $$
 
 A hat indicates an estimated or predicted quantity. The theoretical term $u_i$ is usually called the **error term**, although it does not necessarily represent a mistake. It collects all determinants of $Y_i$ that are not explicitly captured by the explanatory variable $X_i$ included in the model, together with any random variation.
 
-Its estimated counterpart, $\widehat{u}_i$, is called the **residual**. It is the observed prediction error for unit $i$, calculated as the difference between the observed and predicted outcome:
+For observations used to fit the model, the **residual** $\widehat{u}_i$ is the observed outcome minus its fitted value:
 
 $$
 \widehat{u}_i = Y_i-\widehat{Y}_i.
 $$
+
+We can also **residualize** a variable before using it in another regression. In [Chapter 8](08-instrumental-variables.qmd), $\widetilde{D}_i$ is the part of treatment left after regressing $D_i$ on the controls. Removing the variation explained by those controls does not rule out confounding by other factors.
 
 ### Ordinary least squares
 
@@ -205,7 +219,7 @@ $$
 
 Squaring prevents positive and negative residuals from cancelling one another and gives relatively more importance to large prediction errors.
 
-When the model can be estimated, OLS produces the linear fit that minimizes the sum of squared residuals. This does not mean that the relationship is causal or that the model is substantively credible.
+With a constant and a single binary regressor $D_i$, OLS gives a particularly simple result. The intercept is the sample mean for $D_i=0$. The coefficient on $D_i$ is the **difference in means (DIM)**: the mean for $D_i=1$ minus the mean for $D_i=0$. This arithmetic holds even when the comparison is not causal.
 
 ### Multiple regression and holding variables constant
 
@@ -245,25 +259,29 @@ Changing the set of control variables can change a coefficient because it change
 
 ### Functional form, nonlinearities, and interactions
 
-The **functional form** describes the mathematical relationship imposed between variables. A basic linear model assumes that a one-unit change in $X$ has the same marginal association with $Y$ at every value of $X$.
+The **functional form** describes the mathematical relationship a model allows. In $Y_i=\alpha+\beta X_i+u_i$, the fitted line has a constant slope. Adding $X_i^2$ allows the slope to change with $X_i$. The model is still a linear regression because the unknown coefficients enter linearly.
 
-This may be too restrictive. The relationship may be curved, may flatten at high values, or may differ across groups. Researchers can allow for **nonlinearities** by including transformations such as $X^2$, logarithms, splines, or non-parametric estimators.
+An **interaction term** lets the association with one variable depend on another. In the basic DiD regression, the coefficient on $D_i\times Post_t$ measures how much more the treated group's mean changed than the control group's mean. Whether this difference is causal depends on the design.
 
-An **interaction term** allows the relationship between one variable and the outcome to depend on another variable. For example, an interaction between treatment and age allows the treatment effect to differ between younger and older individuals.
+### Parametric, non-parametric, and semiparametric models
+
+A **parametric** model specifies a shape using a fixed number of coefficients, such as a straight line. A **non-parametric** method lets the shape adapt to the data. For example, fitting lines locally near a cutoff need not impose one straight line over the entire range of scores.
+
+A **semiparametric** model combines the two ideas. The **partially linear model** in [Chapter 15](15-miscellanea.qmd) uses a single coefficient for treatment but allows the outcome to depend flexibly on the other covariates.
 
 ### Fixed effects
 
 **Fixed effects** are sets of indicator variables used to absorb systematic differences across units or time periods.
 
-Unit fixed effects control for characteristics of each unit that do not change over time. Time fixed effects control for shocks that affect all units in a given period.
+Unit fixed effects absorb persistent differences in outcome levels across units. Time fixed effects absorb changes in the outcome common to all units in a given period.
 
-In panel-data models, unit and time fixed effects are often included together. They do not automatically solve all confounding problems. In particular, they do not remove unobserved factors that change over time differently across units.
+A **two-way fixed effects (TWFE)** model includes both. It does not automatically account for shocks that affect different units differently over time. Nor does it guarantee that each treated group is compared only with untreated units.
 
 ## Common data structures
 
 ### Cross-sectional data
 
-**Cross-sectional data** observe many units at one point in time, or over one common period. An example is a dataset containing income, education, and treatment status for individuals in 2025.
+**Cross-sectional data** record information on many units at one point in time or over one common period. An example is a dataset containing income, education, and treatment status for individuals in 2025.
 
 With only a post-treatment cross-section, causal analysis generally requires strong assumptions because pre-treatment outcomes and trends are not observed.
 
@@ -289,7 +307,7 @@ Panel data are especially important for DiD, event-study, fixed-effects, synthet
 
 The **pre-treatment period** occurs before the intervention begins. It is used to measure baseline characteristics, assess comparability, study trends, or train a forecasting model.
 
-The **post-treatment period** occurs after treatment begins. Outcomes observed in this period may reflect treatment effects.
+The **post-treatment period** starts with the first period in which the intervention is in place. In a staggered rollout, the same calendar year can be a post-treatment year for one group and a pre-treatment year for another.
 
 Variables measured after treatment should not normally be used as ordinary controls if treatment may have affected them.
 
@@ -297,7 +315,7 @@ Variables measured after treatment should not normally be used as ordinary contr
 
 ### Association and causation
 
-Two variables are **associated** if their values systematically move together. Association alone does not imply that changing one variable would change the other.
+Two variables are **associated** if knowing the value of one gives us information about the distribution of the other. Association alone does not imply that changing one variable would change the other.
 
 A **causal effect** compares outcomes under alternative interventions or exposure levels. It asks what would change if treatment were changed while the relevant comparison were otherwise held fixed.
 
@@ -305,7 +323,22 @@ A **causal effect** compares outcomes under alternative interventions or exposur
 
 A **potential outcome** is the outcome a unit would experience under a specified treatment condition. With a binary treatment, the two potential outcomes are commonly written as $Y_i(1)$ and $Y_i(0)$.
 
-The **counterfactual outcome** is the potential outcome that is not observed under the treatment status actually received. If a firm receives a subsidy, its outcome without the subsidy is counterfactual.
+The **counterfactual outcome** is the outcome under an alternative that did not occur. If a firm receives a subsidy, its outcome without the subsidy is counterfactual. **Consistency** links the observed outcome to the potential outcome under the treatment actually received: $Y_i^{obs}=Y_i(D_i)$.
+
+### Which effect, and for whom?
+
+For a binary treatment, the **individual treatment effect (ITE)** is $\Delta_i=Y_i(1)-Y_i(0)$. The word *individual* refers to one unit of analysis. In [Chapter 10](10-synthetic-control.qmd), that unit is West Germany. We can define its effect for 2003, but we cannot observe West Germany in 2003 both with and without reunification. This is the **fundamental problem of causal inference**.
+
+[Chapter 3](03-causal-parameters.qmd) distinguishes several ways of averaging these effects:
+
+- **ATE:** $E[\Delta_i]$ averages over everyone in the target population, which may itself be a narrowly defined group.
+- **ATT:** $E[\Delta_i\mid D_i=1]$ averages over those who actually received treatment.
+- **CATE:** $E[\Delta_i\mid X_i=x]$ averages over all units with characteristics $x$.
+- **CATT:** $E[\Delta_i\mid D_i=1,X_i=x]$ averages only over treated units with those characteristics.
+
+For example, the CATE for low-income households averages the effects of energy advice over **all** low-income households. The CATT averages the effects only over low-income households that **received advice**. Untreated households can still help estimate the missing counterfactual for the latter group.
+
+In this book, the **local average treatment effect (LATE)** concerns a subgroup defined by the research design. In a binary instrumental variables design it concerns compliers. In a sharp regression discontinuity design it concerns units at the cutoff. The **intention-to-treat effect (ITT)** asks a different question: what is the effect of *assignment* to treatment, whether or not the assigned units take it up?
 
 ### Parameters, estimands, estimators, and estimates
 
@@ -316,15 +349,13 @@ These four terms are related but different:
 - An **estimator** is the rule or formula used to estimate that quantity from data.
 - An **estimate** is the numerical value produced by applying the estimator to a particular dataset.
 
-For example, the ATT may be the estimand, matching may provide the estimator, and an estimated effect of 2.4 percentage points may be the estimate.
+For example, suppose we want to know how a training program affected employment among participants. The ATT is the **estimand**. Matching each participant to a similar non-participant and averaging the employment differences gives an **estimator**. A rise of 2.4 percentage points is one possible **estimate**.
 
 ### Identification and estimation
 
-**Identification** asks whether a causal parameter can, in principle, be uniquely recovered from the observed data under a stated set of assumptions. It is therefore a question about whether the research design, the data, and the maintained assumptions contain enough information to distinguish the causal effect from alternative explanations. If a parameter is not identified, no statistical estimator can recover it from the observed data without imposing additional assumptions.
+**Identification** asks whether the effect is uniquely determined by the distribution of the observed data under the stated assumptions. **Estimation** asks how to use a finite sample to approximate that effect.
 
-**Estimation** concerns how to calculate the identified parameter using the available finite sample. Different estimators may be used for the same identified parameter, and they may differ in terms of bias, precision, computational complexity, and sensitivity to model specification.
-
-Identification therefore comes before estimation. A sophisticated estimator can improve how an identified effect is measured, but it cannot solve a failure of identification.
+Consider the example in [Chapter 6](06-difference-in-differences.qmd). The treated group's mean rose by 7 and the control group's by 3. Why use 3 as the increase the treated group would have experienced without treatment? That is an identification question. Should we subtract the two changes or estimate an interaction coefficient by OLS? That is an estimation question. In the basic two-group, two-period design, both calculations give $7-3=4$. Their agreement does not establish parallel trends.
 
 ### Identification assumptions
 
@@ -334,13 +365,13 @@ These assumptions are rarely all directly testable. Their credibility must be de
 
 ### Bias and unbiasedness
 
-**Bias** is a systematic difference between what an estimator targets on average and the parameter of interest. An estimator is **unbiased** if its expected value equals the target parameter.
+The **bias** of an estimator is its expected value minus the quantity it is intended to estimate: $E[\widehat{\tau}]-\tau$. An **unbiased** estimator has zero bias. A particular estimate can still differ from the true value.
 
 Bias is different from ordinary sampling noise. Increasing the sample size usually reduces sampling variability, but it does not automatically remove bias caused by confounding, invalid controls, or a misspecified research design.
 
 ### Selection bias
 
-**Selection bias** arises when treated and untreated units differ in ways that are related to their potential outcomes. In that case, a simple comparison of average post-treatment outcomes between treated and untreated units does not isolate the causal effect: it also captures pre-existing differences between the two groups.
+In the comparison in [Chapter 3](03-causal-parameters.qmd), **selection bias** is the difference between the average outcomes the treated and untreated groups would have had *without* treatment. The raw difference in mean outcomes equals the ATT plus $E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]$. For example, roads selected for cameras might have had more accidents even without cameras.
 
 Selection may occur because units choose treatment, policymakers target particular units, or treatment eligibility depends on observed or unobserved characteristics.
 
@@ -366,31 +397,38 @@ In other words, exogeneity means that, after accounting for the relevant observe
 
 Importantly, exogeneity is not a permanent property of a variable. The same variable may be exogenous in one empirical setting and endogenous in another. What matters is the specific source of variation being used and whether that variation can plausibly be separated from unobserved determinants of the outcome.
 
-Random assignment creates exogenous treatment variation by design. Natural experiments, instruments, thresholds, or policy timing may generate plausibly exogenous variation under additional assumptions.
+Random assignment creates exogenous variation in the **offer** of treatment. If some units decline the offer, actual participation need not be exogenous. Natural experiments, instruments, thresholds, or policy timing may generate plausibly exogenous variation under additional assumptions.
 
 ### Reverse causality
 
-**Reverse causality** occurs when the outcome, or expected future values of the outcome, influences the explanatory variable. For example, public support may be directed toward firms because policymakers anticipate poor performance. Observing a negative association between support and performance would not mean that support caused poor performance.
+**Reverse causality** arises when the outcome influences the variable being used to explain it. For example, more accidents can prompt authorities to install more speed cameras. A positive association between cameras and accidents need not mean that cameras cause accidents.
 
 ### Omitted variable bias
 
-**Omitted variable bias** occurs when the regression fails to account for one or more relevant factors that are related both to the explanatory variable of interest and to the outcome.
+**Omitted variable bias** can arise when a regression leaves out a determinant of the outcome that is also related to the variable of interest after accounting for the other controls. Omitting traffic volume from a comparison of roads with and without cameras is one example.
 
-Adding more control variables does not automatically eliminate omitted variable bias. To reduce this bias, the relevant confounders must be observed, measured accurately, and included in the regression model in a way that plausibly captures their relationship with both treatment assignment and the outcome.
+A **kitchen sink regression** includes a large collection of available controls. This cannot compensate for a missing confounder. It can even introduce bias if some controls are consequences of treatment.
 
 ### Random assignment and as-if random assignment
 
-With **random assignment**, a known random mechanism determines which units receive treatment. This makes treatment independent of potential outcomes in expectation.
+In a **randomized controlled trial (RCT)**, a known random mechanism determines assignment $W_i$. With equal assignment probabilities, the groups are comparable in expectation, not necessarily identical in the realized sample. **Random sampling** determines who enters the sample; **random assignment** determines who is offered treatment within it.
 
-An observational assignment mechanism is **as if random** when, under a credible argument and perhaps after conditioning on covariates, treatment variation can be treated as unrelated to potential outcomes.
+**Compliance** concerns whether treatment received $D_i$ matches assignment $W_i$. In the small-class example, some pupils decline a place, but no pupil assigned to a regular class can enter a small one. This is **one-sided non-compliance**. Comparing groups by assignment estimates the intention-to-treat effect. An **as-treated comparison** groups pupils by actual attendance and can reintroduce selection bias.
+
+**Attrition** occurs when units drop out of a study. Even after random assignment, the groups still observed at follow-up may no longer be comparable.
+
+An observational assignment mechanism is **as good as random** when there are credible reasons to treat assignment as independent of potential outcomes, possibly after conditioning on pre-treatment characteristics.
 
 The phrase does not mean that treatment was literally randomized. It is an identifying claim that requires justification.
 
-### Overlap and common support
+### Conditional independence, overlap, and common support
 
-**Overlap**, also called **common support**, means that relevant types of treated units have comparable untreated units, and vice versa when the ATE is of interest.
+Under **selection on observables**, also called **unconfoundedness**, observed pre-treatment characteristics $X_i$ suffice to account for selection into treatment. What we need depends on the target:
 
-Without overlap, counterfactual estimation relies on extrapolation. A statistical model may still return an estimate, but the estimate is based more heavily on functional-form assumptions than on observed comparisons.
+- For the **ATT**, we need to recover the untreated outcome for treated units. A sufficient conditional independence assumption is $Y_i(0)\perp D_i\mid X_i$. We need comparable untreated units for the covariate profiles found among the treated.
+- For the **ATE**, we need both potential outcome means throughout the target population. A common assumption is $(Y_i(1),Y_i(0))\perp D_i\mid X_i$, with both treatment states possible at each relevant profile.
+
+The availability of the required comparisons is called **overlap** or **common support**. Without it, keeping the original target may require extrapolation. **Trimming** excludes observations with inadequate support. If we drop treated units, the resulting ATT applies to the retained treated population and may differ from the original ATT.
 
 ### Extrapolation and interpolation
 
@@ -400,11 +438,11 @@ Interpolation is generally more credible because nearby observations provide emp
 
 ### SUTVA, interference, and spillovers
 
-The **Stable Unit Treatment Value Assumption (SUTVA)** requires a well-defined treatment and, in its basic form, no interference between units.
+The **Stable Unit Treatment Value Assumption (SUTVA)** has two parts: there are no hidden versions of treatment that matter for outcomes, and one unit's treatment does not affect another unit's outcome.
 
 **Interference** occurs when one unit's outcome depends on the treatment received by other units. A **spillover effect** is the resulting indirect effect of treatment on another unit.
 
-If untreated units are affected by treated neighbors, they are not clean controls. The exposure mapping, distance rings, or other structures discussed in the spillover chapter are attempts to represent this interference explicitly.
+An untreated unit exposed to a neighbor's treatment is not an unexposed control. A study can instead model that exposure explicitly, as in [Chapter 13](13-spillover_effects.qmd).
 
 ## Statistical uncertainty
 
@@ -416,23 +454,27 @@ A precise estimate varies relatively little across hypothetical repeated samples
 
 ### Standard error
 
-The **standard error** measures the estimated sampling variability of an estimator. A smaller standard error indicates greater statistical precision, although it says nothing by itself about bias or causal validity.
+The **standard error** is the standard deviation of an estimator across hypothetical repetitions of the study. We usually estimate it from the data. A standard deviation of test scores describes differences *between pupils*. The standard error of the mean describes how much the *estimated mean* varies across samples.
 
-Large samples often reduce standard errors. They do not rescue a poorly identified research design.
+**Heteroskedasticity** means that the variability of the errors differs across observations. **Clustering** arises when errors may be related within groups, such as pupils in a school. **Serial correlation** means that errors are related over time. Standard errors should reflect the relevant sources of dependence. For example, when a policy is assigned by state, treating every state-year as independent may understate uncertainty.
+
+A smaller standard error indicates greater precision, not necessarily less bias.
 
 ### Confidence and prediction intervals
 
 A **confidence interval** reports a range of parameter values compatible with the estimate and its sampling uncertainty under the maintained assumptions. A 95% confidence interval is generated by a procedure that would contain the true parameter in 95% of repeated samples under the statistical model.
 
-A **prediction interval** quantifies uncertainty about a future or unobserved outcome, rather than only uncertainty about an estimated average parameter. Prediction intervals are usually wider than confidence intervals because they account both for uncertainty in the fitted model and for the variability of the outcome being predicted. They are especially relevant for forecast-based counterfactual methods.
+A **prediction interval** concerns a particular unobserved outcome. In [Chapter 11](11-forecast-based-designs.qmd), a confidence interval for *expected* employment without a program reflects uncertainty about the forecast mean. A prediction interval for employment in a *particular year* also allows for unpredictable events in that year. For the same model and coverage level, the latter is usually wider.
 
 ### Statistical significance and p-values
 
-A result is conventionally called **statistically significant** when a test rejects a specified null hypothesis at a chosen significance level, often 5%. A 5% significance level means that, in hypothetical repeated applications of the same testing procedure when the null hypothesis is true, the procedure would incorrectly reject the null hypothesis in no more than 5% of cases. Equivalently, the observed p-value is below 0.05.
+A **null hypothesis** is a claim tested against the data, such as a treatment effect of zero. A **p-value** is the probability, under the null hypothesis and the statistical assumptions of the test, of obtaining a test statistic at least as extreme as the one observed. It is not the probability that the null hypothesis is true.
 
-A **p-value** measures how unusual the observed test statistic would be under the null hypothesis and the maintained model. It is not the probability that the null hypothesis is true, nor the probability that the estimate is causal.
+The **significance level** is the threshold chosen before testing. At the 5% level, a result with a p-value below 0.05 is **statistically significant**. A valid 5% test rejects a true null hypothesis in at most 5% of repeated applications under its assumptions.
 
-Statistical significance should not be confused with substantive importance. A very small effect may be statistically significant in a large sample, while an important but imprecisely estimated effect may not be significant.
+**Statistical power** is the probability of rejecting the null when a specified alternative is true. An imprecise estimate may be compatible with both zero and substantively large effects. This is why statistically insignificant pre-treatment differences in an event study do not establish parallel trends.
+
+**Multiple testing** increases the risk of finding at least one apparently significant result by chance. Reporting only the most favorable subgroup comparisons can give a misleading impression of treatment-effect heterogeneity.
 
 ### Bootstrap
 
@@ -448,293 +490,594 @@ Placebo tests can reveal suspicious patterns or poor predictive performance. Pas
 
 ### Simulation and data-generating process
 
-A **simulation** is an artificial example in which the researcher creates the data rather than collecting them from the real world. Simulations are useful for teaching because the true causal effect is known by construction. This makes it possible to compare an estimator with the truth and see when it works or fails.
+A **simulation** generates artificial data according to rules chosen by the researcher. In [Chapter 16](16-causal-methods-in-practice.qmd), the researcher specifies both potential outcomes, so the true effect is known. A **random seed** makes it possible to repeat the same sequence of random draws with the same code and random number generator.
 
-The **data-generating process**, often abbreviated as **DGP**, is the set of rules used to create the simulated data. For example, a DGP may specify how treatment is assigned, how outcomes depend on treatment and covariates, and whether an unobserved confounder is present.
+The **data-generating process (DGP)** is the mechanism that produces the data, including how treatment is assigned and how outcomes arise. In a simulation we specify it. In an empirical study we usually know only part of it.
 
 A **latent variable** is a variable that matters in the DGP but is not directly observed by the analyst. In the book's simulations, latent motivation or latent ability may affect both treatment choices and outcomes. When such variables are omitted from the analysis, they can create endogeneity or selection bias.
 
 ### Prediction, validation, and tuning
 
-A **prediction model** is a model used to forecast an outcome. Forecast-based counterfactual methods use prediction models to estimate what would have happened after treatment in the absence of the intervention.
+A **prediction model** uses available information to predict an unknown outcome. A **forecast** is a prediction for a later period. **Overfitting** occurs when a model picks up noise specific to the training data and performs poorly on new observations.
 
 **Validation** means assessing how well a model performs on data that were not used to fit it. In forecast-based settings, a placebo validation year can be useful: the model is trained on earlier untreated periods and then asked to predict a later untreated period. Poor placebo performance warns that the model may not forecast the counterfactual credibly.
 
-**Cross-validation** is a common validation procedure. The data are split into parts; the model is repeatedly trained on some parts and evaluated on the remaining part. This helps choose tuning parameters and compare predictive methods.
+In **cross-validation**, we divide the data into groups called **folds**. We repeatedly fit the model on some folds and assess prediction errors on held-out observations. When evaluating a forecast, we should respect the time order: later observations must not help predict the past.
 
 A **tuning parameter** controls how a method behaves but is not usually the main quantity of interest. In LASSO, the tuning parameter $\lambda$ controls how strongly coefficients are penalized. In a random forest, `mtry` controls how many covariates are randomly considered at each split of each tree.
 
-The **root mean squared error (RMSE)** is a common measure of prediction accuracy. It summarizes how far predictions are from observed outcomes, giving more weight to larger prediction errors. Lower RMSE indicates better predictive performance in the validation sample.
+The **mean absolute error (MAE)** averages the absolute prediction errors. The **root mean squared error (RMSE)** is the square root of the average squared error, so large errors count more heavily. For errors of 0 and 4, the MAE is 2 and the RMSE is $\sqrt{8}\approx 2.83$. Both are measured in the original outcome units. In synthetic control applications, the same calculation applied to prediction errors is often called **RMSPE**.
+
+In the mortality example in [Chapter 16](16-causal-methods-in-practice.qmd), cross-validation on data through 2018 selects the settings for each model. The **placebo year** 2019 then serves a different purpose: it lets us compare the tuned models before forecasting 2020.
 
 ## Terms linked to specific designs
 
-### Parallel trends
+### Matching, propensity scores, and weighting
 
-The **parallel-trends assumption** requires that, without treatment, the average outcome of treated and comparison units would have changed in the same way over time.
+**Regression adjustment** uses an outcome model to compare units at the same covariate values. **Matching** selects comparable observations. Both rely on a credible set of pre-treatment covariates and sufficient overlap.
 
-It does not require the groups to have the same outcome level. It concerns the evolution of their untreated potential outcomes.
+The **propensity score** $p(X_i)=P(D_i=1\mid X_i)$ is the probability of treatment given observed pre-treatment characteristics. Its **balancing property** means that, at a given value of the true score where both groups are present, treated and untreated units have the same distribution of these characteristics. This does not guarantee balance on unobserved confounders.
 
-### Propensity score and generalized propensity score
+In **propensity score matching (PSM)**, a nearest neighbor is a comparison unit with the closest estimated score. A **caliper** limits the permitted distance. With a caliper of 0.05 on the probability scale, a treated pupil with a score of 0.70 can be matched to a pupil with a score of 0.67 but not 0.60. The limit is five percentage points.
 
-The **propensity score** is the probability of receiving a binary treatment conditional on observed pre-treatment covariates.
+After matching or weighting, check **covariate balance**. An **absolute standardized mean difference** divides the absolute difference in group means by a reference standard deviation. A difference of 2 test points with a reference standard deviation of 10 gives 0.20. A value of zero means equal means, not necessarily equal distributions.
 
-The **generalized propensity score (GPS)** extends this idea to multi-valued or continuous treatments. It describes the conditional likelihood or density of receiving a particular treatment level.
+**Inverse probability weighting (IPW)** changes how much each observation contributes. For the ATE, treated units receive weight $1/p(X_i)$ and untreated units $1/[1-p(X_i)]$. For the ATT, treated units retain weight 1 and controls receive $p(X_i)/[1-p(X_i)]$. The **weighted pseudo-population** is the population represented by these reweighted observations.
 
-These scores do not automatically remove confounding. Their usefulness depends on the conditional independence and overlap assumptions and on achieving covariate balance.
+### Difference-in-differences and parallel trends
 
-### Weights and weighted pseudo-populations
+**Difference-in-differences (DiD)** subtracts the change in the control group's mean from the change in the treated group's mean. **Parallel trends** means that without treatment the two means would have changed by the same amount, even if they started at different levels. Equal changes in levels need not imply equal percentage changes.
 
-A **weight** determines how much an observation contributes to an estimator. Weighting methods assign larger or smaller importance to units to create a sample in which treatment groups are more comparable.
+**Conditional parallel trends** asks for this equality within groups with the same pre-treatment characteristics. To target the ATT, we can average the resulting comparisons over the treated population.
 
-A **weighted pseudo-population** is the conceptual population represented by the reweighted data. The observed units remain the same, but their statistical importance changes.
-
-### Donor pool and pre-treatment fit
-
-In standard synthetic control methods, the **donor pool** is the set of untreated comparison units available to construct the synthetic counterfactual. Some extensions allow the donor pool to include potentially affected units, but doing so requires additional assumptions or adjustments.
-
-The **pre-treatment fit** measures how closely the synthetic control reproduces the treated unit before treatment. Good fit supports the credibility of the synthetic comparison, but it does not by itself guarantee an unbiased post-treatment counterfactual.
-
-### Instrument, relevance, and exclusion restriction
-
-An **instrumental variable** is a variable used to isolate treatment variation that is plausibly exogenous.
-
-The **relevance condition** requires the instrument to affect treatment. The **exclusion restriction** requires the instrument to affect the outcome only through treatment. Instrument validity also requires the instrument to be unrelated to unobserved determinants of the outcome, possibly after conditioning on pre-treatment covariates.
-
-The **first stage** measures how the instrument changes treatment. The **reduced form** measures how the instrument changes the outcome.
-
-With a single binary instrument and a single treatment, the **Wald ratio** divides the reduced-form effect by the first-stage effect. Intuitively, it asks how much the outcome changes per unit of treatment variation generated by the instrument.
-
-**Two-stage least squares (2SLS)** is the standard regression-based IV estimator. The first stage predicts treatment using the instrument and covariates. The second stage relates the outcome to the instrument-induced part of treatment variation.
-
-**Compliers**, **always-takers**, **never-takers**, and **defiers** are principal strata. They describe how units' treatment status would respond to different values of a binary instrument. In the usual LATE framework, IV identifies the effect for compliers: units that would receive treatment when $Z_i=1$ but not when $Z_i=0$. Defiers respond in the opposite direction.
-
-### Running variable, cutoff, and bandwidth
-
-In an RD design, the **running variable**, also called the forcing or assignment variable, determines treatment eligibility relative to a **cutoff**.
-
-The **bandwidth** defines how close observations must be to the cutoff to enter the local analysis. A narrow bandwidth emphasizes comparability near the threshold but uses fewer observations. A wider bandwidth increases precision but may compare less similar units.
-
-The term bandwidth also appears in kernel matching and smoothing, where it determines how rapidly the influence of observations declines with distance.
-
-Manipulation of the running variable occurs when units can sort around the cutoff. If units just above and just below the threshold are no longer comparable, the local RD comparison may fail.
+**Ashenfelter's dip** is a temporary decline just before participation, such as a fall in earnings that prompts a worker to enroll in training. A subsequent recovery could occur even without training. **No anticipation** is a different requirement: the prospect of treatment must not itself have changed outcomes in the baseline period.
 
 ### Event time, cohorts, and staggered adoption
 
-In **staggered adoption** designs, different units receive treatment at different calendar times. For example, some regions may adopt a policy in 2019, others in 2022, and others never.
+Under **staggered adoption**, units start treatment at different times. An **absorbing treatment** remains in place once it starts. A **cohort** comprises units first treated in the same period $g$. The **group-time average treatment effect** $ATT(g,t)$ is the average effect in calendar period $t$ for that cohort, with $t\geq g$.
 
-**Event time** measures time relative to the treatment date. Event time $-1$ usually denotes the period just before treatment, event time $0$ the first treated period, and positive values later post-treatment periods.
+**Event time** is $\ell=t-g$. For schools starting tutoring in 2024, 2023 is a **lead** ($\ell=-1$), 2024 is the first treated period ($\ell=0$), and 2025 is a **lag** ($\ell=1$). The second year of tutoring is therefore event time 1, not 2.
 
-A **cohort** is a group of units first treated in the same period. A **group-time treatment effect** is the effect for one treatment cohort in one calendar period. Modern event-study estimators often estimate these group-time effects first and then aggregate them into dynamic event-time effects.
+In [Chapter 7](07-event-studies.qmd), the **reference period** is $\ell=-1$. Its value is set to zero by construction. Earlier estimates are **pre-treatment diagnostics**, not estimates of the effect of tutoring. The post-treatment points average cohort-specific estimates at the same event time. If only early adopters contribute at later horizons, a falling line may reflect changing composition.
 
-The **reference period**, or omitted baseline period, is the event-time period against which other event-time coefficients are compared. In many event-study plots, event time $-1$ is omitted as the reference period.
+**Not-yet-treated units** can serve as controls only until they start treatment, provided they have not responded in advance. **Never-treated units** remain untreated throughout the study. A **forbidden comparison** uses an already-treated group as a control: changes in its own treatment effect can distort the comparison.
 
-**Not-yet-treated units** are units that have not received treatment by a given period but will receive it later. **Never-treated units** are units that never receive treatment during the observation window.
+### Instruments and treatment take-up
 
-### Synthetic control support
+An **instrumental variable (IV)** $Z_i$ provides variation in treatment $D_i$. **Relevance** requires the instrument to shift treatment. **Exogeneity** concerns how the instrument is assigned. The **exclusion restriction** rules out an effect of the instrument on the outcome through channels other than treatment. An instrument can predict treatment strongly and still violate exclusion.
 
-In synthetic control methods, the **convex hull** is the set of all weighted averages that can be constructed from the donor units using non-negative weights that sum to one. If the treated unit's pre-treatment trajectory lies outside this set, the synthetic control cannot reproduce it without extrapolation.
+With a binary instrument and treatment, compare what each unit would do under $Z_i=0$ and $Z_i=1$. The pair $(D_i(0),D_i(1))$ is $(0,1)$ for **compliers**, $(1,1)$ for **always-takers**, $(0,0)$ for **never-takers**, and $(1,0)$ for **defiers**. **Monotonicity** rules out defiers when the instrument is coded to encourage treatment.
 
-The **donor pool** is the set of untreated units available to construct the synthetic comparison. Choosing the donor pool is a design decision: including more units can improve numerical fit, but it can also introduce less credible comparisons or units affected by spillovers.
+For a binary instrument, the **first stage** compares treatment rates and the **reduced form** compares mean outcomes, taking the group with $Z_i=1$ minus the group with $Z_i=0$ in both cases. With as-if random assignment of the instrument, relevance, exclusion, and monotonicity, the **Wald ratio** (reduced form divided by first stage) identifies the average effect for compliers. If assignment is as good as random only conditional on covariates, the raw ratio need not suffice.
 
-### Exposure mappings and spillover designs
+**Two-stage least squares (2SLS)** first predicts treatment from the instruments and included exogenous controls. It then regresses the outcome on predicted treatment and the same controls. With one binary instrument, a constant, and no other regressors, the point estimate equals the Wald estimate. Use IV-specific standard errors.
 
-An **exposure mapping** is a rule that summarizes how a unit is exposed to other units' treatment. For example, exposure may be defined as the share of treated neighbors or as being within a certain distance of a treated unit.
+A **weak instrument** provides little information about treatment. The **first-stage F-statistic** tests the contribution of the excluded instruments to the treatment regression. It cannot establish exogeneity or exclusion.
 
-**Partial interference** assumes that spillovers can occur within groups but not across groups. This reduces the complexity of interference by specifying where interactions are allowed to matter.
+The **marginal treatment effect (MTE)** in [Chapter 8](08-instrumental-variables.qmd) is the average effect of a binary treatment for people at a given level of unobserved resistance to participation, holding observed characteristics fixed. It is not the effect of increasing a continuous dose.
 
-In spatial applications, **distance rings** classify untreated units by distance from treated units. Rings can help study whether spillovers are stronger near treated units and weaker farther away, but the choice of distance cutoffs remains an assumption.
+### Regression discontinuity, bandwidth, and kernel
 
-### Heterogeneous treatment effects
+In a **regression discontinuity (RD) design**, a **running variable** (or forcing variable) determines which side of a **cutoff** a unit falls on. In **sharp RD**, treatment switches from 0 to 1 at the cutoff. If the two average potential outcomes are continuous there, the jump in the observed conditional mean identifies the effect at the cutoff.
 
-**Treatment-effect heterogeneity** means that treatment effects differ across units, groups, places, or time periods.
+In **fuzzy RD**, treatment probability jumps by less than one. Dividing the outcome jump by the probability jump identifies the effect for compliers at the cutoff under the relevant continuity and IV assumptions. Precise **manipulation** of the score can undermine comparability on either side.
 
-A **conditional average treatment effect (CATE)** is an average effect for units sharing particular characteristics. An **average dose-response function (ADRF)** describes how the average potential outcome changes across treatment intensities.
+**Local linear regression** fits a line on each side and compares the two predictions at the cutoff. The **bandwidth** determines the estimation window. The **kernel** determines the weights. A triangular kernel gives most weight to the closest observations. Widening the window generally improves precision but can increase bias if the lines miss important curvature. This is the **bias-variance trade-off**.
 
-Heterogeneity analysis requires care because searching across many subgroups can produce chance findings and because each subgroup may have weaker overlap and smaller sample sizes.
+### Synthetic control and the donor pool
 
-### Machine learning terms
+The **synthetic control method (SCM)** uses a weighted combination of comparison units to approximate one treated unit's outcome without treatment. The **donor pool** contains the candidate comparison units. In standard SCM they should be unaffected by the intervention.
 
-**LASSO** is a regression method that can shrink some coefficients toward zero. It is often used when there are many predictors and the analyst wants a model that selects a useful subset of them.
+**Predictor weights** determine how important each pre-treatment characteristic is when assessing a match. **Donor weights** determine each country's or region's share in the synthetic control. For given predictor weights, **constrained least squares** chooses donor weights to minimize the weighted sum of squared predictor gaps, subject to non-negative weights that sum to one.
 
-A **random forest** is a prediction method that averages many decision trees. Each tree is fitted on a perturbed version of the data and considers only a subset of predictors at each split. This can produce accurate predictions while reducing sensitivity to any single tree.
+The **convex hull** is the set of all combinations possible under those restrictions. A treated unit may lie within the donors' range in every year yet still lack an exact match: the same weights must work across all years.
 
-In causal machine learning, **nuisance components** are auxiliary objects such as propensity scores or outcome models. They are not the final causal effect of interest, but estimating them well can help estimate the causal parameter more credibly.
+**Pre-treatment fit** measures how closely the synthetic series tracks the treated unit before intervention. A good fit supports, but does not prove, the credibility of the counterfactual. **Synthetic difference-in-differences (SDiD)** combines weighting with a comparison of changes, allowing for a persistent difference in levels.
 
-**Orthogonalization** refers to procedures designed to make the final causal estimate less sensitive to small errors in nuisance estimates. Double/debiased machine learning uses this idea to combine flexible prediction methods with causal estimation.
+### Forecast-based counterfactual methods
+
+A **control-based counterfactual method (CBCM)** uses comparison units. A **forecast-based counterfactual method (FBCM)** uses pre-treatment information to predict the untreated outcome after the intervention. A **forecast horizon** tells us how far ahead we predict.
+
+An **interrupted time series (ITS)** examines whether the outcome departs from its expected path after an intervention. **Causal-ARIMA** uses a time-series model to forecast that path. A **controlled ITS** also uses an unaffected comparison series to account for shared shocks.
+
+The **Machine Learning Control Method (MLCM)** learns predictive relationships from untreated observations and forecasts outcomes without treatment. For either approach, the estimated gap is observed minus forecast. A gap may reflect the intervention, ordinary forecast error, or another shock. Accurate forecasts in earlier years cannot rule out a new shock.
+
+### Treatment-effect heterogeneity and causal trees
+
+**Heterogeneous treatment effects (HTEs)** are differences in effects across units or groups. A **moderator** is a characteristic along which effects vary. A **mediator**, by contrast, lies on a pathway through which treatment affects the outcome.
+
+A **causal tree** splits the sample into subgroups called **leaves** to capture differences in treatment effects. An **honest** tree uses one sample to choose the splits and another to estimate the effect in each leaf. In the randomized energy-advice example, the same difference in means is calculated separately in each leaf.
+
+A **causal forest** combines information across many trees. Its predictions describe conditional average effects, not observed individual effects. Whether the target is a CATE or a CATT depends on the design, as [Chapter 12](12-heterogeneous_treatment_effects.qmd) illustrates.
+
+### Exposure mappings and spillovers
+
+An **exposure mapping** summarizes how a unit is exposed to other units' treatment. For example, two treated neighbors out of five give an exposure of 0.4 if each neighbor counts equally. **Exposure rings** group units by distance from treated locations. **Partial interference** allows spillovers within groups but rules them out across groups.
+
+In [Chapter 13](13-spillover_effects.qmd), $Y_i(d,g)$ depends on own treatment $d$ and exposure $g$ to others' treatment. Four comparisons answer different questions:
+
+- A **direct effect** changes own treatment while holding exposure fixed.
+- An **indirect effect** changes exposure while holding own treatment fixed.
+- A **total effect** compares treatment with exposure against no treatment and no exposure.
+- An **overall effect** averages the consequences of the policy's actual allocation across the population, relative to a specified alternative such as no policy.
+
+### Continuous treatments and the dose-response function
+
+For a continuous treatment, $Y_i(t)$ is the potential outcome at dose $t$. The **average dose-response function (ADRF)**, $\mu(t)=E[Y_i(t)]$, gives the mean outcome if everyone received that dose. It is not generally the observed mean among those who received it. The effect of raising the dose from $t_0$ to $t_1$ is $\mu(t_1)-\mu(t_0)$. The slope $\mu'(t)$ is the **marginal effect** at dose $t$.
+
+The **generalized propensity score (GPS)** extends the propensity score beyond binary treatments. For a discrete treatment, it gives the conditional probability of a particular level. For a continuous treatment, it is a conditional **density**, $r(t,x)=f_{T\mid X}(t\mid x)$. It describes how concentrated doses are near $t$ for units with characteristics $x$, not the probability of receiving exactly $t$. If many units receive zero, a model may need to distinguish receiving any treatment from the dose among recipients.
+
+**Weak unconfoundedness** requires that for each dose $t$, $Y_i(t)$ be independent of the actual dose $T_i$ given $X_i$. We also need support near the doses of interest for the relevant covariate profiles.
+
+### Machine learning and causal estimation
+
+**Regularization** limits model complexity to reduce overfitting. **LASSO** penalizes the absolute size of regression coefficients and can set some to zero. A **random forest** for a numerical outcome averages the predictions of many trees. At each split, the algorithm considers a randomly drawn set of candidate predictors. In [Chapter 16](16-causal-methods-in-practice.qmd), `mtry = 3` means three candidates per split, not three variables for the entire forest.
+
+**Double/debiased machine learning (DML)** uses flexible models to estimate **nuisance functions**, such as the propensity score. These are intermediate quantities, not the causal parameter. **Orthogonalization** makes the estimating equation less sensitive to small errors in those functions.
+
+**Cross-fitting** estimates each observation's nuisance predictions using other observations, then uses the held-out predictions in causal estimation. **Cross-validation** typically uses held-out errors to select a model or its settings. Neither procedure resolves unobserved confounding.
+
+### Mechanisms and structural models
+
+A **causal mechanism** explains how an intervention produces an effect. **Mediation analysis** examines pathways through intermediate outcomes. Simply adding a mediator as a regression control does not generally isolate a direct effect.
+
+A **structural model** specifies how decisions and outcomes arise. Researchers can use empirical **moments**, such as an investment rate or an estimated policy effect, to choose model parameters. Different models can match the same moments yet give different predictions for a policy that has never been tried.
 
 ## Reading common notation
 
-The following notation appears repeatedly in the book:
+Read the subscripts first: they usually tell us *whose* outcome is being considered and *when*. Parentheses often describe the treatment scenario. A hat indicates an estimate or a prediction.
 
 | Symbol | How to read it | Meaning |
-|---|---|---|
-| $i$ | unit $i$ | Index identifying a unit. |
-| $t$ | period $t$ | Index identifying a time period or, in continuous-treatment chapters, a treatment level depending on context. |
-| $Y_i$ | Y for unit $i$ | Observed outcome for unit $i$. |
-| $Y_i(1),Y_i(0)$ | potential outcomes | Outcome under treatment and non-treatment. |
-| $D_i$ | treatment indicator | Usually 1 if treated and 0 otherwise. |
+|:---|:---|:---|
+| $i$, $t$ | unit, period | Unit and time indices in a panel. |
+| $N$, $n$ | number of units | Check whether the count refers to the population, sample, or subgroup. |
+| $Y_i^{obs}$ | observed Y | Outcome actually recorded for unit $i$, often abbreviated to $Y_i$. |
+| $Y_{it}$ | Y for unit $i$ at time $t$ | Outcome in a particular period. |
+| $Y_i(1),Y_i(0)$ | potential outcomes | Outcomes with and without treatment, respectively. |
+| $\Delta_i$ | delta for unit $i$ | Individual treatment effect, $Y_i(1)-Y_i(0)$. |
+| $\Delta Y_i$ | change in Y | In DiD, the observed post-treatment outcome minus the pre-treatment outcome. |
+| $W_i$, $D_i$ | assignment, receipt | In the RCT example, what was assigned and what was received. |
 | $X_i$ | covariates | One or more observed characteristics of unit $i$. |
-| $E[Y]$ | expected Y | Population average or expectation. |
-| $E[Y\mid D=1]$ | expected Y given treatment | Average outcome among treated units. |
-| $\bar{Y}$ | Y bar | Sample average. |
-| $\widehat{\tau}$ | tau hat | Estimated treatment effect. |
-| $\perp$ | independent of | Statistical independence. |
-| $\sum$ | sum | Add values across the indicated observations. |
-| $\Delta Y$ | change in Y | Difference in the outcome across two states or periods. |
-| $Y_{it}$ | Y for unit $i$ at time $t$ | Observed outcome for unit $i$ in period $t$. |
+| $X_i'\beta$ | X prime beta | A sum of covariates multiplied by their respective coefficients. |
+| $p(X_i)$ | propensity score | Probability of treatment given the covariates. |
+| $E[Y]$, $\bar{Y}$ | expected Y, Y bar | Population expectation and sample mean, respectively. |
+| $E[Y\mid D=1]$ | expected Y given treatment | Mean observed outcome among treated units. |
+| $E[Y(0)\mid D=1]$ | expected Y under no treatment, given receipt | Counterfactual mean for those actually treated. |
+| $\widehat{\tau}$ | tau hat | Estimate of a treatment effect. |
+| $\widetilde{D}_i$ | D tilde | Treatment residual after adjusting for the controls in Chapter 8. |
+| $\operatorname{Cov}(X,Y)$ | covariance of X and Y | Average product of deviations from the two means. |
+| $A\perp B\mid X$ | A independent of B given X | Conditional independence, not merely zero correlation. |
+| $\sum_i w_iY_i$ | sum over units | Weighted average when the weights are non-negative and sum to one. |
+| $D_i\times Post_t$ | group by period interaction | In basic DiD, equals 1 for the treated group in the post-treatment period. |
+| $G_i$, $g$, $\mathcal{G}$ | start date, cohort, set of cohorts | In Chapter 7, $G_i=g$ means first treated in period $g$. Never-treated units have $G_i=\infty$ and are not a treated cohort. |
+| $\ell=t-g$ | event time | Calendar time minus the cohort's start date. |
+| $ATT(g,t)$ | group-time ATT | Average effect in period $t$ for the cohort first treated in $g$. |
+| $\widehat{ATT}^{ES}(\ell)$ | event-study estimate | Estimated average effect at event time $\ell\geq 0$ across contributing cohorts. |
+| $\widehat{\pi}_{\ell}$ | pi hat at a lead | Pre-treatment diagnostic for $\ell<-1$ in Chapter 7. |
+| $Z_i$ | instrument | For example, draft eligibility in Chapter 8. |
+| $D_i(0),D_i(1)$ | potential treatment statuses | Treatment received under each value of a binary instrument. |
+| $S_i-c$ | centered score | Running variable minus the RD cutoff. |
+| $\widehat{Y}_{1t}(0)$ | estimated untreated outcome | Synthetic control for unit 1 in period $t$. |
+| $T_0+h$ | forecast date | $h$ periods after the last pre-treatment period $T_0$. |
+| $Y_i(d,g)$ | outcome under treatment and exposure | In Chapter 13, own treatment is $d$ and exposure to others' treatment is $g$. |
+| $T_i$, $Y_i(t)$ | actual dose, potential outcome at dose $t$ | In Chapter 14, the observed outcome is $Y_i(T_i)$. |
 
 ::: {.callout-warning appearance="simple"}
 ## The same symbol may have different roles
 
-Notation is not completely universal. For example, $T$ may denote time in one source and treatment intensity in another. Always check how a symbol is defined in the surrounding text. The meaning of the underlying concept is more important than the particular letter used to represent it.
+In Chapter 7, $G_i$ tells us **when** a unit first received treatment. In Chapter 13, $G_i$ tells us **how much** a unit is exposed to other units' treatment. Similarly, $D_i$ in the basic DiD regression indicates **group membership** even before treatment starts, whereas $D_{it}$ in Chapter 7 records treatment status **in period $t$**.
 :::
 
 ## Brief glossary
 
-**ADRF (average dose-response function).** The average potential outcome associated with each possible treatment intensity.
+[A to C](#glossary-a-c) | [D to H](#glossary-d-h) | [I to M](#glossary-i-m) | [N to R](#glossary-n-r) | [S to W](#glossary-s-w)
+
+### A to C {#glossary-a-c .unnumbered .unlisted}
+
+**Absolute standardized mean difference.** Size of a difference in group means expressed in standard-deviation units, regardless of its direction.
+
+**Absorbing treatment.** A treatment that remains in place once it starts.
+
+**ADRF (average dose-response function).** Mean potential outcome at each dose if the whole target population received that dose.
+
+**Always-takers.** Units that would take treatment under either value of a binary instrument.
+
+**Anticipation.** A change in behavior or outcomes before treatment begins because units expect the intervention.
+
+**ARIMA (autoregressive integrated moving average).** A time-series model that can use past values, past forecast errors, and differencing. SARIMA adds seasonal structure.
+
+**Ashenfelter's dip.** A temporary fall in the outcome before participation that can make a natural rebound look like a program effect.
+
+**Assignment.** The treatment condition a unit is allocated to, whether or not it receives it.
+
+**As-treated comparison.** A comparison based on treatment received, regardless of assignment.
 
 **ATE (average treatment effect).** The average effect of treatment for the target population.
 
 **ATT (average treatment effect on the treated).** The average effect for units that actually received treatment.
 
-**Bandwidth.** A tuning parameter determining how local a comparison or smoothing procedure is.
+**Attrition.** Loss of study participants or observations during follow-up.
 
-**Bias.** A systematic difference between an estimator's average target and the parameter of interest.
+**Balancing property.** At the same true propensity score, treated and untreated units have the same distribution of observed covariates in the population, where both groups are present.
 
-**CATE (conditional average treatment effect).** The average treatment effect for units with specified characteristics.
+**Bandwidth.** The width of a local estimation window or the scale used to weight nearby observations.
 
-**Causal ARIMA.** A forecast-based method that uses the pre-treatment behavior of a time series to predict the post-treatment counterfactual path.
+**Bartik instrument.** A shift-share instrument that combines a unit's initial exposure shares with shocks affecting the corresponding sectors or groups.
+
+**Bias.** Expected value of an estimator minus the target value.
+
+**Bias-variance trade-off.** A choice that reduces systematic error may increase variability across samples, or vice versa.
+
+**Block randomization.** Random assignment carried out separately within groups, such as schools.
+
+**Bootstrap.** Repeated resampling to assess how an estimate varies. The procedure must reflect the dependence in the data.
+
+**Caliper.** Largest permitted matching distance on a specified scale.
+
+**Carryover effect.** An effect that persists after treatment ends.
+
+**CATE (conditional average treatment effect).** Mean effect among all units with specified pre-treatment characteristics.
+
+**CATT (conditional average treatment effect on the treated).** Mean effect among treated units with specified pre-treatment characteristics.
+
+**Causal forest.** An ensemble of causal trees used to estimate how average effects vary with observed characteristics.
+
+**Causal mechanism.** A process through which an intervention affects an outcome.
+
+**Causal tree.** A tree that partitions units into subgroups to study differences in treatment effects.
+
+**Causal-ARIMA.** An interrupted time-series approach that uses an ARIMA model to forecast the untreated path and compares it with observed outcomes.
+
+**CBCM (control-based counterfactual method).** A method that uses comparison units to construct a counterfactual.
+
+**Clustering.** Dependence among observations in the same group, such as pupils in a school.
+
+**Cluster-robust standard errors.** Standard errors that allow errors to be related within clusters, such as schools or states.
 
 **Cohort.** A group of units first treated in the same period.
 
-**Common support.** The region in which comparable treated and untreated observations exist.
+**Common support.** The covariate profiles for which the treatment comparisons required by the estimand are available.
 
-**Compliers.** In a binary-instrument, binary-treatment setting, units that would receive treatment when $Z_i=1$ but not when $Z_i=0$: $D_i(1)=1$ and $D_i(0)=0$. These are potential treatment statuses, not two observed decisions for the same unit.
+**Compliers.** Units that would take treatment under $Z_i=1$ but not under $Z_i=0$.
 
-**Confidence interval.** A range expressing uncertainty about an estimated parameter.
+**Conditional independence assumption (CIA).** In selection-on-observables designs, the relevant potential outcomes are independent of treatment given pre-treatment covariates. Also called unconfoundedness.
 
-**Confounder.** A variable related to both treatment assignment and potential outcomes.
+**Conditional parallel trends.** Parallel untreated trends among units with the same pre-treatment characteristics.
 
-**Convex hull.** The set of weighted averages that can be constructed from donor units using non-negative weights that sum to one.
+**Confidence interval.** An interval produced by a procedure designed to cover the true parameter at a stated rate across repetitions.
+
+**Confounder.** A factor that can distort a causal comparison because it influences both treatment and the outcome.
+
+**Consistency.** The observed outcome equals the potential outcome under the treatment condition actually experienced.
+
+**Constrained least squares.** Minimization of squared discrepancies subject to restrictions, such as non-negative donor weights summing to one.
 
 **Control group.** Units used to approximate what would have happened without treatment.
 
+**Controlled ITS.** An interrupted time series that also uses an unaffected comparison series to account for shared changes.
+
+**Convex hull.** The set of weighted averages that can be constructed from donor units using non-negative weights that sum to one.
+
+**Correlation.** A unit-free measure of linear association, ranging from $-1$ to $1$ when defined.
+
 **Counterfactual.** The potential outcome that is not observed under the treatment status actually received.
+
+**Covariance.** The expected product of two variables' deviations from their means.
 
 **Covariate.** An observed characteristic included in the analysis.
 
+**Covariate balance.** Similarity of pre-treatment covariate distributions across the groups being compared.
+
+**Cross-fitting.** Constructing each observation's auxiliary predictions using models trained on other observations.
+
 **Cross-validation.** A procedure for evaluating predictive performance by repeatedly training a model on part of the data and testing it on held-out observations.
 
-**Data-generating process (DGP).** The set of rules that produces simulated or conceptual data.
+**Cutoff.** The threshold at which eligibility, treatment status, or treatment probability changes in an RD design.
+
+### D to H {#glossary-d-h .unnumbered .unlisted}
+
+**Data-generating process (DGP).** The mechanism that produces observed or simulated data.
+
+**DDD (triple differences).** A difference between two DiD comparisons, for example across eligible and ineligible groups.
+
+**Defiers.** Units that would take treatment under $Z_i=0$ but not under $Z_i=1$, the opposite response to compliers.
 
 **Dependent variable.** The outcome variable explained or predicted by a model.
 
+**DiD (difference-in-differences).** A comparison of outcome changes between treated and control groups.
+
+**DIM (difference in means).** The mean outcome in one group minus the mean in another.
+
+**Direct effect.** In a spillover design, the effect of changing own treatment while holding exposure to others' treatment fixed.
+
+**DML (double/debiased machine learning).** An approach combining flexible nuisance models with orthogonalization and typically cross-fitting to estimate a causal parameter.
+
 **Donor pool.** The untreated units available for constructing a synthetic control.
+
+**Donor weights.** The shares of individual comparison units in a synthetic control.
+
+**Dummy variable.** An indicator coded 1 if a condition holds and 0 otherwise.
 
 **Endogeneity.** Dependence between an explanatory variable and unobserved determinants of the outcome.
 
+**Estimand.** The precisely defined quantity the analysis aims to learn.
+
 **Estimate.** The numerical result obtained by applying an estimator to data.
+
+**Estimation.** Using a sample and a specified statistical procedure to approximate an estimand.
 
 **Estimator.** A statistical rule used to estimate a parameter or estimand.
 
-**Estimand.** The precisely defined quantity the analysis aims to learn.
+**Event study.** In this book, a design that compares changes around treatment adoption and reports estimates by time relative to adoption.
 
-**Exogeneity.** A condition under which the relevant variation in an explanatory variable is unrelated to unobserved outcome determinants.
+**Event time.** Calendar period minus the first treatment period for the relevant cohort.
+
+**Ex-ante evaluation.** Assessment of a proposed policy before implementation.
+
+**Exclusion restriction.** The instrument can affect the outcome only through the treatment under study.
+
+**Exogeneity.** The variation used for estimation is unrelated to otherwise unaccounted-for determinants of the outcome, under the design's assumptions.
 
 **Expected value.** The probability-weighted population average of a random variable.
 
 **Explanatory variable.** A variable used to explain or predict an outcome.
 
+**Ex-post impact evaluation.** Assessment of the causal effects of an intervention that has taken place.
+
 **Exposure mapping.** A rule that summarizes how a unit is exposed to other units' treatment.
+
+**Exposure rings.** Distance bands used to describe potential exposure to treatment at nearby locations.
+
+**External validity.** The extent to which results apply to other populations or settings.
 
 **Extrapolation.** Prediction outside the empirically supported range of the data.
 
-**Fixed effects.** Indicator variables absorbing persistent unit differences or common time shocks.
+**FBCM (forecast-based counterfactual method).** A method that forecasts the untreated outcome from pre-treatment information.
 
 **First stage.** In an IV design, the relationship between the instrument and the treatment.
 
-**Group-time treatment effect.** The effect for a specific treatment cohort in a specific time period.
+**First-stage F-statistic.** A diagnostic for the contribution of the excluded instruments to the treatment regression, conditional on included controls.
 
-**Identification.** The possibility of recovering a causal parameter from observed data under stated assumptions.
+**Fixed effects.** Indicator variables absorbing persistent unit differences or common time shocks.
 
-**Instrument.** A variable used to isolate plausibly exogenous treatment variation.
+**Forbidden comparison.** In staggered DiD, using already-treated units as controls for units treated later.
+
+**Forecast horizon.** Number of periods between the forecast origin and the date being predicted.
+
+**Fundamental problem of causal inference.** We cannot observe the same unit's outcome under two alternative treatments in the same circumstances.
+
+**Fuzzy RD.** A design in which crossing the cutoff changes the probability of treatment without determining receipt completely.
+
+**GPS (generalized propensity score).** For continuous treatment, the conditional density at a given dose, not the probability of receiving that exact dose.
+
+**Group-time average treatment effect.** $ATT(g,t)$, the average effect in period $t$ for units first treated in period $g$.
+
+**Heterogeneous treatment effects (HTEs).** Treatment effects that vary across units, groups, or periods.
+
+**Heteroskedasticity.** Variation in the conditional variance of the error term across observations.
+
+**Honesty.** In a causal tree, using separate observations to choose splits and estimate effects within leaves.
+
+### I to M {#glossary-i-m .unnumbered .unlisted}
+
+**Identification.** Whether the observed data distribution and stated assumptions uniquely determine the quantity of interest.
+
+**Indirect effect.** In a spillover design, the effect of changing exposure to others' treatment while holding own treatment fixed.
+
+**Instrument.** A variable used to isolate a source of treatment variation, such as draft eligibility for military service.
+
+**Instrumental variables (IV).** A design that uses an instrument to isolate treatment variation under assumptions including relevance, exogeneity, and exclusion.
+
+**Interaction term.** A product of variables that lets the association with one variable depend on another.
 
 **Interference.** A situation in which one unit's outcome depends on other units' treatments.
 
-**LASSO.** A penalized regression method that shrinks coefficients and can perform variable selection.
+**Internal validity.** The credibility of a causal conclusion for the units and setting studied.
+
+**IPW (inverse probability weighting).** Reweighting observations using treatment probabilities to represent the target population.
+
+**ITE (individual treatment effect).** The difference between two potential outcomes for one unit, $\Delta_i=Y_i(1)-Y_i(0)$.
+
+**ITS (interrupted time series).** A design comparing an outcome's path after an intervention with the path expected without it.
+
+**ITT (intention-to-treat effect).** Average effect of being assigned or offered treatment, regardless of take-up.
+
+**Kernel.** A rule assigning weights according to distance, for example distance from an RD cutoff.
+
+**Kitchen sink regression.** A regression including many available controls, sometimes without a clear rationale for which variables to adjust for.
+
+**LASSO (least absolute shrinkage and selection operator).** A regression method that penalizes the absolute size of coefficients and can shrink some to zero.
+
+**LATE (local average treatment effect).** In this book, an average effect for a design-specific subgroup: compliers in binary IV, units at the cutoff in sharp RD, and compliers at the cutoff in fuzzy RD.
 
 **Latent variable.** A variable that affects the data-generating process but is not directly observed by the analyst.
 
-**LATE (local average treatment effect).** In a binary-instrument, binary-treatment IV design, the average treatment effect for compliers, under the relevant identifying assumptions. A sharp RD design identifies the average treatment effect at the assignment cutoff; a fuzzy RD design identifies the effect for compliers at that cutoff. Observations near the cutoff are used to estimate these effects, but the causal target is defined at the cutoff itself.
+**Law of large numbers.** Under suitable conditions, a sample average approaches its expected value as the sample grows.
 
-**mtry.** In a random forest, the number of covariates randomly considered at each split of each tree.
+**Leads and lags.** In Chapter 7, leads precede treatment ($\ell<0$) and positive lags follow its onset ($\ell>0$). Event time zero is the first treated period.
+
+**Leaf.** A final subgroup in a tree, reached by following its splitting rules.
+
+**Local linear regression.** Fitting a straight line using nearby observations, separately on each side in an RD design.
+
+**MAE (mean absolute error).** Average absolute difference between observed and predicted values.
+
+**Marginal effect.** For a continuous treatment, the slope of the average dose-response function at a specified dose.
+
+**Matching.** Selecting one or more comparable units to approximate a missing counterfactual.
+
+**Mediator.** An intermediate variable through which treatment may affect the outcome.
+
+**MLCM (Machine Learning Control Method).** An approach that learns from untreated observations to predict missing untreated outcomes for treated units.
+
+**Moderator.** A characteristic across which the size or direction of the treatment effect varies.
+
+**Moment.** A model quantity, such as a mean, or its empirical counterpart. In structural estimation, estimated policy responses can also serve as empirical targets.
+
+**Monitoring.** Tracking implementation, coverage, or outputs without necessarily estimating causal effects.
+
+**Monotonicity.** With a binary instrument coded to encourage treatment, $D_i(1)\geq D_i(0)$ for every unit. This rules out defiers.
+
+**MSE (mean squared error).** Average squared error. For an estimator, its expected squared distance from the target equals its variance plus squared bias.
+
+**MTE (marginal treatment effect).** Average effect of a binary treatment at a given level of unobserved resistance to participation and given observed characteristics.
+
+**mtry.** Number of candidate predictors considered at each split in a random forest.
+
+**Multiple testing.** Testing several hypotheses, which can increase the chance of at least one false positive.
+
+### N to R {#glossary-n-r .unnumbered .unlisted}
+
+**Never-takers.** Units that would not take treatment under either value of a binary instrument.
 
 **Never-treated units.** Units that never receive treatment during the observation window.
 
+**Non-compliance.** Treatment received differs from treatment assigned for some units.
+
 **Not-yet-treated units.** Units that have not yet received treatment at a given time but will receive it later.
 
-**Nuisance component.** An auxiliary quantity, such as a propensity score or outcome model, used to estimate a causal parameter.
+**Nuisance function.** An auxiliary quantity, such as a propensity score or outcome regression, used to estimate the causal target.
+
+**Null hypothesis.** The claim evaluated by a statistical test, often that an effect is zero.
 
 **OLS (ordinary least squares).** A regression estimator that minimizes the sum of squared residuals.
 
-**Orthogonalization.** A strategy that makes a causal estimate less sensitive to small errors in auxiliary prediction models.
+**Omitted variable bias.** Distortion of a regression coefficient caused by leaving out a relevant factor associated with the regressor after adjustment for the other controls.
+
+**Orthogonalization.** A way to make causal estimation less sensitive to small errors in the auxiliary prediction models.
 
 **Outcome.** The variable whose response to treatment is being studied.
+
+**Overall effect.** In Chapter 13, the population-average effect of a policy allocation relative to no policy, including spillovers.
+
+**Overfitting.** Learning patterns specific to the training data that do not generalize to new observations.
 
 **Overlap.** The availability of relevant comparisons across treatment states or intensities.
 
 **Panel data.** Data following the same units over multiple periods.
 
+**Parallel trends.** The assumption that, without treatment, group means would have changed by the same amount on the chosen outcome scale.
+
 **Parameter.** A characteristic of a population, such as a population average treatment effect.
 
-**Parallel trends.** The assumption that treated and comparison units would have followed the same average untreated trend.
+**Partial interference.** An assumption allowing spillovers within groups but not across them.
 
-**Placebo test.** A diagnostic that applies a method where no effect should be found.
+**Percentage point.** An absolute difference of 0.01 between proportions, such as a rise from 0.10 to 0.11.
+
+**Placebo test.** A diagnostic comparison where the intervention should have no effect.
 
 **Potential outcome.** The outcome a unit would experience under a specified treatment condition.
 
-**Prediction model.** A model used to forecast an outcome.
-
 **Prediction interval.** A range expressing uncertainty about a future or counterfactual outcome.
 
-**Propensity score.** The conditional probability of receiving treatment given observed covariates.
+**Prediction model.** A model that uses available information to predict an unknown outcome.
 
-**Random assignment.** Assignment of treatment through a known random mechanism.
+**Predictor weights.** In SCM, the relative importance of the predictors used to assess the match.
+
+**Pre-treatment fit.** Closeness of an estimated counterfactual path to the observed path before treatment.
+
+**Process evaluation.** An assessment of how an intervention was implemented and what helped or hindered delivery.
+
+**Propensity score.** Probability of receiving treatment conditional on observed pre-treatment characteristics.
+
+**PSM (propensity score matching).** Matching treated and untreated units with similar estimated propensity scores.
+
+**p-value.** Probability, under the null hypothesis and test assumptions, of a test statistic at least as extreme as the observed one.
+
+**Random assignment.** Allocation to treatment or control by a known random procedure. Receipt may differ from assignment.
 
 **Random forest.** A prediction method that averages many decision trees.
 
+**Random seed.** A starting value used to reproduce a sequence of simulated draws.
+
+**RCT (randomized controlled trial).** An experiment in which treatment and control conditions are assigned at random.
+
+**RD (regression discontinuity).** A design exploiting a change in treatment or its probability at a cutoff.
+
+**Reduced form.** In IV, the relationship between the instrument and the outcome, without conditioning on treatment received.
+
+**Reference period.** The baseline for a comparison. A zero shown for the normalized event-study baseline is not an estimated effect.
+
+**Regression adjustment.** Using an outcome regression to account for observed differences between groups.
+
 **Regression coefficient.** A number summarizing a conditional association within a regression model.
 
-**Reference period.** The omitted baseline period against which event-study coefficients are compared.
+**Regularization.** Limiting model complexity, often by penalizing large coefficients.
 
-**Reduced form.** In an IV design, the relationship between the instrument and the outcome.
+**Relevance.** In IV, the requirement that the instrument shift treatment, accounting for the included controls.
 
 **Residual.** The difference between an observed outcome and its fitted value.
 
-**RMSE.** Root mean squared error, a measure of prediction accuracy based on squared prediction errors.
+**Residualization.** Subtracting the part of a variable predicted by other variables, typically using a regression.
 
-**Selection bias.** Bias caused by systematic differences between treated and comparison units.
+**Reverse causality.** A situation in which the outcome influences the variable used to explain it.
 
-**Simulation.** An artificial data example in which the true causal effect is known by construction.
+**RMSE (root mean squared error).** Square root of the average squared error, in the same units as the outcome.
+
+**RMSPE (root mean squared prediction error).** RMSE for predictions. In SCM, pre-treatment RMSPE summarizes the gaps before treatment.
+
+**Running variable.** The score used to assign units to either side of an RD cutoff. Also called the forcing variable.
+
+### S to W {#glossary-s-w .unnumbered .unlisted}
+
+**SCM (synthetic control method).** A method that combines donor units to approximate the treated unit's outcome without treatment.
+
+**SDiD (synthetic difference-in-differences).** A method combining weighting of units and periods with a comparison of outcome changes.
+
+**Selection bias.** In a comparison targeting the ATT, the difference between group means that would have existed without treatment.
+
+**Semiparametric model.** A model combining a fixed set of parameters with a component whose functional form is left flexible.
+
+**Serial correlation.** Dependence over time reflected in correlation between observations or errors at different dates.
+
+**Sharp RD.** A design in which crossing the cutoff determines treatment receipt.
+
+**Simulation.** Generation of artificial observations from a specified process, often with a known treatment effect.
 
 **Spillover effect.** An indirect effect of treatment on another unit.
 
-**Standard deviation.** A measure of dispersion expressed in the outcome's original units.
+**Staggered adoption.** A rollout in which different units first receive treatment at different times.
 
-**Standard error.** A measure of an estimator's sampling variability.
+**Standard deviation.** A measure of dispersion in the variable's original units.
+
+**Standard error.** Standard deviation of an estimator across repetitions of a study.
+
+**Standardized mean difference (SMD).** Difference between two means divided by a reference standard deviation.
+
+**Statistical independence.** Knowing one variable's value does not change the probability distribution of the other.
+
+**Statistical power.** Probability of rejecting a null hypothesis when a specified alternative is true.
 
 **Statistical significance.** Rejection of a specified null hypothesis at a chosen significance level.
 
-**SUTVA.** The assumption of well-defined treatment versions and, in its basic form, no interference between units.
+**Structural model.** A model of how behavior or decisions generate outcomes, used to evaluate mechanisms or alternative policies.
+
+**SUTVA (stable unit treatment value assumption).** No hidden treatment versions that matter for outcomes and no interference across units.
+
+**Total effect.** In the spillover example, the contrast between treatment with exposure and no treatment with no exposure.
 
 **Treatment.** The intervention, policy, or exposure whose causal effect is being studied.
 
+**Trimming.** Excluding observations with insufficient support, potentially changing the population of interest.
+
 **Tuning parameter.** A parameter chosen to control how an estimation or prediction method behaves.
 
-**Two-stage least squares (2SLS).** The standard regression-based estimator for instrumental-variable designs.
+**TWFE (two-way fixed effects).** In panel data, a regression specification including both unit and time fixed effects.
+
+**Two-stage least squares (2SLS).** An IV estimator that uses treatment predicted by instruments and included controls in the outcome regression.
+
+**Unconfoundedness.** See conditional independence assumption (CIA).
 
 **Unit of analysis.** The entity represented by the observations and targeted by the causal question.
 
+**Validation.** Evaluating a fitted model on observations not used to fit it.
+
+**Variance.** Expected squared distance from a variable's mean.
+
 **Wald ratio.** The ratio between the reduced-form effect and the first-stage effect in a simple IV design.
 
-**Weighted average.** An average in which observations contribute with different importance.
+**Weak instrument.** An instrument with little predictive power for treatment after adjustment for controls.
+
+**Weak unconfoundedness.** With continuous treatment, independence of the potential outcome at each dose and the actual dose, conditional on covariates.
+
+**Weighted average.** A mean in which each observation contributes in proportion to its weight.

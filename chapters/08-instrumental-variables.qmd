@@ -388,15 +388,15 @@ However, a single binary instrument generally identifies only an average across 
 :::
 
 
-## Summary
+## Identification and Estimation in IV
 
-IV estimates causal effects using variation in treatment induced by an instrument that affects the outcome only through treatment and satisfies the other identifying assumptions.
+**Causal estimand.** In the Vietnam draft lottery example, how did military service affect later earnings among men who would serve if draft-eligible but would not serve otherwise? This is the **local average treatment effect (LATE)** for compliers. It need not equal the average effect for all veterans.
 
-The **2SLS estimator** implements this approach by first predicting treatment using the instrument and then using these predicted values to estimate its effect on the outcome.
+**Identification.** We compare men by draft eligibility, not by whether they served. Suppose eligibility was as good as randomly assigned, induced some men to serve, deterred no one from serving, and affected earnings only through military service. Under these assumptions, eligibility changes earnings only for compliers. The difference in service rates identifies their share of the population. Dividing the difference in mean earnings by that share recovers the average effect of service for compliers, even though we cannot tell who they are individually.
 
-With binary instruments and treatments, IV identifies the **LATE for compliers** under the appropriate assumptions. More generally, its causal interpretation depends on which units respond to the instrument and how their treatment changes.
+**Estimation.** In the illustrative sample, draft-eligible men earn \$1,875 less on average than ineligible men (**reduced form**). The share who served is 50% versus 12.5%, a difference of 0.375 (**first stage**). The **Wald estimate** is therefore $-1{,}875/0.375=-5{,}000$ dollars. With this single binary instrument and no covariates, two-stage least squares gives the same estimate.
 
-Let me conclude by stressing that a valid instrument must satisfy the **exclusion restriction**: it must affect the outcome only through treatment. In practice, this condition is often difficult to justify, as variables that influence treatment may also affect outcomes through other channels. Researchers should therefore carefully examine these alternative explanations and provide convincing theoretical and institutional arguments for the exclusion restriction, rather than relying solely on the instrument's ability to predict treatment.
+**A strong first stage does not establish the exclusion restriction.** If draft eligibility also encouraged some men to stay in school to avoid the draft, their earnings could change even if they never served.
 
 ::: {.callout-note appearance="simple"}
 ## Software packages

@@ -567,10 +567,22 @@ window.Quarto = {
   <li><a href="#when-scm-is-useful" id="toc-when-scm-is-useful" class="nav-link" data-scroll-target="#when-scm-is-useful"><span class="header-section-number">10.8</span> When SCM is useful</a></li>
   <li><a href="#example-the-economic-effects-of-german-reunification" id="toc-example-the-economic-effects-of-german-reunification" class="nav-link" data-scroll-target="#example-the-economic-effects-of-german-reunification"><span class="header-section-number">10.9</span> Example: The Economic Effects of German Reunification</a></li>
   <li><a href="#recent-developments" id="toc-recent-developments" class="nav-link" data-scroll-target="#recent-developments"><span class="header-section-number">10.10</span> Recent developments</a></li>
-  <li><a href="#summing-up" id="toc-summing-up" class="nav-link" data-scroll-target="#summing-up"><span class="header-section-number">10.11</span> Summing up</a></li>
+  <li><a href="#identification-and-estimation-in-scm" id="toc-identification-and-estimation-in-scm" class="nav-link" data-scroll-target="#identification-and-estimation-in-scm"><span class="header-section-number">10.11</span> Identification and Estimation in SCM</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/augustocerqua/Back-to-basics-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<div class="book-purchase-box">
+  <div class="book-purchase-title">Get the book</div>
+  <a href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <img src="../images/book_cover_v3.png" alt="The Backbone of Impact Evaluation Methods book cover">
+  </a>
+  <a class="book-purchase-button" href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF Edition
+  </a>
+  <div class="book-purchase-caption">Available on Leanpub</div>
+</div>
+
+</div></div></div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
 
@@ -811,11 +823,12 @@ Figure&nbsp;10.1: Before reunification, actual West Germany and synthetic West G
 </div>
 <p>Extensions of SCM can accommodate <strong>multiple treated units</strong>, including settings with <strong>staggered adoption</strong>, in which units first receive treatment at different times <span class="citation" data-cites="cattaneo2025uncertainty">(<a href="references.html#ref-cattaneo2025uncertainty" role="doc-biblioref">Cattaneo et al. 2025</a>)</span>. This makes synthetic-control-inspired methods applicable to a broader range of policy evaluation settings, where several regions, municipalities, firms, or individuals may be exposed to the treatment either simultaneously or sequentially. The basic logic, however, remains the same: the goal is to construct credible counterfactual trajectories against which the observed post-treatment outcomes of treated units can be compared. In this sense, the event-study and synthetic-control literatures are increasingly converging toward a unified framework for estimating dynamic treatment effects in panel data settings.</p>
 </section>
-<section id="summing-up" class="level2 page-columns page-full" data-number="10.11">
-<h2 data-number="10.11" class="anchored" data-anchor-id="summing-up"><span class="header-section-number">10.11</span> Summing up</h2>
-<p>SCM is a powerful way to make counterfactual construction explicit. It is particularly useful when the treatment affects one aggregate unit and no single untreated unit provides a convincing comparison.</p>
-<p>One of SCM’s main strengths is that it is specifically designed to estimate causal effects even when there is only <strong>one treated unit</strong>. Another important advantage is its transparency: SCM shows which untreated units contribute to the counterfactual, how much weight each receives, and how closely their weighted combination reproduces the treated unit’s outcomes before treatment.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;Other evaluation methods can also be adapted to settings with a single treated unit, but SCM was specifically developed to construct a credible counterfactual in such cases.</p></div></div><p>At the same time, SCM is not a magic formula. Its credibility depends on the quality of the donor pool, the length and informativeness of the pre-treatment period, the absence of spillovers (as for all control-based counterfactual methods), and the ability of the synthetic control to reproduce the treated unit before the treatment.</p>
+<section id="identification-and-estimation-in-scm" class="level2" data-number="10.11">
+<h2 data-number="10.11" class="anchored" data-anchor-id="identification-and-estimation-in-scm"><span class="header-section-number">10.11</span> Identification and Estimation in SCM</h2>
+<p><strong>Causal estimand.</strong> How much higher or lower was West Germany’s GDP per capita in 2003 than it would have been without reunification in 1990? This is an <strong>individual treatment effect (ITE)</strong> for a particular year. Here, the individual unit is West Germany, not a person. We can ask the same question for each year after reunification.</p>
+<p><strong>Identification.</strong> No single country needs to resemble West Germany closely. What matters is whether a weighted combination of countries that tracked West Germany before 1990 would have continued to track it <strong>without reunification</strong>. This requires donors unaffected by reunification and a stable relationship between their economies and West Germany’s. A close fit over many years before 1990 supports this argument, but cannot establish it.</p>
+<p><strong>Estimation.</strong> We estimate the donor weights by <strong>constrained least squares</strong>. For each pre-1990 predictor, we calculate the gap between West Germany and the weighted average of the donor countries. We choose the donor weights that minimize the weighted sum of these squared gaps. The <strong>predictor weights</strong> determine how much each gap counts. The <strong>donor weights</strong> determine each country’s share of synthetic West Germany and must be non-negative and sum to one. We keep these shares fixed from 1990 onward. To estimate the effect in 2003, we subtract synthetic West Germany’s GDP per capita in 2003 from West Germany’s observed GDP per capita that year.</p>
+<p><strong>Why does the donor pool matter?</strong> Suppose reunification also raised GDP per capita in a country receiving substantial weight. This would raise the synthetic comparison and make the estimated effect on West Germany more negative, even with a perfect pre-1990 fit.</p>
 <div class="callout callout-style-simple callout-note callout-titled" title="Key SCM formulae">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

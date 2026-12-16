@@ -97,7 +97,7 @@ RD does not compare all treated and untreated units. It compares units near the 
 
 This is important because units far from the cutoff may be very different. A student who obtains a very high exam grade may not be comparable to a student who clearly fails the exam. For example, a student receiving 28 out of 30 is likely to differ substantially from a student receiving 10 out of 30 in terms of preparation, ability, or effort.
 
-Thus, the RD effect is usually interpreted as a **local average treatment effect (LATE)** at the cutoff:
+We call the average effect at the cutoff in a sharp RD design a **local average treatment effect (LATE)**.^[Some scholars reserve *LATE* for the average effect among compliers. As in [Chapter 3](03-causal-parameters.qmd), we use it more broadly for the average effect in a subgroup defined by the research design. In sharp RD, observations just above and below the threshold help us estimate the effect **at the cutoff**, not the average effect over the entire bandwidth.] We denote it by
 
 $$
 \tau_{sharpRD}(c).
@@ -285,13 +285,17 @@ The figure below illustrates the geographic discontinuity exploited in the study
 
 ![Stylized representation of the spatial discontinuity in the West-German *Zonenrandgebiet*. Municipalities just inside the eligible border zone were exposed to the policy, while nearby West-German municipalities just outside were not.](../images/spatial_RD_example_Seidel.png){width=70%}
 
-## Summary
+## Identification and Estimation in RD Designs
 
-An RD design exploits a discontinuous treatment rule. If potential outcomes vary smoothly at the cutoff, units just below and just above the threshold are expected to be similar in all respects except treatment status.
+**Causal estimand.** In the simplified Certificate of Merit example, what is the average effect of receiving the certificate rather than a letter of commendation for students **at the qualifying score**? This is the **local average treatment effect (LATE)** at the cutoff. It may differ from the average effect for all award recipients.
 
-In a sharp RD, treatment changes deterministically at the cutoff. In a fuzzy RD, the cutoff changes the probability of treatment, and the design is interpreted similarly to an instrumental variables strategy.
+**Identification.** In this **sharp RD** example, every student at or above the cutoff receives the certificate. Imagine that everyone received only a letter. Average outcomes might improve with test scores, but we assume they would not jump at the cutoff. We make the same continuity assumption if everyone received the certificate. The jump we observe at the cutoff then identifies the effect of the certificate.
 
-RD is best understood as a design that estimates the causal effect for units close to the threshold.
+**Estimation.** We use **local linear regression**. Within the chosen bandwidth, we regress the outcome on the centered test score, $S_i-c$, fitting a separate line on each side. In the illustration, each student within the bandwidth receives equal weight. A triangular kernel would instead give more weight to students closer to the cutoff. Since $S_i-c=0$ at the qualifying score, each line's intercept gives its prediction at that score. Subtracting the left intercept from the right gives the estimated jump of 10.6 points.
+
+In a **fuzzy RD**, crossing the cutoff changes only the probability of receiving the certificate. We divide the outcome jump by the jump in that probability. Under the additional IV assumptions, this estimates the effect for compliers at the cutoff.
+
+**What if a scholarship is also awarded at the same cutoff?** The discontinuity in the outcome may reflect the combined effect of receiving the certificate and the financial support. Even with a very narrow bandwidth, we cannot disentangle the two effects because both treatments are assigned at the same cutoff.
 
 ::: {.callout-note appearance="simple"}
 ## Software packages

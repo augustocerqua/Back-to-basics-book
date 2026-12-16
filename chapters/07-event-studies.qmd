@@ -367,11 +367,17 @@ The conclusion is clearly not credible. Serie A and Serie B teams differ substan
 The example illustrates an important limitation of event-study diagnostics: pre-treatment estimates close to zero do not prove that the **parallel-trends assumption** is valid. They show only that treated and control units followed similar trends before treatment, whereas the key assumption concerns the counterfactual post-treatment period, namely how treated outcomes would have evolved relative to control outcomes *after treatment, in the absence of treatment*. Pre-treatment estimates are therefore useful diagnostic evidence, but they cannot replace a substantive justification of the comparison group. **Researchers should always explain why treated and control units would have followed similar trends in the absence of treatment. This requires examining relevant pre-treatment characteristics, considering whether the two groups would respond similarly to shocks unrelated to treatment during the post-treatment period, and providing institutional arguments to support the credibility of these assumptions.**
 :::
 
-## Summary
+## Identification and Estimation in Event Studies
 
-Event studies extend DiD by examining treatment effects relative to the timing of treatment adoption. They are especially useful in staggered-adoption settings, where treatment effects may differ across cohorts and evolve over time.
+**Causal estimand.** Schools A and B started tutoring in 2024, school C started in 2025, and school D never introduced it. What was the average effect on test scores in the **second year of tutoring** for A and B? This is $ATT(2024,2025)$: the effect in 2025 for the cohort that started in 2024.
 
-Modern event-study estimators address the challenges of staggered adoption and heterogeneous treatment effects by constructing credible comparisons between treated cohorts and never-treated or not-yet-treated units, and transparently aggregating the resulting effects. Unlike traditional TWFE regressions, which may rely on problematic comparisons and implicit weights, these approaches make it easier to understand what is being estimated. Researchers should therefore clearly identify the comparison groups, define the target causal estimands, and explain how treatment effects are aggregated across cohorts and over time.
+**Identification.** School C can serve as a control in 2024, but by 2025 it too offers tutoring. School D remains untreated. For each comparison, we assume that, without tutoring, average scores in the treated cohort would have changed by the same amount as in its control group (**parallel trends**). We also assume no anticipation and no spillovers across schools.
+
+**Estimation.** Following **Callaway and Sant'Anna**, we first estimate a separate DiD for each cohort and post-treatment year, then average the estimates by event time. In this example without covariates, we can run a **two-period OLS regression** for each comparison. For $ATT(2024,2025)$, we use only schools A, B, and D in 2023 and 2025. We regress each school's average test score on a constant, an indicator for the 2024 cohort, an indicator for 2025, and their interaction. If scores rose by 7 points on average in A and B and by 2 in D, the estimated interaction coefficient is $7-2=5$ points.
+
+For the first year of tutoring ($\ell=0$), we combine two estimates: the effect for A and B in 2024 and the effect for C in 2025. Giving each school equal weight gives the two cohorts weights of $2/3$ and $1/3$, respectively.
+
+**Who contributes to each point on the plot?** If the data end in 2025, all three treated schools contribute to the first year, but only A and B contribute to the second ($\ell=1$). The plotted effect can therefore change even if the effect within each school stays constant.
 
 ::: {.callout-note appearance="simple"}
 ## Software packages

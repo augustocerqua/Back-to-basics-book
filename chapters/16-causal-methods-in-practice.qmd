@@ -449,7 +449,7 @@ and [`star_observational_no_common_support.csv`](../data/simulations/star_observ
 
 ### A stylized unilateral-divorce reform
 
-The third simulation is inspired by Wolfers's analysis of unilateral divorce laws in the United States [@wolfers2006]. The purpose is not to reproduce the original data or estimates, but to translate the application into a simple setting in which the identifying assumption can be examined directly.
+The third simulation is inspired by Wolfers's analysis of unilateral divorce laws in the United States [@wolfers2006]. The aim is not to replicate the original study, but to reproduce its main features in a simplified setting that allows us to examine how the validity of the identifying assumptions affects the estimated causal effects.
 
 The simulated panel contains 50 states observed annually from 1975 to 1988:
 
@@ -458,7 +458,7 @@ The simulated panel contains 50 states observed annually from 1975 to 1988:
 - the four years from 1975 to 1978 form the pre-reform period;
 - the ten years from 1979 to 1988 form the post-reform period.
 
-The outcome is the annual number of divorces per 1,000 people. Treated states have higher divorce rates even before the reform. This baseline difference does not invalidate DiD because state fixed effects absorb permanent differences in outcome levels. What matters is whether, without the reform, the two groups would have followed the same average trend.
+The outcome is the annual number of divorces per 1,000 people. Treated states have higher divorce rates even before the reform. This baseline difference does not invalidate DiD because state fixed effects absorb permanent differences in outcome levels. What matters is whether the outcomes of the two groups would have evolved along parallel trends, on average, in the absence of the reform.
 
 The treatment effect is homogeneous and constant in this stylized example. Once the reform is introduced, it raises the divorce rate in every treated state by
 
@@ -470,7 +470,7 @@ divorces per 1,000 people in every post-reform year.
 
 ### Ideal case: credible parallel trends
 
-In the ideal setting, treated and control states have different average outcome levels but share the same untreated outcome trend. Common time shocks affect both groups equally. Therefore, the change observed among control states provides a credible estimate of the change that treated states would have experienced without the reform.
+In the ideal setting, treated and control states differ in their average outcome levels but would have followed parallel trends in the absence of the reform. Common time shocks affect both groups equally. Therefore, the average change in outcomes observed among control states provides a credible estimate of the average change that treated states would have experienced had they not implemented the reform.
 
 With a single treated cohort, the DiD effect can be estimated using the following TWFE model:
 
@@ -540,8 +540,7 @@ Because four pre-treatment years, from 1975 to 1978, are available, we can estim
 ```r
 pretrend_model <- lm(
   divorce_rate ~ treated_state + event_time + treated_state:event_time,
-  data = subset(failure_data, event_time < 0)
-)
+  data = subset(failure_data, event_time < 0))
 ```
 
 The coefficient on `treated_state:event_time` measures the difference between the pre-treatment slopes of treated and control states. The results are shown in @tbl-did-pretrends.
@@ -554,12 +553,12 @@ The coefficient on `treated_state:event_time` measures the difference between th
 
 : Pre-treatment trend diagnostics {#tbl-did-pretrends}
 
-In the ideal dataset, the estimated difference in slopes is close to zero. In the failure dataset, it is close to the true differential trend of 0.06 and its confidence interval excludes zero. This diagnostic reveals the problem in the simulation. In real applications, however, the absence of a statistically significant pre-trend does not prove that parallel trends would have continued after treatment: pre-treatment data may be noisy or cover too few periods to detect meaningful violations.
+In the ideal dataset, the estimated difference in slopes is close to zero. In the failure dataset, it is close to the true differential trend of 0.06 and its confidence interval excludes zero. This diagnostic reveals the problem in the simulation. In real applications, however, the absence of statistically significant pre-treatment differences in trends does not guarantee that parallel trends would have continued after treatment. Pre-treatment data may be noisy or cover too few periods to detect meaningful differences. More importantly, even if the two groups followed perfectly parallel trends before treatment, new shocks or changes in economic, demographic, or institutional conditions may affect the two groups differently after treatment. Evidence of parallel pre-treatment trends therefore supports the plausibility of the identifying assumption but cannot establish its validity.
 
 ::: {.callout-warning appearance="simple"}
-### What exactly fails when trends are not parallel?
+### Violating parallel trends: an identification failure
 
-The TWFE regression still returns a coefficient, but the coefficient no longer isolates the reform's causal effect. It combines the true ATT with the change that would have occurred anyway because the control group was following a different trend. More observations and smaller standard errors do not repair this identification failure.
+The TWFE regression still produces a coefficient, but this coefficient no longer isolates the reform's causal effect. Instead, it combines the true ATT with differences in how the outcomes of treated and control states would have evolved in the absence of the reform. Increasing the sample size may reduce standard errors, but it does not eliminate the bias arising from the violation of the identifying assumption.
 :::
 
 ### Main lessons from the DiD simulation
@@ -798,11 +797,10 @@ wald_ratio <- coef(reduced_form_model)["draft_eligible"] /
 
 iv_model <- ivreg::ivreg(
   annual_earnings_thousands ~ served_military | draft_eligible,
-  data = ideal_data
-)
+  data = ideal_data)
 ```
 
-The service rate is 45.5% among draft-eligible individuals and 9.7% among ineligible individuals. The estimated first stage is therefore 0.358: eligibility raises military service by 35.8 percentage points. This estimate is close to the 35% share of compliers in the simulated population.
+The service rate is 45.5% among draft-eligible individuals and 9.7% among ineligible individuals (the always treated). The estimated first stage is therefore 0.358: eligibility raises military service by 35.8 percentage points. This estimate is close to the 35% share of compliers in the simulated population.
 
 The reduced-form effect on earnings is $-1.710$ thousand dollars. Dividing this quantity by the first stage gives
 
@@ -824,7 +822,7 @@ The calculation does not reveal the effects for always-takers or never-takers be
 
 We now introduce a hypothetical failure scenario for illustrative purposes, rather than as a description of the historical lottery. We retain the same individuals, principal strata, potential earnings, treatment effects, and treatment response to eligibility. However, lottery order is now partly determined by latent ability: individuals with lower latent ability are more likely to be draft eligible.
 
-The instrument remains relevant and the first stage remains large. It also has no direct structural effect on earnings, and monotonicity continues to hold. What fails is **instrument independence**. Draft-eligible and ineligible individuals now differ in characteristics that would affect earnings even if nobody served.
+The instrument remains relevant, with a large first-stage effect. It continues to satisfy the exclusion restriction, as it affects earnings only through its impact on treatment receipt. The monotonicity assumption also continues to hold. What fails is **instrument independence**. Draft-eligible and ineligible individuals now differ in characteristics that would affect earnings even if nobody served.
 
 @fig-iv-vietnam-draft-simulation summarizes the two settings.
 
@@ -1053,8 +1051,7 @@ In the R script, all pre-2019 outcomes are used to choose the weights:
 ```r
 weights <- scm_solve_weights(
   treated_pre = slovenia_pre,
-  donor_pre = donor_matrix_pre
-)
+  donor_pre = donor_matrix_pre)
 
 synthetic_slovenia <- as.vector(donor_matrix %*% weights)
 estimated_effect <- observed_slovenia - synthetic_slovenia
@@ -1205,8 +1202,7 @@ ideal_fit <- CausalArima::CausalArima(
   order = c(1, 0, 0),
   xreg = seasonal_covariates,
   nboot = 1000,
-  alpha = 0.05
-)
+  alpha = 0.05)
 ```
 
 The model is fitted only on the 50 pre-treatment outcomes. It then produces 10 forecasts of the accident rate that would be expected if the pre-treatment process continued without the reform. These forecasts form the estimated counterfactual path.

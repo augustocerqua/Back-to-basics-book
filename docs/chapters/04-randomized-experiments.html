@@ -566,10 +566,22 @@ window.Quarto = {
   <li><a href="#ab-tests" id="toc-ab-tests" class="nav-link" data-scroll-target="#ab-tests"><span class="header-section-number">4.3</span> A/B tests</a></li>
   <li><a href="#threats-to-internal-validity" id="toc-threats-to-internal-validity" class="nav-link" data-scroll-target="#threats-to-internal-validity"><span class="header-section-number">4.4</span> Threats to Internal Validity</a></li>
   <li><a href="#threats-to-external-validity" id="toc-threats-to-external-validity" class="nav-link" data-scroll-target="#threats-to-external-validity"><span class="header-section-number">4.5</span> Threats to External Validity</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.6</span> Summary</a></li>
+  <li><a href="#identification-and-estimation-in-rct" id="toc-identification-and-estimation-in-rct" class="nav-link" data-scroll-target="#identification-and-estimation-in-rct"><span class="header-section-number">4.6</span> Identification and Estimation in RCT</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/augustocerqua/Back-to-basics-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<div class="book-purchase-box">
+  <div class="book-purchase-title">Get the book</div>
+  <a href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <img src="../images/book_cover_v3.png" alt="The Backbone of Impact Evaluation Methods book cover">
+  </a>
+  <a class="book-purchase-button" href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF Edition
+  </a>
+  <div class="book-purchase-caption">Available on Leanpub</div>
+</div>
+
+</div></div></div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
 
@@ -864,21 +876,12 @@ E[Y_i^{obs}\mid W_i=0],
 </div>
 </div>
 </section>
-<section id="summary" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.6</span> Summary</h2>
-<p>In the randomized design considered here, all units have the same probability of treatment assignment and comply with their assignment. Treatment receipt <span class="math inline">\(D_i\)</span> therefore coincides with randomized assignment <span class="math inline">\(W_i\)</span> and is independent of potential outcomes:</p>
-<p><span class="math display">\[
-(Y_i(1),Y_i(0)) \perp D_i.
-\]</span></p>
-<p>This allows the researcher to estimate the ATE for the experimental population using a simple difference in mean outcomes:</p>
-<p><span class="math display">\[
-\widehat{\tau}_{RCT}
-=
-\overline{Y}^{obs}_{D=1}
--
-\overline{Y}^{obs}_{D=0}.
-\]</span></p>
-<p>The main strength of RCTs is that randomization addresses selection bias by design. Their limitations are that they can be difficult or impossible to implement in social science and public policy settings, and that their credibility may still be affected by practical challenges such as non-compliance, attrition, and behavioral responses. Moreover, their findings may not necessarily generalize to other populations or contexts, raising concerns about external validity.</p>
+<section id="identification-and-estimation-in-rct" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="identification-and-estimation-in-rct"><span class="header-section-number">4.6</span> Identification and Estimation in RCT</h2>
+<p><strong>Causal estimand.</strong> Consider a simplified version of Project STAR with just two class sizes. How much higher or lower would the average test score be if all students in the experiment attended small classes rather than regular-size classes? This is the <strong>average treatment effect (ATE)</strong> for the experimental population.</p>
+<p><strong>Identification.</strong> Suppose students are randomly assigned, all have the same probability of entering a small class, and everyone attends the assigned class. Randomization makes the groups comparable in expectation, even in characteristics we cannot observe, such as motivation. The average score in regular-size classes therefore tells us how students in small classes would have performed, on average, had they attended regular-size classes instead. Under this design, the ATT and the ATE coincide at the population level.</p>
+<p><strong>Estimation.</strong> In the sample, we subtract the average test score of students in regular-size classes from that of students in small classes. This <strong>difference in means</strong> is an unbiased estimator of the ATE, although chance differences between the groups can affect the estimate in any one experiment.</p>
+<p>We could calculate exactly the same difference if parents chose their children’s classes. The arithmetic would be identical, but the groups might now differ systematically in motivation. <strong>Random assignment is what gives the comparison its causal interpretation.</strong></p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">

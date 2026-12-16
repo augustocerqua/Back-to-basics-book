@@ -294,22 +294,12 @@ Clinical trials often restrict eligibility. They may exclude children, pregnant 
 This is one reason why some drugs are not recommended, or are not authorized, for children below a certain age. The problem is not necessarily that the drug is known to be ineffective or harmful for those children. Rather, it may be that the drug has not been adequately tested in that age group. Since children differ from adults in body weight, metabolism, development, and possible side effects, evidence from adult trials cannot always be extrapolated safely.
 :::
 
-## Summary
+## Identification and Estimation in RCT
 
-In the randomized design considered here, all units have the same probability of treatment assignment and comply with their assignment. Treatment receipt $D_i$ therefore coincides with randomized assignment $W_i$ and is independent of potential outcomes:
+**Causal estimand.** Consider a simplified version of Project STAR with just two class sizes. How much higher or lower would the average test score be if all students in the experiment attended small classes rather than regular-size classes? This is the **average treatment effect (ATE)** for the experimental population.
 
-$$
-(Y_i(1),Y_i(0)) \perp D_i.
-$$
+**Identification.** Suppose students are randomly assigned, all have the same probability of entering a small class, and everyone attends the assigned class. Randomization makes the groups comparable in expectation, even in characteristics we cannot observe, such as motivation. The average score in regular-size classes therefore tells us how students in small classes would have performed, on average, had they attended regular-size classes instead. Under this design, the ATT and the ATE coincide at the population level.
 
-This allows the researcher to estimate the ATE for the experimental population using a simple difference in mean outcomes:
+**Estimation.** In the sample, we subtract the average test score of students in regular-size classes from that of students in small classes. This **difference in means** is an unbiased estimator of the ATE, although chance differences between the groups can affect the estimate in any one experiment.
 
-$$
-\widehat{\tau}_{RCT}
-=
-\overline{Y}^{obs}_{D=1}
--
-\overline{Y}^{obs}_{D=0}.
-$$
-
-The main strength of RCTs is that randomization addresses selection bias by design. Their limitations are that they can be difficult or impossible to implement in social science and public policy settings, and that their credibility may still be affected by practical challenges such as non-compliance, attrition, and behavioral responses. Moreover, their findings may not necessarily generalize to other populations or contexts, raising concerns about external validity.
+We could calculate exactly the same difference if parents chose their children's classes. The arithmetic would be identical, but the groups might now differ systematically in motivation. **Random assignment is what gives the comparison its causal interpretation.**

@@ -567,10 +567,22 @@ window.Quarto = {
   <li><a href="#a-did-extension-the-triple-differences-estimator" id="toc-a-did-extension-the-triple-differences-estimator" class="nav-link" data-scroll-target="#a-did-extension-the-triple-differences-estimator"><span class="header-section-number">6.11</span> A DiD Extension: The Triple Differences Estimator</a></li>
   <li><a href="#matching-difference-in-differences" id="toc-matching-difference-in-differences" class="nav-link" data-scroll-target="#matching-difference-in-differences"><span class="header-section-number">6.12</span> Matching Difference-in-Differences</a></li>
   <li><a href="#twfe-with-staggered-adoption" id="toc-twfe-with-staggered-adoption" class="nav-link" data-scroll-target="#twfe-with-staggered-adoption"><span class="header-section-number">6.13</span> TWFE With Staggered Adoption</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.14</span> Summary</a></li>
+  <li><a href="#identification-and-estimation-in-did" id="toc-identification-and-estimation-in-did" class="nav-link" data-scroll-target="#identification-and-estimation-in-did"><span class="header-section-number">6.14</span> Identification and Estimation in DiD</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/augustocerqua/Back-to-basics-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<div class="book-purchase-box">
+  <div class="book-purchase-title">Get the book</div>
+  <a href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <img src="../images/book_cover_v3.png" alt="The Backbone of Impact Evaluation Methods book cover">
+  </a>
+  <a class="book-purchase-button" href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF Edition
+  </a>
+  <div class="book-purchase-caption">Available on Leanpub</div>
+</div>
+
+</div></div></div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
 
@@ -1050,11 +1062,12 @@ The method still requires assumptions: limited carryover, no interference, and c
 An example is the study by Acemoglu, Naidu, Restrepo, and Robinson on the effect of democracy on economic growth, which uses panel methods including matching DiD-style comparisons [@acemoglu2019].
 -->
 </section>
-<section id="summary" class="level2" data-number="6.14">
-<h2 data-number="6.14" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.14</span> Summary</h2>
-<p>DiD estimates the ATT by comparing changes in average outcomes over time between treated and control groups.</p>
-<p>Its main strength is that it accounts for persistent differences between groups and shocks that affect both groups in the same way. Its main limitation is that it relies on the <strong>parallel trends assumption</strong>, which requires that, in the absence of treatment, the average outcomes of treated and control groups would have changed by the same amount over time. Crucially, this assumption cannot be tested directly.</p>
-<p>In the simple two-group, two-period setting, DiD is transparent and intuitive. In more complex settings with staggered treatment adoption and heterogeneous treatment effects, additional challenges arise, requiring more sophisticated estimators, as discussed in the next chapter.</p>
+<section id="identification-and-estimation-in-did" class="level2" data-number="6.14">
+<h2 data-number="6.14" class="anchored" data-anchor-id="identification-and-estimation-in-did"><span class="header-section-number">6.14</span> Identification and Estimation in DiD</h2>
+<p><strong>Causal estimand.</strong> In the basic two-group, two-period design, we want to know how much the policy changed the treated group’s average outcome in the post-treatment period. This is the <strong>average treatment effect on the treated (ATT)</strong>.</p>
+<p><strong>Identification.</strong> The groups can start at different levels. What we borrow from the control group is the <strong>change</strong> in its average outcome. Under <strong>parallel trends</strong>, the treated group would have experienced the same average change without the policy. If the policy has no effect before it begins and does not affect the control group, we can recover the treated group’s counterfactual mean by adding the control group’s change to the treated group’s pre-treatment mean.</p>
+<p><strong>Estimation.</strong> In our example, the control group’s mean rises from 5 to 8. Adding this increase of 3 to the treated group’s initial mean of 10 gives an estimated counterfactual of 13. The observed mean is 17, so the DiD estimate is <span class="math inline">\(17-13=4\)</span>. We can also use <strong>ordinary least squares (OLS)</strong> to regress <span class="math inline">\(Y_{it}\)</span> on a constant, a treated-group indicator <span class="math inline">\(D_i\)</span>, a post-treatment indicator <span class="math inline">\(Post_t\)</span>, and their interaction <span class="math inline">\(D_i \times Post_t\)</span>. In this two-group, two-period model, the estimated interaction coefficient is exactly the difference between the two changes: <span class="math inline">\((17-10)-(8-5)=4\)</span>.</p>
+<p><strong>Why use 3 as the counterfactual increase?</strong> That choice rests on the parallel trends assumption. Suppose instead that the treated group’s mean would have risen by 5 without the policy. The true effect would then be <span class="math inline">\(17-(10+5)=2\)</span>, but the DiD estimate would still be 4, even if we used a regression.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

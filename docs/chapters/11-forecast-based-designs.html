@@ -572,10 +572,22 @@ window.Quarto = {
   <li><a href="#identification-assumptions" id="toc-identification-assumptions" class="nav-link" data-scroll-target="#identification-assumptions"><span class="header-section-number">11.7</span> Identification Assumptions</a></li>
   <li><a href="#diagnostics-and-validation" id="toc-diagnostics-and-validation" class="nav-link" data-scroll-target="#diagnostics-and-validation"><span class="header-section-number">11.8</span> Diagnostics and Validation</a></li>
   <li><a href="#worked-example" id="toc-worked-example" class="nav-link" data-scroll-target="#worked-example"><span class="header-section-number">11.9</span> Worked Example</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">11.10</span> Summary</a></li>
+  <li><a href="#identification-and-estimation-in-fbcms" id="toc-identification-and-estimation-in-fbcms" class="nav-link" data-scroll-target="#identification-and-estimation-in-fbcms"><span class="header-section-number">11.10</span> Identification and Estimation in FBCMs</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/augustocerqua/Back-to-basics-book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
-    </div>
+    <div class="quarto-margin-footer"><div class="margin-footer-item">
+<div class="book-purchase-box">
+  <div class="book-purchase-title">Get the book</div>
+  <a href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <img src="../images/book_cover_v3.png" alt="The Backbone of Impact Evaluation Methods book cover">
+  </a>
+  <a class="book-purchase-button" href="https://leanpub.com/backbone-impact-evaluation" target="_blank" rel="noopener">
+    <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF Edition
+  </a>
+  <div class="book-purchase-caption">Available on Leanpub</div>
+</div>
+
+</div></div></div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
 
@@ -960,11 +972,12 @@ Y_t=\alpha+\beta t+\gamma Post_t+\delta(t-T_0-1)Post_t+u_t,
 </div>
 </div>
 </section>
-<section id="summary" class="level2" data-number="11.10">
-<h2 data-number="11.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.10</span> Summary</h2>
-<p>FBCMs provide a valuable alternative to CBCMs, especially when no credible control group exists. Instead of comparing treated and untreated units, they compare observed post-treatment outcomes with predicted untreated outcomes.</p>
-<p>The simplest versions use mean, naive, or drift forecasts. More sophisticated approaches include ITS designs and the MLCM.</p>
-<p>The strength of these methods is that they can be applied in settings where standard comparison-based methods fail, especially when no credible untreated group is available. Their weakness is that causal interpretation relies heavily on the credibility of the forecasted counterfactual. The key question is therefore whether the model can accurately learn the untreated outcome dynamics from pre-treatment data and extrapolate them into the post-treatment period.</p>
+<section id="identification-and-estimation-in-fbcms" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="identification-and-estimation-in-fbcms"><span class="header-section-number">11.10</span> Identification and Estimation in FBCMs</h2>
+<p><strong>Causal estimand.</strong> How did the national workplace-safety reform affect monthly accident rates across all firms over the post-reform period? We target the <strong>average treatment effect (ATE)</strong> for the population of firms, averaged over the post-reform months. Because the reform covered every firm in this population, the ATE and the ATT coincide. We give each firm equal weight, so a small workshop counts as much as a large factory.</p>
+<p><strong>Identification.</strong> All firms faced the new regulation at the same time. With no untreated firms for comparison, we turn to each firm’s own history. We assume that firms did not change their behavior in anticipation of the reform and that, without it, past patterns such as seasonal fluctuations would still describe the <strong>expected accident rate</strong>. We also need to account for any unrelated changes that could systematically shift accident rates after the reform.</p>
+<p><strong>Estimation.</strong> In the illustration, we fit a separate <strong>time-series regression</strong> by ordinary least squares for each firm, using only pre-reform data. The model includes a linear time trend and cycles that repeat every 12 and 24 months. We extend these patterns beyond the reform date to forecast each firm’s accident rate without the reform. At month 12, Firm 5 records 7.29 accidents per 1,000 workers against a forecast of 9.16. The estimated gap is <span class="math inline">\(7.29-9.16=-1.87\)</span>. Averaging the monthly gaps for Firm 5 gives <span class="math inline">\(-1.76\)</span>. Averaging the firm-level estimates gives <span class="math inline">\(-1.80\)</span> accidents per 1,000 workers per month.</p>
+<p><strong>A forecast error need not be a policy effect.</strong> Suppose a separate reporting rule introduced six months later allowed firms to stop reporting minor injuries. Even a model that predicted past accident rates accurately could mistake a fall in reporting for an improvement in safety.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
