@@ -2495,11 +2495,11 @@ Table&nbsp;16.13: SCM estimates in the youth-cycling simulation
 <p>The generated datasets are available as <a href="../data/simulations/scm_youth_cycling_ideal.csv"><code>scm_youth_cycling_ideal.csv</code></a> and <a href="../data/simulations/scm_youth_cycling_failure.csv"><code>scm_youth_cycling_failure.csv</code></a>. The complete analysis is reproduced by <a href="../code/16-07-synthetic-control.R"><code>16-07-synthetic-control.R</code></a>.</p>
 </section>
 </section>
-<section id="causal-arima" class="level2" data-number="16.8">
+<section id="causal-arima" class="level2 page-columns page-full" data-number="16.8">
 <h2 data-number="16.8" class="anchored" data-anchor-id="causal-arima"><span class="header-section-number">16.8</span> Causal-ARIMA</h2>
 <section id="a-national-workplace-safety-regulation" class="level3" data-number="16.8.1">
 <h3 data-number="16.8.1" class="anchored" data-anchor-id="a-national-workplace-safety-regulation"><span class="header-section-number">16.8.1</span> A national workplace-safety regulation</h3>
-<p>Suppose a country introduces a new workplace-safety regulation for all firms at the same time. The policy is intended to reduce occupational accidents through stricter safety standards and prevention requirements. Because the reform is national, there is no contemporaneous untreated group within the country. The unit of analysis is therefore the country itself, observed repeatedly over time.</p>
+<p>Suppose a country introduces a new workplace-safety regulation for all firms at the same time. The policy is intended to reduce occupational accidents through stricter safety standards and prevention requirements. Because the reform is implemented nationwide, there is no contemporaneous untreated group within the country. The unit of analysis is therefore the country itself, observed repeatedly over time. Moreover, we assume that no data from other countries are available to construct a comparison group.</p>
 <p>We simulate a single national monthly series covering January 2018 through December 2022. The first 50 months are pre-treatment periods, while the regulation begins in March 2022 and is followed by 10 post-treatment observations. The outcome is the number of recorded workplace accidents per 1,000 workers.</p>
 <p>The counterfactual question is:</p>
 <blockquote class="blockquote">
@@ -2507,7 +2507,7 @@ Table&nbsp;16.13: SCM estimates in the youth-cycling simulation
 </blockquote>
 <p>A control-based method cannot answer this question when untreated units are not available. Causal-ARIMA instead uses the 50 pre-treatment observations to model the untreated evolution of the national series and forecast its missing post-treatment path <span class="citation" data-cites="menchetti2023">(<a href="references.html#ref-menchetti2023" role="doc-biblioref">Menchetti et al. 2023</a>)</span>.</p>
 </section>
-<section id="the-estimand-and-the-dgp" class="level3" data-number="16.8.2">
+<section id="the-estimand-and-the-dgp" class="level3 page-columns page-full" data-number="16.8.2">
 <h3 data-number="16.8.2" class="anchored" data-anchor-id="the-estimand-and-the-dgp"><span class="header-section-number">16.8.2</span> The estimand and the DGP</h3>
 <p>Let <span class="math inline">\(T_0=50\)</span> denote the last pre-treatment period. For each post-treatment period <span class="math inline">\(t&gt;T_0\)</span>, the causal effect is</p>
 <p><span class="math display">\[
@@ -2529,10 +2529,9 @@ Y_t^{obs}-\widehat{Y}_t(0).
 \sum_{t=T_0+1}^{T_0+10}
 \widehat{\tau}_t.
 \]</span></p>
-<p>Negative effects indicate that the regulation reduces workplace accidents.</p>
-<p>The simulated untreated accident rate has a mild trend, annual seasonality, and persistent AR(1) fluctuations. The policy effect develops gradually: it equals <span class="math inline">\(-0.6\)</span> accidents per 1,000 workers in the first post-treatment month and reaches <span class="math inline">\(-2.0\)</span> in the final month. Its true temporal average is therefore <span class="math inline">\(-1.5\)</span>.</p>
-</section>
-<section id="the-ideal-setting-a-stable-untreated-process" class="level3" data-number="16.8.3">
+<p>The simulated untreated accident rate has a mild trend, annual seasonality, and persistent AR(1) fluctuations.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> The policy effect develops gradually: it equals <span class="math inline">\(-0.6\)</span> accidents per 1,000 workers in the first post-treatment month and reaches <span class="math inline">\(-2.0\)</span> in the final month.</p>
+<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;AR(1) stands for <strong>first-order autoregressive process</strong>. In this context, it means that deviations from the underlying trend and seasonal pattern depend on deviations in the previous period. For example, an unusually high accident rate in one month tends to be followed by a higher-than-expected accident rate in the following month, with the influence of the initial shock gradually fading over time.</p></div></div></section>
+<section id="the-ideal-setting-a-stable-untreated-process" class="level3 page-columns page-full" data-number="16.8.3">
 <h3 data-number="16.8.3" class="anchored" data-anchor-id="the-ideal-setting-a-stable-untreated-process"><span class="header-section-number">16.8.3</span> The ideal setting: a stable untreated process</h3>
 <p>In the ideal scenario, the workplace-safety regulation is the only event that changes the accident series after March 2022. The untreated process continues to follow the same dynamics observed before treatment.</p>
 <p>Because the DGP is known, we specify an ARIMA<span class="math inline">\((1,0,0)\)</span> model and include a linear trend and annual sine and cosine terms as predictors. In a real application, model specification would instead require substantive reasoning, diagnostics, and an assessment of out-of-sample forecasting performance. The model is estimated using the <a href="https://github.com/FMenchetti/CausalArima"><code>CausalArima</code></a> package:</p>
@@ -2557,8 +2556,8 @@ Figure&nbsp;16.9: Causal-ARIMA in the stylized national workplace-safety simulat
 </figcaption>
 </figure>
 </div>
-<p>Panel A shows that the observed accident rate falls below the forecasted no-reform path after the regulation. The estimated period-specific effects closely follow the true simulated policy effects in Panel C. Causal-ARIMA estimates a temporal average effect of <span class="math inline">\(-1.504\)</span> accidents per 1,000 workers, almost exactly reproducing the true effect of <span class="math inline">\(-1.500\)</span>.</p>
-<p>The numerical results are reported in <a href="#tbl-causal-arima-workplace-safety-results" class="quarto-xref">Table&nbsp;<span>16.14</span></a>.</p>
+<p>Panel A shows that the observed accident rate falls below the forecasted no-reform path after the regulation. The estimated period-specific effects closely follow the true simulated policy effects in Panel C. Causal-ARIMA estimates a temporal average effect of <span class="math inline">\(-1.504\)</span> accidents per 1,000 workers, almost exactly reproducing the true effect of <span class="math inline">\(-1.500\)</span>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn7"><p><sup>7</sup>&nbsp;Although the policy effect ranges from <span class="math inline">\(-0.6\)</span> in the first post-treatment month to <span class="math inline">\(-2.0\)</span> in the tenth, its temporal average is <span class="math inline">\(-1.5\)</span> rather than <span class="math inline">\(-1.3\)</span>. This is because the effect evolves nonlinearly, with a more rapid reduction in accidents during the first few months after the introduction of the policy, as shown in Panel C.</p></div></div><p>The numerical results are reported in <a href="#tbl-causal-arima-workplace-safety-results" class="quarto-xref">Table&nbsp;<span>16.14</span></a>.</p>
 <div id="tbl-causal-arima-workplace-safety-results" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-causal-arima-workplace-safety-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2616,19 +2615,19 @@ Table&nbsp;16.14: Causal-ARIMA estimates in the national workplace-safety simula
 </div>
 <p><em>Note:</em> The intervals in the table describe uncertainty around the temporal average effect. The blue areas in Panels A and B are prediction intervals for the missing counterfactual outcomes. The two intervals answer different questions and need not have the same width.</p>
 </section>
-<section id="a-failure-an-additional-policy-during-the-post-treatment-period" class="level3" data-number="16.8.4">
+<section id="a-failure-an-additional-policy-during-the-post-treatment-period" class="level3 page-columns page-full" data-number="16.8.4">
 <h3 data-number="16.8.4" class="anchored" data-anchor-id="a-failure-an-additional-policy-during-the-post-treatment-period"><span class="header-section-number">16.8.4</span> A failure: an additional policy during the post-treatment period</h3>
 <p>We next introduce a second national policy in June 2022, three months after the workplace-safety regulation. The additional policy strengthens inspections and enforcement, lowering the accident rate by one additional accident per 1,000 workers from June through December. It has no effect during the first three post-treatment months.</p>
-<p>The true average effect of the original workplace-safety regulation remains <span class="math inline">\(-1.500\)</span>. Because the additional policy operates during seven of the ten post-treatment months, its average contribution over the full post-treatment window is <span class="math inline">\(-0.700\)</span>. The observed series therefore contains two components:</p>
-<p><span class="math display">\[
+<p>The true average effect of the original workplace-safety regulation remains <span class="math inline">\(-1.500\)</span>. Because the additional policy operates during seven of the ten post-treatment months, its average contribution over the full post-treatment window is <span class="math inline">\(-0.700\)</span>.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> The observed series therefore contains two components:</p>
+<div class="no-row-height column-margin column-container"><div id="fn8"><p><sup>8</sup>&nbsp;The additional policy has an effect of zero in the first three months and <span class="math inline">\(-1\)</span> in each of the remaining seven months. Its average effect over the entire ten-month post-treatment period is therefore <span class="math inline">\((3\times 0+7\times(-1))/10=-0.7\)</span> accidents per 1,000 workers.</p></div></div><p><span class="math display">\[
 \underbrace{-1.500}_{\text{average policy effect}}
 +
 \underbrace{(-0.700)}_{\text{additional policy}}
 =
 -2.200.
 \]</span></p>
-<p>Panel B shows that the divergence becomes larger from June 2022 onward. Causal-ARIMA estimates an average effect of <span class="math inline">\(-2.204\)</span>, which is an accurate estimate of the <strong>total post-treatment departure from the forecast</strong> but not of the original safety regulation’s effect in isolation. The method overstates the regulation’s average effect by approximately <span class="math inline">\(0.7\)</span> accidents per 1,000 workers because it also attributes the later policy’s effect to the original intervention.</p>
-<p>Importantly, the pre-treatment RMSE is identical in the two scenarios. Pre-treatment fit cannot reveal a shock that occurs only after treatment. A forecasting model may therefore fit the historical series extremely well and still fail to identify the policy effect when another event begins at the same time.</p>
+<p>Panel B shows that the divergence becomes larger from June 2022 onward. Suppose the researcher is unaware of the second policy and therefore attributes the entire difference between observed and forecasted outcomes to the original workplace-safety regulation. Causal-ARIMA estimates an average effect of <span class="math inline">\(-2.204\)</span>, which accurately captures the <strong>combined effect of the two policies</strong> but not the effect of the original regulation alone. As a result, the researcher overestimates the reduction in accidents attributable to the original regulation by approximately <span class="math inline">\(0.7\)</span> accidents per 1,000 workers.</p>
+<p>Importantly, the pre-treatment RMSE is identical in the two scenarios. Pre-treatment fit cannot reveal a shock that occurs only after treatment. A forecasting model may therefore fit the pre-treatment outcome series extremely well and still fail to identify the causal effect of interest if another intervention or an unexpected shock affects the outcome during the post-treatment period.</p>
 <div class="callout callout-style-simple callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2640,28 +2639,27 @@ Table&nbsp;16.14: Causal-ARIMA estimates in the national workplace-safety simula
 </div>
 <div class="callout-body-container callout-body">
 <p>Causal-ARIMA can estimate how the observed outcome departs from its forecasted no-treatment path. Interpreting this departure as the effect of a particular policy additionally requires that no other intervention, measurement change, or unexpected shock affects the outcome over the post-treatment period.</p>
-<p>With only one national series, the model cannot statistically separate the original intervention from another policy that begins later within the same post-treatment window. Institutional knowledge, alternative outcomes, sensitivity analyses, and explicit controls for known post-treatment changes are therefore essential complements to forecasting accuracy.</p>
+<p>With only one national series, the model cannot statistically separate the original intervention from another policy that begins later within the same post-treatment window. Institutional knowledge, the analysis of alternative outcomes, sensitivity analyses, and careful consideration of other interventions or shocks occurring during the post-treatment period are therefore essential complements to forecasting accuracy.</p>
 </div>
 </div>
 </section>
-<section id="main-lessons-from-the-causal-arima-simulation" class="level3" data-number="16.8.5">
+<section id="main-lessons-from-the-causal-arima-simulation" class="level3 page-columns page-full" data-number="16.8.5">
 <h3 data-number="16.8.5" class="anchored" data-anchor-id="main-lessons-from-the-causal-arima-simulation"><span class="header-section-number">16.8.5</span> Main lessons from the Causal ARIMA simulation</h3>
 <ul>
-<li>Causal-ARIMA can be used when one aggregate unit is treated and no contemporaneous control group is available.</li>
-<li>A sufficiently long and informative pre-treatment series is needed to learn the untreated dynamics.</li>
+<li>Causal-ARIMA can be used when a single aggregate unit is treated and either no control group is available or the available untreated units differ too substantially from the treated unit to provide a credible comparison.</li>
+<li>A <em>sufficiently long</em> and informative pre-treatment series is needed to learn the untreated dynamics.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></li>
 <li>The method produces period-specific, cumulative, and temporal average causal-effect estimates.</li>
-<li>Prediction intervals quantify uncertainty about the missing counterfactual path; confidence intervals quantify uncertainty about estimated causal summaries.</li>
 <li>Credible causal interpretation requires stability of the untreated process and the absence of unmodeled contemporaneous shocks.</li>
-<li>Excellent pre-treatment fit does not protect the analysis from another event occurring within the post-treatment window.</li>
+<li>Excellent pre-treatment fit does not protect the analysis from another event/shock occurring within the post-treatment window.</li>
 </ul>
-<p>The generated datasets are available as <a href="../data/simulations/causal_arima_workplace_safety_ideal.csv"><code>causal_arima_workplace_safety_ideal.csv</code></a> and <a href="../data/simulations/causal_arima_workplace_safety_failure.csv"><code>causal_arima_workplace_safety_failure.csv</code></a>. The complete analysis is reproduced by <a href="../code/16-08-causal-arima.R"><code>16-08-causal-arima.R</code></a>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn9"><p><sup>9</sup>&nbsp;There is no universal minimum number of pre-treatment observations. The required length depends on the frequency of the data, the complexity of the underlying dynamics, and the presence of trends, seasonality, and structural changes. For example, with monthly data and annual seasonality, several years of pre-treatment observations are generally desirable to observe multiple seasonal cycles and assess out-of-sample forecasting accuracy.</p></div></div><p>The generated datasets are available as <a href="../data/simulations/causal_arima_workplace_safety_ideal.csv"><code>causal_arima_workplace_safety_ideal.csv</code></a> and <a href="../data/simulations/causal_arima_workplace_safety_failure.csv"><code>causal_arima_workplace_safety_failure.csv</code></a>. The complete analysis is reproduced by <a href="../code/16-08-causal-arima.R"><code>16-08-causal-arima.R</code></a>.</p>
 </section>
 </section>
 <section id="mlcm" class="level2 page-columns page-full" data-number="16.9">
 <h2 data-number="16.9" class="anchored" data-anchor-id="mlcm"><span class="header-section-number">16.9</span> MLCM</h2>
 <section id="local-excess-mortality-without-a-control-group" class="level3" data-number="16.9.1">
 <h3 data-number="16.9.1" class="anchored" data-anchor-id="local-excess-mortality-without-a-control-group"><span class="header-section-number">16.9.1</span> Local excess mortality without a control group</h3>
-<p>This simulation is inspired by the application in Cerqua et al. <span class="citation" data-cites="cerqua2021mortality">(<a href="references.html#ref-cerqua2021mortality" role="doc-biblioref">2021</a>)</span>, who estimate local excess mortality during the COVID-19 pandemic in Italy. The empirical challenge is especially clear: the pandemic affected the whole country, so there is no obvious contemporaneous group of untreated municipalities that can be used as controls.</p>
+<p>This simulation is inspired by the application in Cerqua et al. <span class="citation" data-cites="cerqua2021mortality">(<a href="references.html#ref-cerqua2021mortality" role="doc-biblioref">2021</a>)</span>, who estimate local excess mortality during the COVID-19 pandemic in Italy. The empirical challenge is especially clear: the pandemic affected the entire country, leaving no obvious group of untreated municipalities that could serve as contemporaneous controls. Moreover, given the global nature of the pandemic, no comparable country unaffected by COVID-19 was available to serve as a control, making the use of CBCMs impractical.</p>
 <p>The target quantity is local excess mortality: the difference between observed mortality during the pandemic and the mortality that would have occurred in an ordinary no-pandemic year. The counterfactual is not observed, so it must be predicted.</p>
 <p>In this simulation, we create 800 municipalities observed from 2015 to 2020. Municipalities differ by macro-area, population size, age structure, population density, air pollution, hospital availability, and previous mortality. The year 2020 is the pandemic year. We assume that the true pandemic effect is highly heterogeneous across areas: it is largest in the North West, still large in the North East, moderate in the Center, and much smaller in the South and Islands.</p>
 <p>The key counterfactual question is:</p>
@@ -2671,14 +2669,14 @@ Table&nbsp;16.14: Causal-ARIMA estimates in the national workplace-safety simula
 </section>
 <section id="the-mlcm-logic" class="level3 page-columns page-full" data-number="16.9.2">
 <h3 data-number="16.9.2" class="anchored" data-anchor-id="the-mlcm-logic"><span class="header-section-number">16.9.2</span> The MLCM logic</h3>
-<p>The Machine Learning Control Method uses pre-treatment information to predict counterfactual outcomes for treated units. In this example, all municipalities are treated by the pandemic in 2020, so the model is trained on ordinary pre-pandemic years and then used to predict each municipality’s no-pandemic 2020 mortality.</p>
+<p>The Machine Learning Control Method uses pre-treatment information to predict counterfactual outcomes for treated units. In this example, all municipalities are treated by the pandemic in 2020, so the model is trained on ordinary pre-pandemic years and then used to forecast each municipality’s no-pandemic 2020 mortality.</p>
 <p>The script compares three predictive approaches:</p>
 <ol type="1">
 <li>the <strong>historical average</strong>, which predicts 2020 mortality using the municipality’s average mortality in previous years;</li>
-<li><strong>LASSO</strong>, estimated by trying 100 values of the penalty parameter <span class="math inline">\(\lambda\)</span> and selecting the value with the lowest cross-validation error<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>;</li>
-<li><strong>random forest</strong>, estimated by cross-validating over three values of <code>mtry</code>: all covariates, half of the covariates, and one third of the covariates.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li><strong>LASSO</strong>, estimated by trying 100 values of the penalty parameter <span class="math inline">\(\lambda\)</span> and selecting the value with the lowest cross-validation error<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>;</li>
+<li><strong>random forest</strong>, estimated by cross-validating over three values of <code>mtry</code>: all covariates, half of the covariates, and one third of the covariates.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></li>
 </ol>
-<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;Cross-validation evaluates predictive performance by repeatedly fitting the model on part of the data and assessing its performance on observations not used for estimation.</p></div><div id="fn7"><p><sup>7</sup>&nbsp;MLCM can accommodate a wide range of predictive methods. For brevity, here we illustrate it using only two: LASSO and random forest.</p></div></div><p>The code follows the same structure as the other simulations:</p>
+<div class="no-row-height column-margin column-container"><div id="fn10"><p><sup>10</sup>&nbsp;Cross-validation evaluates predictive performance by repeatedly fitting the model on part of the data and assessing its performance on observations not used for estimation.</p></div><div id="fn11"><p><sup>11</sup>&nbsp;MLCM can accommodate a wide range of predictive methods. For brevity, here we illustrate it using only two: LASSO and random forest.</p></div></div><p>The code follows the same structure as the other simulations:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"code/16-09-mlcm.R"</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>mlcm_results <span class="ot">&lt;-</span> <span class="fu">run_mlcm_simulation</span>(<span class="at">seed =</span> <span class="dv">123</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Before estimating 2020 excess mortality, the script performs a placebo validation exercise. It trains and tunes the candidate models on ordinary years up to 2018 and asks how well they predict mortality in 2019, an ordinary year with no pandemic by construction. The best-performing ML model in this placebo year is then re-estimated using all available pre-pandemic years and used to predict the no-pandemic 2020 counterfactual.</p>
@@ -2749,8 +2747,8 @@ Table&nbsp;16.15: Prediction accuracy in an ordinary year
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The historical average uses only one piece of information: each municipality’s past mortality. MLCM can use a richer set of predictors, such as demographic structure, pollution, population density, hospital availability, area, past mortality, and nonlinear relationships among them.</p>
-<p>This does not make the estimate automatically causal. It only improves the construction of the missing no-pandemic outcome. The causal interpretation still requires that no other unmodeled shock affects 2020 mortality in a way that the model attributes to the pandemic.</p>
+<p>The historical average predicts mortality using only information on each municipality’s past mortality. MLCM, instead, can exploit a much richer set of predictors, including demographic structure, pollution, population density, hospital availability, geographical area, and past mortality. Machine learning also allows us to capture complex nonlinear relationships and interactions among these variables, potentially improving the accuracy of the counterfactual predictions.</p>
+<p>However, greater predictive accuracy does not automatically ensure a credible causal estimate. The causal interpretation still relies on the assumption that, in the absence of the pandemic, the relationships learned from pre-pandemic data would have remained valid in 2020. Any other unexpected event affecting mortality that is not accounted for by the model may be incorrectly attributed to the pandemic.</p>
 </div>
 </div>
 </section>
@@ -2834,8 +2832,8 @@ Table&nbsp;16.16: Area-level estimates in the ideal MLCM simulation
 </div>
 </figure>
 </div>
-<p>Averaging across municipalities with equal weights, the true simulated excess mortality is 7.920 deaths per 10,000 inhabitants, while MLCM estimates 8.172. These quantities describe the effect for the average municipality, not the population-weighted national excess-mortality rate.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn8"><p><sup>8</sup>&nbsp;The population-weighted national excess-mortality rate would require weighting each municipality by its population, or aggregating deaths and population directly.</p></div></div></section>
+<p>Across the 800 municipalities, the true simulated excess mortality averages 7.920 deaths per 10,000 inhabitants. Both methods overestimate this effect, but the <strong>MLCM estimate</strong> (8.172) is much closer to the true value than the <strong>historical-average estimate</strong> (8.645). Each municipality receives equal weight, so these figures describe the effect for the average municipality, not the population-weighted national excess-mortality rate.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn12"><p><sup>12</sup>&nbsp;The population-weighted national excess-mortality rate would require weighting each municipality by its population, or aggregating deaths and population directly.</p></div></div></section>
 <section id="a-failure-another-shock-affects-recorded-mortality" class="level3" data-number="16.9.4">
 <h3 data-number="16.9.4" class="anchored" data-anchor-id="a-failure-another-shock-affects-recorded-mortality"><span class="header-section-number">16.9.4</span> A failure: another shock affects recorded mortality</h3>
 <p>We now introduce a failure scenario. The pandemic effect is unchanged, but in 2020 there is also a non-pandemic reporting shock: recorded mortality increases by one death per 10,000 inhabitants in the Center and by three deaths per 10,000 inhabitants in the South and Islands. This shock is not caused by the pandemic, but it appears in the observed outcome.</p>
@@ -2894,12 +2892,12 @@ Table&nbsp;16.17: Overall MLCM estimates
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>MLCM predicts counterfactuals, not causes by itself
+<span class="screen-reader-only">Warning</span>Accurate predictions do not guarantee causal identification
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>MLCM can build credible unit-level counterfactual predictions when the untreated outcome process is predictable from pre-treatment information. However, the observed-minus-predicted gap is causal only if the gap is generated by the treatment of interest.</p>
-<p>If another event affects the outcome in the treatment period, MLCM will generally include that event in the estimated effect unless the researcher explicitly models it or shows that it is irrelevant.</p>
+<p>MLCM can construct credible unit-level counterfactuals when outcomes in the absence of treatment can be accurately predicted from pre-treatment information. However, the difference between observed and predicted outcomes can be interpreted as a causal effect only if it can be attributed to the treatment of interest.</p>
+<p>If another intervention or unexpected shock affects the outcome during the post-treatment period and is not accounted for by the forecasting model, its effect may be incorrectly attributed to the treatment under investigation. Even excellent pre-treatment predictive performance cannot rule out this source of bias.</p>
 </div>
 </div>
 </section>
@@ -2908,9 +2906,8 @@ Table&nbsp;16.17: Overall MLCM estimates
 <ul>
 <li>MLCM is particularly useful when all units are exposed to a shock and no contemporaneous untreated control group is available.</li>
 <li>The method estimates unit-level counterfactual outcomes and can therefore describe how effects vary across units.</li>
-<li>Prediction should be validated in ordinary pre-treatment periods whenever possible.</li>
-<li>Rich predictors can improve the counterfactual relative to a simple historical average.</li>
-<li>Forecast accuracy is not the same as causal identification.</li>
+<li>Forecasting accuracy should be assessed using out-of-sample validation in ordinary pre-treatment periods whenever possible.</li>
+<li>Forecasting accuracy is not the same as causal identification.</li>
 <li>Additional shocks in the treatment period can contaminate the estimated effect.</li>
 </ul>
 <p>The generated datasets are available as <a href="../data/simulations/mlcm_mortality_panel.csv"><code>mlcm_mortality_panel.csv</code></a>, <a href="../data/simulations/mlcm_mortality_municipality_estimates.csv"><code>mlcm_mortality_municipality_estimates.csv</code></a>, and <a href="../data/simulations/mlcm_mortality_area_estimates.csv"><code>mlcm_mortality_area_estimates.csv</code></a>. The complete analysis is reproduced by <a href="../code/16-09-mlcm.R"><code>16-09-mlcm.R</code></a>.</p>
