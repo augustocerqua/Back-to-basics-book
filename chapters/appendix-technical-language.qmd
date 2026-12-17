@@ -1,24 +1,22 @@
-# A Gentle Guide to Statistical and Econometric Language
+# Statistical and Econometric Language Made Simple
 
 This appendix is intended for readers who are new to statistics, econometrics, or causal inference. It explains the technical terms that appear repeatedly throughout the book without attempting to provide a complete course in statistical methods.
 
 The aim is practical. A reader should be able to return to this appendix whenever a term such as *expected value*, *covariate*, *endogeneity*, or *confidence interval* makes the main argument difficult to follow.
 
-::: {.callout-note appearance="simple"}
-## How to use this appendix
-
-Start with the [brief glossary](#brief-glossary) for a quick definition or [the notation table](#reading-common-notation) to decode a formula. For a worked example, turn to the section on the relevant [research design](#terms-linked-to-specific-designs).
-:::
-
 ## Units, observations, and variables
 
 ### Units and observations
 
-The **unit of analysis** is the entity about which we collect information and want to draw conclusions. A unit may be a person, household, firm, school, municipality, region, or country.
+The **unit of analysis** is the entity about which we collect information and wish to draw conclusions. It may be an individual, household, firm, school, municipality, region, or country.
 
-An **observation** is a recorded set of information about a unit. In a **cross-sectional dataset**, different units are observed at a single point in time, and each unit typically contributes one observation. In a **panel dataset**, the same units are observed at multiple points in time, so each unit may contribute one observation for each time period.
+In this book, an **observation** refers to a record containing the values of one or more variables for a given unit at a particular point in time. In a typical dataset, observations correspond to rows, while variables correspond to columns. Measuring additional variables for the same unit does not therefore increase the number of observations.
 
-For example, suppose we collect information on 500 firms in 2025. This produces a cross-sectional dataset with 500 units and 500 observations. If we instead follow the same 500 firms annually from 2016 to 2025, we obtain a panel dataset. Each firm-year combination constitutes a separate observation, so a balanced panel contains 5,000 observations: ten observations for each firm.
+In a **cross-sectional dataset**, different units are observed during the same period, and each unit typically contributes one observation. In a **panel dataset**, the same units are observed repeatedly over time, so each unit can contribute multiple observations.
+
+For example, suppose we collect information on employment, turnover, and investment for 500 firms in 2025. This produces a cross-sectional dataset containing 500 units, 500 observations, and three measured variables. If we instead collect the same information annually from 2016 to 2025, we obtain a panel dataset in which each firm-year combination represents a separate observation. If all firms are observed in every year (a balanced panel), the dataset contains 500 units and 5,000 observations.
+
+The key distinction is that units are the entities we study, observations are the records collected for these entities, and variables are the characteristics measured in each record.
 
 ### Population and sample
 
@@ -28,7 +26,7 @@ If we study workplace accidents among all manufacturing firms in Brazil but obse
 
 How the sample is selected matters. If the 2,000 firms are randomly sampled from the population, the sample is more likely to be representative of Brazilian manufacturing firms as a whole. If, instead, the sample includes only large firms, firms in specific regions, or firms that voluntarily report information, the sample may differ systematically from the population.
 
-**Internal validity** concerns whether the study credibly estimates the effect for the units and setting it studies. **External validity** concerns whether the findings extend to other populations or settings. Randomly assigning treatment among volunteers can make the comparison credible without making those volunteers representative of all eligible firms.
+**Internal validity** concerns whether a study credibly identifies and estimates the causal effect for the population and setting under investigation. **External validity** concerns the extent to which the findings can be generalized to other populations or settings. For example, randomly assigning a subsidy among firms that volunteer to participate in an experiment can ensure a credible comparison between treated and untreated firms, but it does not guarantee that the estimated effect is representative of the effect for all eligible firms.
 
 ### Variables
 
@@ -36,12 +34,12 @@ A **variable** is a characteristic that can take different values across units o
 
 Variables can be:
 
-- **binary**, taking two values, such as treated or untreated;
+- **binary**, taking only two possible values, such as treated or untreated;
 - **categorical**, indicating membership in a group, such as a region or industry;
-- **discrete**, taking values that can be counted, such as the number of accidents;
-- **continuous**, able in principle to take any value in an interval, such as the concentration of a pollutant.
+- **discrete**, taking distinct, countable values, such as the number of accidents;
+- **continuous**, able in principle to take any value within an interval, such as the concentration of a pollutant.
 
-These labels can overlap. A binary variable is also categorical. An **indicator** or **dummy variable** takes the value 1 when a condition holds and 0 otherwise.
+These categories are not mutually exclusive. For example, a binary variable is also categorical. In empirical analysis, it is common practice to code binary variables using the numerical values 1 and 0 to facilitate statistical calculations and interpretation. An **indicator** or **dummy variable** takes the value 1 when a given condition holds and 0 otherwise. For example, we typically assign a value of 1 to treated units and 0 to untreated units. This is a coding convention rather than an inherent property of the variable.
 
 A **random variable** assigns a numerical value to each possible outcome of a random process. For example, before we randomly select a firm, its number of recorded accidents is a random variable, even if the records for every firm are already complete.
 
@@ -93,13 +91,42 @@ $$
 \frac{1}{N}\sum_{i=1}^{N}Y_i.
 $$
 
-Here, $N$ is the total number of observed units. The symbol $\bar{Y}$ is read as “Y bar,” while the summation symbol $\sum$ indicates that the outcome values are added across all units. The resulting sum is then divided by $N$.
+Here, $N$ is the total number of observed units. The symbol $\bar{Y}$ is read as "Y bar," while the summation symbol $\sum$ indicates that the outcome values are added across all units. The resulting sum is then divided by $N$.
+
+For example, suppose we observe five firms employing 10, 15, 20, 25, and 40 workers, respectively. The average number of workers per firm is
+
+$$
+\bar{Y}
+=
+\frac{10+15+20+25+40}{5}
+=
+\frac{110}{5}
+=
+22.
+$$
+
+The arithmetic mean is therefore 22 workers per firm. Note that none of the five firms actually employs 22 workers: the mean summarizes the observed values but does not necessarily coincide with any of them.
 
 ### Expected value
 
-The **expected value** is the population counterpart of an average and is denoted by $E[Y]$. It represents the long-run or probability-weighted average value of a random variable.
+The **expected value** is the theoretical counterpart of the sample mean and is denoted by $E[Y]$. It represents the average of all possible values of a random variable, weighted by their respective probabilities.
 
-An expected value need not be a possible observation. If half of the firms have zero accidents and half have one, a randomly selected firm has an expected accident count of 0.5. No firm records half an accident.
+For example, consider rolling a fair six-sided die. Each of the six possible outcomes has a probability of $1/6$. The expected value is therefore
+
+$$
+E[Y]
+=
+1\times\frac{1}{6}
++2\times\frac{1}{6}
++\cdots
++6\times\frac{1}{6}
+=
+\frac{21}{6}
+=
+3.5.
+$$
+
+If we roll the die many times, the arithmetic mean of the observed outcomes will tend to approach 3.5. Note that an expected value need not correspond to a possible observation: no single roll of the die can produce a value of 3.5.
 
 In causal inference,
 
@@ -113,7 +140,7 @@ $$
 E[Y_i(0)]
 $$
 
-is the average outcome that would be observed if all units were untreated.
+is the average outcome that would be observed if all units were untreated. The difference between these two expected values defines the average treatment effect (ATE).
 
 ### Conditional expected value
 
@@ -147,33 +174,146 @@ Suppose a small firm has 10 accidents per 1,000 workers and a large firm has 2. 
 
 ### Distribution
 
-The **distribution** of a variable describes how its values are spread across possible outcomes. For instance, it tells us the proportion of incomes that fall in a given range. Two groups may have the same mean but very different distributions.
+The **distribution** of a variable describes which values it takes and how often they occur. For household income, we can describe the distribution by counting how many households fall into each income range and expressing those counts as shares of all households.
 
-For example, two regions may have the same average income even though one has little inequality and the other contains many low-income and high-income households.
+Consider two hypothetical regions with 20 households each. In both regions, total annual income is €600,000, so the mean income is €30,000. In @fig-income-distributions, each dot represents one household. Dots stacked above the same income indicate households earning that amount.
+
+![Annual household incomes in two regions with the same mean. Orange dots represent households earning less than €25,000.](../images/appendix-income-distributions.png){#fig-income-distributions width="100%" fig-alt="Two dot plots show the same mean income of €30,000. In Region A, 18 of 20 households earn between €25,000 and €35,000, compared with just 2 in Region B. One household in Region A and nine in Region B earn less than €25,000."}
+
+In *Region A*, 18 of the 20 households earn within €5,000 of the mean. In *Region B*, only two do. Income is much more unequally distributed in Region B. How can the means be the same? A household earning €10,000 and one earning €50,000 have the same average income as two households earning €30,000 each.
+
+Suppose households qualify for a housing benefit if their annual income is below €25,000. Count the orange dots. In Region A, just one household qualifies (5%). In Region B, nine qualify (45%). Knowing the mean alone would not tell us how many households qualify.
+
 
 ### Variance and standard deviation
 
-The **variance** of a random variable is the expected squared distance from its mean. The **standard deviation** is the square root of the variance and is expressed in the same units as the original variable.
+The **variance** measures how dispersed the values of a variable are around its mean. For a random variable $Y$, it is defined as the expected squared deviation from its expected value:
 
-A small standard deviation means that observations are concentrated near the mean. A large standard deviation means that they are more dispersed.
+$$
+Var(Y)=E[(Y-E[Y])^2].
+$$
 
-Standardizing puts different measures on a common scale. If the reference standard deviation of test scores is 8 points, an estimated effect of $-0.5$ standard deviations corresponds to $-4$ points.
+When working with a sample of $N$ observations, the sample variance is typically calculated as
+
+$$
+s_Y^2=\frac{1}{N-1}\sum_{i=1}^{N}(Y_i-\bar{Y})^2.
+$$
+
+Squaring the deviations ensures that positive and negative deviations do not cancel each other out and gives greater weight to observations that are farther from the mean.^[Why do we divide by $N-1$ rather than $N$? Because the population mean is unknown, we use the sample mean to calculate the deviations. Since the sample mean is estimated from the same observations, these deviations tend to be smaller, on average, than those calculated around the true population mean. Dividing by $N-1$ corrects for this downward bias and, under random sampling, makes the sample variance an unbiased estimator of the population variance. This adjustment is known as *Bessel's correction*.]
+
+The **standard deviation** is the square root of the variance:
+
+$$
+s_Y=\sqrt{s_Y^2}.
+$$
+
+Unlike the variance, the standard deviation is expressed in the same units as the original variable, making it easier to interpret.
+
+For example, suppose five pupils obtain test scores of 6, 8, 10, 12, and 14. Their mean score is 10, and the sample variance is
+
+$$
+s_Y^2
+=
+\frac{(6-10)^2+(8-10)^2+(10-10)^2+(12-10)^2+(14-10)^2}{5-1}
+=
+\frac{40}{4}
+=
+10.
+$$
+
+The standard deviation is therefore
+
+$$
+s_Y=\sqrt{10}\approx 3.16.
+$$
+
+Now consider another group of five pupils with scores of 8, 9, 10, 11, and 12. Their mean score is also 10, but their standard deviation is approximately 1.58. Although the two groups have the same average score, the second group is considerably more homogeneous.
+
+In causal inference, standard deviations are also useful for expressing treatment effects on a common scale. A **standardized treatment effect** can be obtained by dividing the estimated effect by a reference standard deviation:
+
+$$
+\widehat{\tau}_{std}=\frac{\widehat{\tau}}{s_Y}.
+$$
+
+For example, if an intervention reduces test scores by 4 points and the reference standard deviation is 8 points, the standardized treatment effect is
+
+$$
+\widehat{\tau}_{std}=\frac{-4}{8}=-0.5.
+$$
+
+The intervention therefore reduces test scores by half a standard deviation. Expressing effects in this way facilitates comparisons across studies or outcomes measured on different scales, provided that the reference standard deviations are meaningfully comparable.
 
 ### Covariance, correlation, and independence
 
-**Covariance** measures whether two variables tend to be above or below their respective means together. A positive covariance indicates that they tend to move in the same direction. **Correlation** divides the covariance by the product of the two standard deviations. When both standard deviations are positive, the correlation lies between $-1$ and $1$.
+**Covariance** measures whether two variables tend to deviate from their respective means in the same or opposite directions. For two random variables $X$ and $Y$, it is defined as
 
-**Statistical independence** means that learning one variable's value tells us nothing about the distribution of the other. Zero correlation is a weaker condition. Suppose $X$ is equally likely to be $-1$, 0, or 1, and $Y=X^2$. The positive and negative values of $X$ cancel in the covariance, so the correlation is zero. Yet knowing $X$ tells us $Y$ exactly.
+$$
+Cov(X,Y)=E[(X-E[X])(Y-E[Y])].
+$$
+
+When working with a sample of $N$ observations, the sample covariance is typically calculated as
+
+$$
+s_{XY}=\frac{1}{N-1}\sum_{i=1}^{N}(X_i-\bar{X})(Y_i-\bar{Y}).
+$$
+
+A positive covariance indicates that above-average values of one variable tend to be associated with above-average values of the other. A negative covariance indicates the opposite pattern.^[Why do we divide by $N-1$ rather than $N-2$, even though we estimate two sample means? The key is that covariance is calculated using pairs of deviations, $(X_i-\bar{X},Y_i-\bar{Y})$. Since the deviations from each sample mean sum to zero, once we know the first $N-1$ pairs of deviations, the last pair is entirely determined. We therefore have $N-1$ freely varying pairs of deviations, not $N-2$. Under independent and identically distributed sampling, dividing by $N-1$ makes the sample covariance an unbiased estimator of the population covariance.]
+
+However, the magnitude of the covariance depends on the units in which the two variables are measured. The **Pearson correlation coefficient** overcomes this limitation by dividing the covariance by the product of the two standard deviations:
+
+$$
+Corr(X,Y)=\frac{Cov(X,Y)}{\sqrt{Var(X)}\sqrt{Var(Y)}}.
+$$
+
+Provided that both variables have positive standard deviations (that is, neither variable is constant), the correlation coefficient takes values between $-1$ and $1$.^[If either variable is constant, its standard deviation is zero and the correlation coefficient is undefined.]
+
+- A correlation of $1$ indicates a perfect positive linear relationship.
+- A correlation of $-1$ indicates a perfect negative linear relationship.
+- A correlation of $0$ indicates the absence of a linear relationship, but not necessarily the absence of any relationship.
+
+In most empirical applications, correlations between variables fall somewhere between these extreme values. Perfect correlations are rare because real-world phenomena are typically influenced by multiple factors. The closer the correlation coefficient is to $1$ or $-1$, the stronger the linear relationship between the two variables. Conversely, values close to zero indicate a weak linear relationship.
+
+**Statistical independence** is a stronger concept: knowing the value of one variable provides no information about the probability distribution of the other. Two independent variables have zero correlation, provided that their variances are finite and positive. However, the reverse is not necessarily true.
+
+To see why, suppose $X$ takes the values $-1$, $0$, and $1$ with equal probability, and let $Y=X^2$.
+
+| $X$ | $Y=X^2$ | Probability |
+|:---:|:---:|:---:|
+| $-1$ | $1$ | $1/3$ |
+| $0$ | $0$ | $1/3$ |
+| $1$ | $1$ | $1/3$ |
+
+Since $E[X]=0$ and $E[Y]=2/3$, the covariance is
+
+$$
+Cov(X,Y)
+=
+E[XY]-E[X]E[Y]
+=
+\frac{-1+0+1}{3}-0\times\frac{2}{3}
+=
+0.
+$$
+
+The correlation is therefore zero. Yet the two variables are clearly not independent: knowing the value of $X$ allows us to determine the exact value of $Y$.
+
+This distinction is particularly important in causal inference. **The absence of correlation does not imply statistical independence.** Checking whether two variables are uncorrelated is therefore not sufficient to establish that they are independent.
 
 ### Percentages and percentage points
 
-A rise in participation from 20% to 25% is an increase of **5 percentage points**. Relative to the initial rate, it is a **25% increase**: $(25-20)/20=0.25$. When a regression uses a binary outcome coded 0 or 1, a difference in predicted probabilities of 0.05 means five percentage points.
+A rise in participation from 20% to 25% can be expressed in two different ways:
+i) the absolute difference between the two participation rates is an increase of **5 percentage points** ($25-20=5$);
+ii) the relative change, instead, is a **25% increase**, calculated by dividing the absolute difference by the initial participation rate: $(25-20)/20=0.25$.
+
+The distinction matters because the same change in percentage points can correspond to very different percentage changes depending on the initial value. For example, an increase from 5% to 10% also represents a gain of five percentage points, but corresponds to a 100% increase relative to the initial rate.
+
+This distinction is particularly important when interpreting causal estimates for binary outcomes. When the outcome is coded as 0 or 1, a difference in predicted probabilities of 0.05 represents an increase of five percentage points, not necessarily a 5% increase. To express the effect as a percentage change, we need to divide it by the relevant reference probability.
 
 ## The linear regression model
 
 ### The simple linear regression model
 
-A **linear regression model** describes how an outcome is related to one or more explanatory variables. A simple regression with one explanatory variable can be written as
+A **linear regression model** describes how an outcome is related to one or more explanatory variables. The most basic regression model is the **simple linear regression**, which includes only one explanatory variable:
 
 $$
 Y_i = \alpha + \beta X_i + u_i.
@@ -181,15 +321,25 @@ $$
 
 The components are:
 
-- $Y_i$: the outcome or dependent variable;
-- $X_i$: the explanatory variable;
+- $Y_i$: the outcome or dependent variable for unit $i$;
+- $X_i$: the explanatory or independent variable for unit $i$;
 - $\alpha$: the intercept;
-- $\beta$: the regression coefficient;
-- $u_i$: the error term.
+- $\beta$: the regression coefficient (or slope);
+- $u_i$: the error term, capturing the part of the outcome not explained by the model.
 
-The intercept $\alpha$ is the model's predicted value of $Y$ when $X=0$. The coefficient $\beta$ describes how the predicted outcome changes when $X$ increases by one unit.
+The model is called *simple* because it includes only one explanatory variable and *linear* because the predicted relationship between $X$ and $Y$ is represented by a straight line. More generally, a regression model is called linear when it is linear in its parameters, even if it includes nonlinear transformations of the explanatory variables.
 
-The regression equation describes an association unless a credible research design and appropriate assumptions justify a causal interpretation.
+The intercept $\alpha$ is the model's predicted value of $Y$ when $X=0$. The coefficient $\beta$ describes how the predicted outcome changes when $X$ increases by one unit. A positive coefficient indicates a positive relationship, while a negative coefficient indicates a negative relationship.
+
+For example, suppose we estimate the following relationship between years of education and hourly wages:
+
+$$
+\widehat{Y}_i=5+1.5X_i.
+$$
+
+According to this model, each additional year of education is associated with an increase of 1.5 euros in predicted hourly wages. An individual with 12 years of education has a predicted hourly wage of $5+1.5\times12=23$ euros.
+
+Importantly, the regression equation describes a statistical association, not necessarily a causal relationship. Interpreting $\beta$ as a causal effect requires a credible identification strategy and appropriate identifying assumptions.
 
 ### Predicted values, errors, and residuals
 
@@ -201,29 +351,33 @@ $$
 
 A hat indicates an estimated or predicted quantity. The theoretical term $u_i$ is usually called the **error term**, although it does not necessarily represent a mistake. It collects all determinants of $Y_i$ that are not explicitly captured by the explanatory variable $X_i$ included in the model, together with any random variation.
 
-For observations used to fit the model, the **residual** $\widehat{u}_i$ is the observed outcome minus its fitted value:
+For observations used to fit the model, the **residual** $\widehat{u}_i$ is the difference between the observed outcome and its fitted value:
 
 $$
 \widehat{u}_i = Y_i-\widehat{Y}_i.
 $$
 
-We can also **residualize** a variable before using it in another regression. In [Chapter 8](08-instrumental-variables.qmd), $\widetilde{D}_i$ is the part of treatment left after regressing $D_i$ on the controls. Removing the variation explained by those controls does not rule out confounding by other factors.
+A residual is essentially an in-sample prediction error: it measures how far the model's prediction is from the actual outcome for a given observation. The term *residual* is used because it represents what remains unexplained by the estimated model.
+
+We can also **residualize** a variable before using it in another regression. Residualizing means regressing a variable on a set of covariates and retaining only the residuals, that is, the part of its variation not explained by those covariates. For example, in [Chapter 8](08-instrumental-variables.qmd), $\widetilde{D}_i$ denotes the residual obtained by regressing $D_i$ on the control variables. It therefore captures the variation in treatment status that remains after accounting for the controls.
 
 ### Ordinary least squares
 
-**Ordinary least squares (OLS)** is the most common method for estimating the coefficients of a linear regression model. OLS chooses the coefficients that minimize the sum of squared residuals:
+**Ordinary least squares (OLS)** is the most common method for estimating the coefficients of a linear regression model. In a simple linear regression, OLS selects the values of the intercept $\alpha$ and the slope $\beta$ that minimize the sum of squared residuals:
 
 $$
-\sum_{i=1}^{N}\widehat{u}_i^2.
+\sum_{i=1}^{N}\widehat{u}_i^2
+=
+\sum_{i=1}^{N}(Y_i-\widehat{\alpha}-\widehat{\beta}X_i)^2.
 $$
 
-Squaring prevents positive and negative residuals from cancelling one another and gives relatively more importance to large prediction errors.
+The resulting estimates, denoted by $\widehat{\alpha}$ and $\widehat{\beta}$, define the regression line that best fits the observed data according to this criterion. Squaring the residuals prevents positive and negative prediction errors from canceling each other out and penalizes larger errors more heavily. This is why the method is called *least squares*.
 
 With a constant and a single binary regressor $D_i$, OLS gives a particularly simple result. The intercept is the sample mean for $D_i=0$. The coefficient on $D_i$ is the **difference in means (DIM)**: the mean for $D_i=1$ minus the mean for $D_i=0$. This arithmetic holds even when the comparison is not causal.
 
 ### Multiple regression and holding variables constant
 
-A **multiple regression** includes several explanatory variables. For example, a model with three explanatory variables can be written as
+While a simple linear regression includes only one explanatory variable, a **multiple regression** includes two or more explanatory variables. For example, a model with three explanatory variables can be written as
 
 $$
 Y_i
@@ -239,29 +393,56 @@ Y_i
 u_i.
 $$
 
-Each coefficient describes the relationship between one explanatory variable and the outcome **holding the other included variables constant**. For example, $\beta_1$ measures how the predicted value of $Y_i$ changes when $X_{1i}$ increases by one unit, for fixed values of $X_{2i}$ and $X_{3i}$.
+Each regression coefficient describes the relationship between one explanatory variable and the outcome **holding the other included variables constant**. For example, $\beta_1$ measures how the predicted value of $Y_i$ changes when $X_{1i}$ increases by one unit, while $X_{2i}$ and $X_{3i}$ remain unchanged.
 
-Holding other variables constant allows the regression to separate the conditional relationship between each explanatory variable and the outcome. However, this interpretation depends on the model specification and on whether the data contain observations with sufficiently comparable combinations of the explanatory variables.
+To make this more concrete, suppose we estimate a regression in which hourly wages depend on years of education, years of work experience, and weekly working hours. The coefficient on education describes the difference in predicted hourly wages associated with one additional year of education, comparing individuals with the same years of work experience and weekly working hours.
+
+The expression "holding other variables constant" is central to understanding multiple regression. It means that we seek to isolate the relationship between one explanatory variable and the outcome from the influence of the other variables included in the model.
+
+However, this does not mean that regression automatically creates credible comparisons. If individuals with different levels of education also differ substantially in their other characteristics, the regression may rely heavily on functional-form assumptions and extrapolation rather than comparisons between similar individuals actually observed in the data. Moreover, holding observed variables constant does not account for differences in unobserved characteristics.
+
+As with simple linear regression, the coefficients of a multiple regression describe statistical associations unless a credible identification strategy and appropriate assumptions justify a causal interpretation.
 
 ### Regression coefficients
 
-A **regression coefficient** summarizes the association between an explanatory variable and the outcome, conditional on the other variables included in the model.
+A **regression coefficient** summarizes how the predicted outcome changes with an explanatory variable, holding the other variables included in the model constant.
 
-Its interpretation depends on:
+The interpretation of a regression coefficient depends on:
 
-- the units in which the variables are measured;
-- the variables included in the regression;
-- the functional form of the model;
-- the population and sample being studied;
-- the assumptions used to give the coefficient a causal interpretation.
+- the units in which the outcome and the explanatory variable are measured;
+- the other explanatory variables included in the model;
+- the functional form of the regression;
+- the population under investigation and the sample used for estimation.
 
-Changing the set of control variables can change a coefficient because it changes the comparison being made.
+For example, the coefficient on education in a wage regression will have a different numerical value depending on whether wages are measured in euros or thousands of euros. Similarly, adding work experience as a control variable may change the coefficient on education because we are now comparing individuals with different levels of education but the same work experience.
+
+A change in a regression coefficient after adding control variables does not necessarily mean that the new estimate is more credible. Whether a variable should be included depends on the causal question and the role that the variable plays in the identification strategy.
+
+Importantly, **a regression coefficient does not have a causal interpretation by default**. Such an interpretation must be justified by the research design and the underlying identifying assumptions.
 
 ### Functional form, nonlinearities, and interactions
 
-The **functional form** describes the mathematical relationship a model allows. In $Y_i=\alpha+\beta X_i+u_i$, the fitted line has a constant slope. Adding $X_i^2$ allows the slope to change with $X_i$. The model is still a linear regression because the unknown coefficients enter linearly.
+The **functional form** specifies how variables are mathematically related within a model. In the simple linear regression model $Y_i=\alpha+\beta X_i+u_i$, the slope is constant: a one-unit increase in $X_i$ is associated with the same change in the predicted outcome, regardless of the initial value of $X_i$.
 
-An **interaction term** lets the association with one variable depend on another. In the basic DiD regression, the coefficient on $D_i\times Post_t$ measures how much more the treated group's mean changed than the control group's mean. Whether this difference is causal depends on the design.
+Adding a quadratic term allows this relationship to be nonlinear:
+
+$$
+Y_i=\alpha+\beta_1 X_i+\beta_2 X_i^2+u_i.
+$$
+
+The slope now depends on the value of $X_i$. For example, the relationship between work experience and wages may be stronger at the beginning of a worker's career and weaker later on. Despite allowing for a nonlinear relationship between variables, this is still a linear regression model because the unknown coefficients enter the equation linearly.
+
+An **interaction term** allows the relationship between one explanatory variable and the outcome to depend on the value of another explanatory variable. Consider the following model:
+
+$$
+Y_i=\alpha+\beta_1 X_i+\beta_2 Z_i+\beta_3 X_i Z_i+u_i.
+$$
+
+The interaction term $X_i Z_i$ allows the slope of the relationship between $X_i$ and $Y_i$ to vary with $Z_i$. For example, the relationship between education and wages may differ between men and women.
+
+Interaction terms also play a central role in causal inference. In the basic DiD regression, the coefficient on the interaction term $D_i\times Post_t$ measures how much more the average outcome changed in the treated group than in the control group.
+
+Both nonlinear terms and interactions allow researchers to capture more complex relationships among variables. However, greater flexibility in the functional form does not, by itself, justify a causal interpretation of the estimated coefficients.
 
 ### Parametric, non-parametric, and semiparametric models
 
@@ -271,25 +452,41 @@ A **semiparametric** model combines the two ideas. The **partially linear model*
 
 ### Fixed effects
 
-**Fixed effects** are sets of indicator variables used to absorb systematic differences across units or time periods.
+**Fixed effects** allow a regression model to account for systematic differences across units or time periods. They can be introduced by including sets of indicator variables that allow different units or time periods to have different intercepts.
 
-Unit fixed effects absorb persistent differences in outcome levels across units. Time fixed effects absorb changes in the outcome common to all units in a given period.
+**Unit fixed effects** account for differences across units that remain constant over time. For example, in a panel of municipalities, they can account for persistent differences in geographical location, historical heritage, or institutional characteristics, even when these characteristics are not directly observed.
 
-A **two-way fixed effects (TWFE)** model includes both. It does not automatically account for shocks that affect different units differently over time. Nor does it guarantee that each treated group is compared only with untreated units.
+**Time fixed effects** account for changes in outcomes that are common to all units in a given period. For example, they can capture the effect of a national economic recession that affects all municipalities in the same way.
+
+A **two-way fixed effects (TWFE)** model includes both unit and time fixed effects:
+
+$$
+Y_{it}=\alpha_i+\lambda_t+\tau D_{it}+u_{it},
+$$
+
+where $\alpha_i$ denotes unit fixed effects and $\lambda_t$ denotes time fixed effects. The treatment coefficient $\tau$ is estimated using variation in treatment status after accounting for persistent differences across units and common changes over time.
+
+However, fixed effects do not automatically eliminate all sources of selection bias. In particular, they do not account for unobserved factors that change over time and affect different units differently. Moreover, in settings with staggered treatment adoption, a standard TWFE regression may use already-treated units as controls for newly treated units.
+
+Including fixed effects is therefore an estimation choice, not an identification strategy in itself. The causal interpretation of the estimated treatment effect still requires credible identifying assumptions.
 
 ## Common data structures
 
 ### Cross-sectional data
 
-**Cross-sectional data** record information on many units at one point in time or over one common period. An example is a dataset containing income, education, and treatment status for individuals in 2025.
+**Cross-sectional data** consist of observations of multiple units at a single point in time or during a common reference period. For example, a dataset containing income, education, and employment status for 2,000 individuals in 2025 is a cross-sectional dataset.
 
-With only a post-treatment cross-section, causal analysis generally requires strong assumptions because pre-treatment outcomes and trends are not observed.
+Unlike time-series data, which capture changes within the same unit over time, cross-sectional data capture differences across units. They allow researchers to study how outcomes and characteristics vary across individuals, firms, municipalities, or other units of analysis.
+
+In policy evaluation, cross-sectional data can be used to compare treated and untreated units. However, when only a post-treatment cross-section is available, researchers cannot examine how outcomes evolved before the intervention. In observational studies, this limits the range of applicable evaluation methods and makes causal identification particularly challenging.
 
 ### Time-series data
 
-**Time-series data** follow one unit or aggregate variable over many periods. Monthly national unemployment from 2000 to 2025 is a time series.
+**Time-series data** consist of observations of one or more variables for the same unit collected sequentially over time, typically at regular intervals (daily, monthly, quarterly, or annually). For example, observing a country's unemployment rate every month from January 2000 to December 2025 produces a time series with 312 observations.
 
-Forecast-based counterfactual methods use the pre-treatment history of an outcome to predict its untreated post-treatment path.
+Unlike cross-sectional data, which capture differences across units, time-series data capture changes within the same unit over time. The chronological order of observations matters because past values may help explain or predict future ones.
+
+Time-series data are particularly useful for policy evaluation when an intervention affects an entire country and no credible control group is available. Forecast-based counterfactual methods exploit the information contained in the pre-treatment time series to predict how the outcome would have evolved in the absence of the intervention. The difference between the observed and forecasted outcomes after treatment provides an estimate of the causal effect, under appropriate identifying assumptions.
 
 ### Repeated cross-sections
 
@@ -297,11 +494,15 @@ Forecast-based counterfactual methods use the pre-treatment history of an outcom
 
 ### Panel or longitudinal data
 
-**Panel data** follow the same units over time. They allow researchers to observe how outcomes change within units and to control for time-invariant unit characteristics.
+**Panel data**, also known as longitudinal data, consist of repeated observations of the same units over time. For example, a dataset containing annual information on employment, investment, and turnover for 500 firms from 2016 to 2025 is a panel dataset.
 
-If $Y_{it}$ denotes the outcome of unit $i$ in period $t$, then the two subscripts identify both the unit and the time period.
+Unlike cross-sectional data, which capture differences across units, and time-series data, which capture changes within a single unit over time, panel data combine both dimensions. They allow researchers to study differences across units as well as changes within each unit over time.
 
-Panel data are especially important for DiD, event-study, fixed-effects, synthetic control, and many forecast-based methods.
+The notation $Y_{it}$ denotes the outcome of unit $i$ in period $t$. The first subscript identifies the unit (e.g., a firm), while the second identifies the time period (e.g., a year).
+
+A panel is said to be **balanced** when every unit is observed in every period and **unbalanced** when some units are not observed in all periods.
+
+In policy evaluation, panel data are particularly valuable because they allow researchers to examine pre-treatment outcome dynamics, compare changes across treated and untreated units, and account for unobserved unit characteristics that remain constant over time. They are especially important for DiD, event-study designs, fixed-effects models, SCM, and several forecast-based counterfactual methods.
 
 ### Pre-treatment and post-treatment periods
 
@@ -309,7 +510,7 @@ The **pre-treatment period** occurs before the intervention begins. It is used t
 
 The **post-treatment period** starts with the first period in which the intervention is in place. In a staggered rollout, the same calendar year can be a post-treatment year for one group and a pre-treatment year for another.
 
-Variables measured after treatment should not normally be used as ordinary controls if treatment may have affected them.
+Variables measured after treatment should generally not be included as control variables if they may have been affected by the treatment itself. Controlling for such variables may remove part of the causal effect we want to estimate or introduce additional sources of bias.
 
 ## From association to causation
 
@@ -317,13 +518,15 @@ Variables measured after treatment should not normally be used as ordinary contr
 
 Two variables are **associated** if knowing the value of one gives us information about the distribution of the other. Association alone does not imply that changing one variable would change the other.
 
-A **causal effect** compares outcomes under alternative interventions or exposure levels. It asks what would change if treatment were changed while the relevant comparison were otherwise held fixed.
+A **causal effect** compares outcomes under alternative interventions. It asks what would change if treatment were changed while the relevant comparison were otherwise held fixed.
 
 ### Counterfactuals and potential outcomes
 
 A **potential outcome** is the outcome a unit would experience under a specified treatment condition. With a binary treatment, the two potential outcomes are commonly written as $Y_i(1)$ and $Y_i(0)$.
 
-The **counterfactual outcome** is the outcome under an alternative that did not occur. If a firm receives a subsidy, its outcome without the subsidy is counterfactual. **Consistency** links the observed outcome to the potential outcome under the treatment actually received: $Y_i^{obs}=Y_i(D_i)$.
+The **counterfactual outcome** is the potential outcome under a treatment status that the unit did not actually experience. For example, if a firm receives a subsidy, its investment level in the absence of the subsidy is its counterfactual outcome. This outcome cannot be directly observed and must therefore be estimated.
+
+**Consistency** links the observed outcome to the potential outcome corresponding to the treatment actually received: $Y_i^{obs}=Y_i(D_i).$ With a binary treatment, this means that we observe $Y_i(1)$ for treated units and $Y_i(0)$ for untreated units. The other potential outcome remains unobserved.
 
 ### Which effect, and for whom?
 
@@ -334,74 +537,129 @@ For a binary treatment, the **individual treatment effect (ITE)** is $\Delta_i=Y
 - **ATE:** $E[\Delta_i]$ averages over everyone in the target population, which may itself be a narrowly defined group.
 - **ATT:** $E[\Delta_i\mid D_i=1]$ averages over those who actually received treatment.
 - **CATE:** $E[\Delta_i\mid X_i=x]$ averages over all units with characteristics $x$.
-- **CATT:** $E[\Delta_i\mid D_i=1,X_i=x]$ averages only over treated units with those characteristics.
+- **CATT:** $E[\Delta_i\mid D_i=1,X_i=x]$ averages only over treated units with characteristics $x$.
 
-For example, the CATE for low-income households averages the effects of energy advice over **all** low-income households. The CATT averages the effects only over low-income households that **received advice**. Untreated households can still help estimate the missing counterfactual for the latter group.
+For example, the CATE for low-income households averages the effects of energy advice over **all** low-income households. The CATT averages the effects only over low-income households that **received advice**.
 
-In this book, the **local average treatment effect (LATE)** concerns a subgroup defined by the research design. In a binary instrumental variables design it concerns compliers. In a sharp regression discontinuity design it concerns units at the cutoff. The **intention-to-treat effect (ITT)** asks a different question: what is the effect of *assignment* to treatment, whether or not the assigned units take it up?
+The **local average treatment effect (LATE)** concerns a subgroup defined by the research design. In a binary instrumental variables design it concerns compliers. In a sharp regression discontinuity design it concerns units at the cutoff.
+
+The **intention-to-treat effect (ITT)** asks a different question: what is the effect of *assignment* to treatment, whether or not the assigned units take it up?
 
 ### Parameters, estimands, estimators, and estimates
 
-These four terms are related but different:
+These four terms are closely related but have distinct meanings:
 
-- A **parameter** is a feature of a population, such as the population ATE.
-- An **estimand** is the precise quantity the analysis aims to learn.
-- An **estimator** is the rule or formula used to estimate that quantity from data.
-- An **estimate** is the numerical value produced by applying the estimator to a particular dataset.
+- A **parameter** is a numerical characteristic of a population, such as its mean, variance, or ATE. Its true value is generally unknown.
+- An **estimand** is the specific quantity that the researcher aims to estimate. It defines the precise target of the analysis.
+- An **estimator** is the statistical rule or procedure used to estimate the quantity of interest from the available data.
+- An **estimate** is the numerical value obtained by applying the estimator to a particular dataset.
 
-For example, suppose we want to know how a training program affected employment among participants. The ATT is the **estimand**. Matching each participant to a similar non-participant and averaging the employment differences gives an **estimator**. A rise of 2.4 percentage points is one possible **estimate**.
+For example, suppose we want to evaluate the effect of a job training program on employment among participants. The true ATT is a population parameter. Because it is the causal quantity we aim to estimate, ATT is also our estimand. Matching each participant to a similar non-participant and averaging the differences in their employment outcomes provides an estimator of the ATT. An estimated increase in employment probability of 2.4 percentage points is the resulting estimate.
+
+The distinction is important because the same estimand can be estimated using different estimators, and the same estimator can produce different estimates when applied to different samples. The ultimate goal is to obtain an estimate that is as close as possible to the true value of the estimand.
 
 ### Identification and estimation
 
-**Identification** asks whether the effect is uniquely determined by the distribution of the observed data under the stated assumptions. **Estimation** asks how to use a finite sample to approximate that effect.
+**Identification** concerns whether, under a given set of assumptions, the causal quantity of interest can be uniquely recovered from the distribution of the observed data. **Estimation** concerns how to approximate that quantity using the available sample. In other words, identification establishes which comparison has a causal interpretation, while estimation determines how that comparison is implemented in practice.
 
-Consider the example in [Chapter 6](06-difference-in-differences.qmd). The treated group's mean rose by 7 and the control group's by 3. Why use 3 as the increase the treated group would have experienced without treatment? That is an identification question. Should we subtract the two changes or estimate an interaction coefficient by OLS? That is an estimation question. In the basic two-group, two-period design, both calculations give $7-3=4$. Their agreement does not establish parallel trends.
+Consider the example in [Chapter 6](06-difference-in-differences.qmd), where the average outcome increased by 7 units in the treated group and by 3 units in the control group.
 
-### Identification assumptions
+- **Identification question:** Why can we use the increase of 3 units observed in the control group as an estimate of the increase that the treated group would have experienced in the absence of treatment? The answer relies on the parallel-trends assumption.
+- **Estimation question:** How should we calculate the treatment effect using the available data? We could directly subtract the two changes or estimate the coefficient on the interaction term between treatment group and post-treatment period using OLS. In the basic two-group, two-period DiD design, both approaches produce the same estimate, $7-3=4$.
 
-An **identifying assumption** connects observed data to an unobserved causal parameter. Random assignment, conditional independence, parallel trends, exclusion restrictions, and continuity at an RD cutoff are examples.
+The key lesson is that different estimation methods can implement the same identification strategy. Even a perfectly implemented estimator cannot recover the causal effect of interest if the underlying identifying assumptions are violated.
 
-These assumptions are rarely all directly testable. Their credibility must be defended using institutional knowledge, the policy assignment mechanism, descriptive evidence, and diagnostic analyses.
+### Identifying assumptions
+
+An **identifying assumption** establishes a link between the distribution of observed data and the causal quantity we want to estimate. Examples include random assignment in RCTs, conditional independence in matching, parallel trends in DiD, the exclusion restriction in IV, and continuity of potential outcome functions at the cutoff in RD designs.
+
+These assumptions determine whether differences in observed outcomes can be interpreted as causal effects rather than as the result of other factors.
+
+Identifying assumptions generally cannot be fully tested using observed data because they often concern counterfactual outcomes that we cannot observe. Researchers must therefore justify their plausibility using institutional knowledge, a careful understanding of how treatment is assigned, descriptive evidence, and diagnostic analyses. Although such evidence can strengthen or weaken the credibility of an identifying assumption, it generally cannot establish that the assumption holds in observational studies.
+
+Importantly, violating an identifying assumption may lead to biased causal estimates even when the estimation method is correctly implemented and the sample size is very large.
 
 ### Bias and unbiasedness
 
-The **bias** of an estimator is its expected value minus the quantity it is intended to estimate: $E[\widehat{\tau}]-\tau$. An **unbiased** estimator has zero bias. A particular estimate can still differ from the true value.
+The **bias** of an estimator measures the systematic difference between its expected value and the true value of the parameter it aims to estimate. For an estimator $\widehat{\tau}$ of a causal parameter $\tau$, bias is defined as
 
-Bias is different from ordinary sampling noise. Increasing the sample size usually reduces sampling variability, but it does not automatically remove bias caused by confounding, invalid controls, or a misspecified research design.
+$$
+Bias(\widehat{\tau})=E[\widehat{\tau}]-\tau.
+$$
+
+An estimator is **unbiased** if its expected value equals the true value of the parameter:
+
+$$
+E[\widehat{\tau}]=\tau.
+$$
+
+This does not mean that every individual estimate is correct. Rather, if we could repeat the same study many times under the same conditions, the average of the resulting estimates would approach the true value.
+
+For example, suppose the true treatment effect is four points. An unbiased estimator might produce estimates of 3.8, 4.5, or 3.6 in different samples, but its expected value is four. If the expected value of the estimator is instead six, its bias is $6-4=2$ points.
+
+It is important to distinguish **bias from sampling variability**. Bias concerns whether an estimator systematically overestimates or underestimates the quantity of interest, while sampling variability concerns how much estimates fluctuate across repeated samples.
+
+Increasing the sample size generally reduces sampling variability, but it does not eliminate or reduce bias. In particular, bias arising from confounding, inappropriate control variables, or violations of identifying assumptions may persist even with an extremely large sample. A researcher may therefore obtain a very precise estimate that is systematically far from the true causal effect of interest.
 
 ### Selection bias
 
-In the comparison in [Chapter 3](03-causal-parameters.qmd), **selection bias** is the difference between the average outcomes the treated and untreated groups would have had *without* treatment. The raw difference in mean outcomes equals the ATT plus $E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]$. For example, roads selected for cameras might have had more accidents even without cameras.
+As discussed in [Chapter 3](03-causal-parameters.qmd), **selection bias** arises when treated and untreated units differ systematically in the outcomes they would have experienced in the absence of treatment.
 
-Selection may occur because units choose treatment, policymakers target particular units, or treatment eligibility depends on observed or unobserved characteristics.
+The raw difference in mean outcomes between treated and untreated units can be decomposed into two components:
+
+$$
+\underbrace{E[Y_i^{obs}\mid D_i=1]-E[Y_i^{obs}\mid D_i=0]}_{\text{Observed difference}}
+=
+\underbrace{E[Y_i(1)-Y_i(0)\mid D_i=1]}_{\text{ATT}}
++
+\underbrace{E[Y_i(0)\mid D_i=1]-E[Y_i(0)\mid D_i=0]}_{\text{Selection bias}}.
+$$
+
+The first component is the causal effect of interest, while the second captures differences between the two groups that would have existed even without the intervention.
+
+For example, speed cameras are often installed on roads with a high risk of accidents. These roads may experience more accidents than other roads even in the absence of cameras. A simple comparison of accident rates between roads with and without cameras may therefore underestimate the effectiveness of the intervention or even incorrectly suggest that cameras increase accidents.
+
+Selection bias may arise because units choose whether to participate in a program, policymakers target units with particular characteristics, or treatment eligibility depends on characteristics that also influence the outcome. These characteristics may be observed or unobserved by the researcher.
+
+The central challenge of causal inference in observational studies is therefore to construct a credible counterfactual that accounts for these systematic differences.
 
 ### Endogeneity
 
-A treatment or explanatory variable is **endogenous** when it is related to unobserved determinants of the outcome or to the regression error term. Endogeneity prevents a regression coefficient from being interpreted as the isolated causal effect of that variable.
+A treatment or explanatory variable is **endogenous** when it is correlated with the error term of the regression model. This means that the variable is systematically related to factors that affect the outcome but are not adequately accounted for by the model. As a result, the estimated regression coefficient may capture not only the causal effect of interest but also the influence of these other factors.
 
-Common sources include:
+Common sources of endogeneity include:
 
-- omitted confounders;
-- reverse causality;
-- measurement error;
-- simultaneous determination;
-- policy assignment based on expected outcomes.
+- **omitted confounders**: relevant variables that influence both the explanatory variable and the outcome are not included in the model;
+- **reverse causality**: the outcome influences the explanatory variable, rather than the relationship operating only in the opposite direction;
+- **measurement error**: an explanatory variable is measured inaccurately, potentially introducing bias into the estimated coefficients;
+- **simultaneous determination**: two or more variables influence each other and are jointly determined;
+- **endogenous policy assignment**: treatment status or intensity is determined by factors related to the potential outcomes.
 
-For example, larger subsidies may be awarded to firms expected to grow more rapidly. A regression of growth on subsidy size may then attribute pre-existing growth potential to the subsidy.
+For example, suppose larger subsidies are awarded to firms expected to grow more rapidly. A regression of employment growth on subsidy size may then attribute to the subsidy part of the growth that these firms would have experienced even without financial support.
+
+Endogeneity is a major challenge in causal inference because it cannot generally be resolved by increasing the sample size or improving the predictive accuracy of the regression model. Addressing it requires a credible identification strategy that isolates variation in the treatment that is unrelated to other determinants of the outcome.
 
 ### Exogeneity
 
-A treatment or explanatory variable is **exogenous** when the variation used to estimate its effect is not systematically related to other unobserved factors that also affect the outcome.
+A treatment or explanatory variable is **exogenous** when the variation used to estimate its effect is not systematically related to unobserved determinants of the outcome.
 
-In other words, exogeneity means that, after accounting for the relevant observed factors, the remaining variation in treatment assignment can be treated as if it were unrelated to the unobserved reasons why some units would have higher or lower outcomes anyway.
+In practical terms, this means that, after accounting for the relevant observed characteristics, differences in treatment assignment are unrelated to the unobserved factors that would otherwise lead some units to experience higher or lower outcomes. Exogeneity therefore helps separate the effect of treatment from the influence of other factors.
 
-Importantly, exogeneity is not a permanent property of a variable. The same variable may be exogenous in one empirical setting and endogenous in another. What matters is the specific source of variation being used and whether that variation can plausibly be separated from unobserved determinants of the outcome.
+Importantly, exogeneity is not an inherent property of a variable. The same variable may be exogenous in one empirical setting and endogenous in another. What matters is how the variation in that variable is generated and whether this variation can credibly be considered unrelated to unobserved determinants of the outcome.
 
-Random assignment creates exogenous variation in the **offer** of treatment. If some units decline the offer, actual participation need not be exogenous. Natural experiments, instruments, thresholds, or policy timing may generate plausibly exogenous variation under additional assumptions.
+For example, randomly assigning firms to receive a subsidy offer generates exogenous variation in the **offer of treatment**. However, if firms can decide whether to accept the offer, actual treatment receipt may be endogenous because this decision may depend on characteristics that also influence firm performance.
+
+Outside randomized experiments, researchers seek to exploit plausibly exogenous sources of variation, such as those generated by eligibility thresholds, institutional rules, or the timing of policy implementation. Whether these sources of variation are genuinely exogenous depends on the specific empirical setting and must be justified through appropriate identifying assumptions.
 
 ### Reverse causality
 
-**Reverse causality** arises when the outcome influences the variable being used to explain it. For example, more accidents can prompt authorities to install more speed cameras. A positive association between cameras and accidents need not mean that cameras cause accidents.
+**Reverse causality** arises when the outcome influences the explanatory variable, rather than the causal relationship operating exclusively in the opposite direction.
+
+For example, suppose we observe a positive association between the presence of speed cameras and the number of road accidents. This does not necessarily mean that speed cameras increase accidents. Instead, a high number of accidents may have prompted local authorities to install speed cameras in the first place.
+
+In this case, the causal relationship may operate in both directions: past accidents influence the decision to install cameras, while cameras may reduce subsequent accidents.
+
+Reverse causality is a source of endogeneity because the explanatory variable is partly determined by the phenomenon we are trying to explain. A credible identification strategy is therefore needed to distinguish the effect of the explanatory variable on the outcome from the influence operating in the opposite direction.
 
 ### Omitted variable bias
 
@@ -413,13 +671,11 @@ A **kitchen sink regression** includes a large collection of available controls.
 
 In a **randomized controlled trial (RCT)**, a known random mechanism determines assignment $W_i$. With equal assignment probabilities, the groups are comparable in expectation, not necessarily identical in the realized sample. **Random sampling** determines who enters the sample; **random assignment** determines who is offered treatment within it.
 
-**Compliance** concerns whether treatment received $D_i$ matches assignment $W_i$. In the small-class example, some pupils decline a place, but no pupil assigned to a regular class can enter a small one. This is **one-sided non-compliance**. Comparing groups by assignment estimates the intention-to-treat effect. An **as-treated comparison** groups pupils by actual attendance and can reintroduce selection bias.
+**Compliance** concerns whether treatment received $D_i$ matches assignment $W_i$. In the small-class example, some pupils decline a place, but no pupil assigned to a regular class can enter a small one. This is **one-sided non-compliance**. Comparing groups by assignment estimates the ITT effect. An **as-treated comparison** groups pupils by actual attendance and can reintroduce selection bias.
 
 **Attrition** occurs when units drop out of a study. Even after random assignment, the groups still observed at follow-up may no longer be comparable.
 
-An observational assignment mechanism is **as good as random** when there are credible reasons to treat assignment as independent of potential outcomes, possibly after conditioning on pre-treatment characteristics.
-
-The phrase does not mean that treatment was literally randomized. It is an identifying claim that requires justification.
+An observational assignment mechanism is **as good as random** when there are credible reasons to treat assignment as independent of potential outcomes, possibly after conditioning on pre-treatment characteristics. The phrase does not mean that treatment was literally randomized. It is an identifying claim that requires justification.
 
 ### Conditional independence, overlap, and common support
 
@@ -428,7 +684,7 @@ Under **selection on observables**, also called **unconfoundedness**, observed p
 - For the **ATT**, we need to recover the untreated outcome for treated units. A sufficient conditional independence assumption is $Y_i(0)\perp D_i\mid X_i$. We need comparable untreated units for the covariate profiles found among the treated.
 - For the **ATE**, we need both potential outcome means throughout the target population. A common assumption is $(Y_i(1),Y_i(0))\perp D_i\mid X_i$, with both treatment states possible at each relevant profile.
 
-The availability of the required comparisons is called **overlap** or **common support**. Without it, keeping the original target may require extrapolation. **Trimming** excludes observations with inadequate support. If we drop treated units, the resulting ATT applies to the retained treated population and may differ from the original ATT.
+The availability of the required comparisons is called **overlap** or **common support**. Without it, keeping the original target may require extrapolation. **Trimming** excludes observations with inadequate support. If we exclude some treated units from the analysis, the estimated ATT refers only to the treated units that remain (it is not anymore the original ATT). If treatment effects are heterogeneous, this new estimand may differ from the ATT for the original treated population.
 
 ### Extrapolation and interpolation
 
